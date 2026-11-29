@@ -1,0 +1,9 @@
+{
+  "retrieval_mode": "hybrid_rrf",
+  "top_k": 5,
+  "dense_weight": 1.0,
+  "bm25_weight": 1.0,
+  "rrf_k": 60,
+  "queries_count": 5,
+  "evaluation_dataset": "retrieval_ground_truth.json"
+}

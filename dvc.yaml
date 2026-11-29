@@ -1,0 +1,44 @@
+stages:
+  normalize:
+    cmd: cmd /c run_python.bat scripts/dvc_stage_normalize.py
+    deps:
+      - scripts/dvc_stage_normalize.py
+      - src/normalization/canonical.py
+      - data/extracted/placement_offers.jsonl
+      - data/extracted/lmpp_companies.jsonl
+      - data/extracted/pdf_pages.jsonl
+      - data/extracted/rvce_website/pages.jsonl
+    params:
+      - normalize.min_text_length
+    outs:
+      - data/canonical/campus_knowledge.jsonl:
+          persist: true
+
+  chunk:
+    cmd: cmd /c run_python.bat scripts/dvc_stage_chunk.py
+    deps:
+      - scripts/dvc_stage_chunk.py
+      - src/chunking/structure_chunker.py
+      - data/canonical/campus_knowledge.jsonl
+    params:
+      - chunking.target_chunk_size
+      - chunking.chunk_overlap
+    outs:
+      - data/chunks/campus_chunks.jsonl:
+          persist: true
+      - data/context/document_relationships.json:
+          persist: true
+      - data/context/context_statistics.json:
+          persist: true
+
+  evaluate_retrieval:
+    cmd: cmd /c run_python.bat scripts/dvc_stage_evaluate.py
+    deps:
+      - scripts/dvc_stage_evaluate.py
+      - src/retrieval/hybrid.py
+      - data/chunks/campus_chunks.jsonl
+    params:
+      - retrieval.top_k
+    metrics:
+      - data/reports/dvc_metrics.json:
+          cache: false

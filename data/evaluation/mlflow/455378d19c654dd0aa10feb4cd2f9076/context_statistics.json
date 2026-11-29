@@ -1,0 +1,14 @@
+{
+  "total_documents": 6557,
+  "total_chunks": 21196,
+  "chunks_by_source": {
+    "placement_offers": 467,
+    "website_third_party": 392,
+    "pdf": 81,
+    "rvce_website": 220,
+    "email": 4291,
+    "email_attachment": 15745
+  },
+  "target_chunk_size": 800,
+  "chunk_overlap": 100
+}

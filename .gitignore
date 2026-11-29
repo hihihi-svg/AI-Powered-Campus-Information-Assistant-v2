@@ -39,11 +39,25 @@ data/extracted/attachments*
 
 # Derived local index data & vector caches
 data/cleaned/
-data/canonical/
-data/chunks/
-data/embeddings/
+data/canonical/campus_knowledge.jsonl
+data/canonical/backups/
+data/chunks/campus_chunks.jsonl
+data/chunks/backups/
+data/embeddings/cache/embedding_cache.db
+data/embeddings/attachment_indexing_checkpoint.json
 data/vector_store/
-data/context/
+data/context/context_manifest.json
+data/context/document_relationships.json
+data/context/context_statistics.json
 
-# Temporary run probes
+# MLflow tracking stores and local artifacts
+mlruns/
+.trash/
+mlartifacts/
+
+# Temporary scraper/probe dumps
 scripts/_probe/
+
+# Whitelist DVC tracking files
+!*.dvc
+!**/.dvc

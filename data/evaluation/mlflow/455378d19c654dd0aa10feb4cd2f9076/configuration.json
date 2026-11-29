@@ -1,0 +1,6 @@
+{
+  "target_chunk_size": 800,
+  "chunk_overlap": 100,
+  "structure_aware": true,
+  "min_chunk_length": 40
+}

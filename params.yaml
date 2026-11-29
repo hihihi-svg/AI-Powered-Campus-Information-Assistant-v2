@@ -1,0 +1,30 @@
+# Central parameters for reproducible RVCE Campus Information Assistant pipeline
+
+normalize:
+  min_text_length: 20
+  clean_phone_numbers: true
+  clean_urls: false
+
+chunking:
+  target_chunk_size: 800
+  chunk_overlap: 100
+  min_chunk_length: 40
+  structure_aware: true
+
+embeddings:
+  model_name: "BAAI/bge-small-en-v1.5"
+  dimensions: 384
+  batch_size: 64
+  normalize_embeddings: true
+  cache_dir: "data/embeddings/cache"
+
+retrieval:
+  top_k: 5
+  dense_weight: 0.5
+  sparse_weight: 0.5
+  rrf_k: 60
+  bm25_b: 0.75
+  bm25_k1: 1.5
+
+evaluation:
+  benchmark_queries_file: "config/benchmark_queries.json"

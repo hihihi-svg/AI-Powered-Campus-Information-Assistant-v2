@@ -1,0 +1,11 @@
+{
+  "recall_at_1": 0.2,
+  "recall_at_3": 0.4,
+  "recall_at_5": 0.4,
+  "precision_at_5": 0.08,
+  "mean_reciprocal_rank": 0.267,
+  "avg_retrieval_latency_ms": 170.6,
+  "source_diversity_count": 4,
+  "duplicate_retrieval_rate": 0.08,
+  "failed_query_count": 0
+}

@@ -1,0 +1,37 @@
+# Files and directories ignored by DVC
+
+# Environments & Python caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets & configuration
+.env
+.env.local
+*.pem
+*.key
+
+# Runtime logs
+logs/
+*.log
+
+# Git files
+.git/
+.gitignore
+
+# Model weights (managed independently via model card/checksums)
+models/
+*.gguf
+*.bin
+*.onnx
+
+# Raw MBOX archive (Confidential personal data; never track in DVC remote)
+*.mbox
+All mail Including Spam and Trash*
+website pages/
+*.mhtml
+
+# Temporary probe scripts
+scripts/_probe*

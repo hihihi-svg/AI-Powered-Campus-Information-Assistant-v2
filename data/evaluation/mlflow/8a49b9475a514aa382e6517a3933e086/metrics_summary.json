@@ -1,0 +1,11 @@
+{
+  "avg_generation_latency_ms": 5426.51,
+  "tokens_per_second": 7.17,
+  "grounded_claim_rate": 1.0,
+  "unsupported_claim_rate": 0.0,
+  "citation_precision": 1.0,
+  "citation_coverage": 0.5,
+  "avg_repetition_rate": 0.053,
+  "api_failure_rate": 0.0,
+  "answer_completeness": 1.0
+}

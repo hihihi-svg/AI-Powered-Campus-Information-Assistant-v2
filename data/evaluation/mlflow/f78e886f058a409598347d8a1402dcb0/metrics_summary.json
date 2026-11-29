@@ -1,0 +1,10 @@
+{
+  "duration_seconds": 14.2,
+  "input_record_count": 6600,
+  "output_record_count": 6557,
+  "invalid_record_count": 0,
+  "duplicate_record_count": 0,
+  "records_removed": 0,
+  "chunks_generated": 0,
+  "processing_failure_count": 0
+}

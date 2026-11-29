@@ -1,0 +1,94 @@
+[
+  {
+    "query_id": "q1_principal",
+    "query": "Who is the principal of RVCE?",
+    "expected_ids": [
+      "chk_doc_rvcesite_02f77c92d894_001",
+      "chk_doc_rvcesite_85c846dcd704_001",
+      "chk_doc_rvcesite_83f6bfa52de1_001"
+    ],
+    "retrieved_chunk_ids": [
+      "chk_doc_rvcesite_85c846dcd704_001",
+      "chk_doc_rvcesite_85c846dcd704_003",
+      "chk_doc_rvcesite_85c846dcd704_002",
+      "chk_doc_rvcesite_7327e55939ef_003",
+      "chk_doc_rvcesite_06a75983a6b9_004"
+    ],
+    "first_relevant_rank": 1,
+    "relevant_count_in_top5": 1,
+    "latency_ms": 649.67
+  },
+  {
+    "query_id": "q2_placements",
+    "query": "What are the placement statistics in RVCE?",
+    "expected_ids": [
+      "chk_doc_rvcesite_08752119a9a9_001",
+      "chk_doc_rvcesite_90673b385f08_001",
+      "chk_doc_rvcesite_6d81f47f5abe_001"
+    ],
+    "retrieved_chunk_ids": [
+      "chk_doc_rvcesite_1b5147e2e506_005",
+      "chk_doc_rvcesite_7d3bf0a374a8_001",
+      "chk_doc_rvcesite_2af7ea457c7a_001",
+      "chk_doc_rvcesite_a9a449f90b58_001",
+      "chk_doc_rvcesite_9bc892b8b1c3_001"
+    ],
+    "first_relevant_rank": null,
+    "relevant_count_in_top5": 0,
+    "latency_ms": 88.43
+  },
+  {
+    "query_id": "q3_aiml_faculty",
+    "query": "List the associate professors of AIML",
+    "expected_ids": [
+      "chk_doc_rvcesite_22a5ed7b898b_001",
+      "chk_doc_rvcesite_22a5ed7b898b_002",
+      "chk_doc_rvcesite_22a5ed7b898b_003"
+    ],
+    "retrieved_chunk_ids": [
+      "chk_doc_email_01544_fb14b5dd54_001",
+      "chk_doc_email_01229_2d2927e09b_001",
+      "chk_doc_email_01545_62044de2fc_001",
+      "chk_doc_email_03365_66cf74664e_001",
+      "chk_doc_email_01149_1fbb4753b7_001"
+    ],
+    "first_relevant_rank": null,
+    "relevant_count_in_top5": 0,
+    "latency_ms": 91.68
+  },
+  {
+    "query_id": "q4_admission_criteria",
+    "query": "What are the eligibility criteria for B.E. admission?",
+    "expected_ids": [
+      "chk_doc_pdf_pdfpage_896e0c954203_0001_001",
+      "chk_doc_rvcesite_dc0a78db861d_001"
+    ],
+    "retrieved_chunk_ids": [
+      "chk_doc_rvcesite_dc0a78db861d_003",
+      "chk_doc_rvcesite_dc0a78db861d_001",
+      "chk_doc_email_00934_d27a12c9db_002",
+      "chk_doc_att_att_email_02100_2bd826b20d_01_005",
+      "chk_doc_email_00865_27190bcdc7_002"
+    ],
+    "first_relevant_rank": 2,
+    "relevant_count_in_top5": 1,
+    "latency_ms": 79.91
+  },
+  {
+    "query_id": "q5_fee_circular",
+    "query": "Fee payment extension circular for higher semester",
+    "expected_ids": [
+      "chk_doc_pdf_pdfpage_ca8b1526a931_0001_001"
+    ],
+    "retrieved_chunk_ids": [
+      "chk_doc_pdf_pdfpage_8c1029cccf06_0001_001",
+      "chk_doc_pdf_pdfpage_22e61ca6413e_0001_001",
+      "chk_doc_pdf_pdfpage_ad1a9f97d6e0_0001_001",
+      "chk_doc_pdf_pdfpage_22e61ca6413e_0001_002",
+      "chk_doc_email_00589_814518e19a_001"
+    ],
+    "first_relevant_rank": null,
+    "relevant_count_in_top5": 0,
+    "latency_ms": 76.26
+  }
+]

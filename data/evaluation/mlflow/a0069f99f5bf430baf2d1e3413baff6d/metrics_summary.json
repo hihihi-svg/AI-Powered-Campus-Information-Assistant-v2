@@ -1,0 +1,12 @@
+{
+  "embedding_generation_time_sec": 5.7354,
+  "embedding_throughput_docs_sec": 11.16,
+  "avg_latency_ms_per_chunk": 89.62,
+  "embedding_dimension": 384,
+  "sample_chunks_count": 64,
+  "sqlite_cache_total_vectors": 8208,
+  "sample_cache_hits": 64,
+  "sample_cache_misses": 0,
+  "cache_hit_rate": 1.0,
+  "failed_embeddings_count": 0
+}

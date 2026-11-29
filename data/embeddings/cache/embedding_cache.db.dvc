@@ -1,0 +1,5 @@
+outs:
+- md5: 325e11fb7654b2d8595cd3dc12f32671
+  size: 17534976
+  hash: md5
+  path: embedding_cache.db

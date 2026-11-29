@@ -1,0 +1,148 @@
+{
+  "q1_principal": {
+    "query": "Who is the principal of RVCE?",
+    "keywords": [
+      "subramanya",
+      "principal"
+    ],
+    "expected_chunk_ids": [
+      "chk_doc_rvcesite_02f77c92d894_001",
+      "chk_doc_rvcesite_83f6bfa52de1_001",
+      "chk_doc_rvcesite_85c846dcd704_001"
+    ],
+    "matches": [
+      {
+        "chunk_id": "chk_doc_rvcesite_02f77c92d894_001",
+        "title": "Contact RV College of Engineering | Admissions & Enquiry Bengaluru",
+        "source_type": "rvce_website",
+        "snippet": "[contact rv college of engineering | admissions & enquiry bengaluru] page title: contact rv college of engineering | adm"
+      },
+      {
+        "chunk_id": "chk_doc_rvcesite_83f6bfa52de1_001",
+        "title": "Faculty \u2014 Industrial Engineering and Management (faculty)",
+        "source_type": "rvce_website",
+        "snippet": "[faculty \u2014 industrial engineering and management (faculty) | industrial engineering and management] page title: faculty "
+      },
+      {
+        "chunk_id": "chk_doc_rvcesite_85c846dcd704_001",
+        "title": "Key Executives - RVCE Main",
+        "source_type": "rvce_website",
+        "snippet": "[key executives - rvce main] page title: key executives - rvce main source url: https://rvce.edu.in/about_us/key-executi"
+      }
+    ]
+  },
+  "q2_placements": {
+    "query": "What are the placement statistics in RVCE?",
+    "keywords": [
+      "placement",
+      "offers",
+      "highest"
+    ],
+    "expected_chunk_ids": [
+      "chk_doc_rvcesite_90673b385f08_001",
+      "chk_doc_rvcesite_08752119a9a9_001",
+      "chk_doc_rvcesite_6d81f47f5abe_001"
+    ],
+    "matches": [
+      {
+        "chunk_id": "chk_doc_rvcesite_90673b385f08_001",
+        "title": "CSE Dept, RVCE Bengaluru | Placements, Careers & Top Recruiters",
+        "source_type": "rvce_website",
+        "snippet": "[cse dept, rvce bengaluru | placements, careers & top recruiters | computer science and engineering] page title: cse dep"
+      },
+      {
+        "chunk_id": "chk_doc_rvcesite_08752119a9a9_001",
+        "title": "RVCE Bengaluru | AI & ML Dept Placement Success Stories \u2014 Artificial Intelligence and Machine Learning",
+        "source_type": "rvce_website",
+        "snippet": "[rvce bengaluru | ai & ml dept placement success stories \u2014 artificial intelligence and machine learning | artificial int"
+      },
+      {
+        "chunk_id": "chk_doc_rvcesite_6d81f47f5abe_001",
+        "title": "RVCE IEM Placement Success | Careers in Industrial Engineering & Management",
+        "source_type": "rvce_website",
+        "snippet": "[rvce iem placement success | careers in industrial engineering & management | industrial engineering and management] pa"
+      }
+    ]
+  },
+  "q3_aiml_faculty": {
+    "query": "List the associate professors of AIML",
+    "keywords": [
+      "artificial intelligence",
+      "machine learning",
+      "associate professor"
+    ],
+    "expected_chunk_ids": [
+      "chk_doc_rvcesite_22a5ed7b898b_001",
+      "chk_doc_rvcesite_22a5ed7b898b_002",
+      "chk_doc_rvcesite_22a5ed7b898b_003"
+    ],
+    "matches": [
+      {
+        "chunk_id": "chk_doc_rvcesite_22a5ed7b898b_001",
+        "title": "Faculty \u2014 Computer Science and Engineering (faculty)",
+        "source_type": "rvce_website",
+        "snippet": "[faculty \u2014 computer science and engineering (faculty) | computer science and engineering] page title: faculty \u2014 computer"
+      },
+      {
+        "chunk_id": "chk_doc_rvcesite_22a5ed7b898b_002",
+        "title": "Faculty \u2014 Computer Science and Engineering (faculty)",
+        "source_type": "rvce_website",
+        "snippet": "[faculty \u2014 computer science and engineering (faculty) | computer science and engineering] section: prof. sahana d shejwa"
+      },
+      {
+        "chunk_id": "chk_doc_rvcesite_22a5ed7b898b_003",
+        "title": "Faculty \u2014 Computer Science and Engineering (faculty)",
+        "source_type": "rvce_website",
+        "snippet": "[faculty \u2014 computer science and engineering (faculty) | computer science and engineering] ## m.tech. in computer science"
+      }
+    ]
+  },
+  "q4_admission_criteria": {
+    "query": "What are the eligibility criteria for B.E. admission?",
+    "keywords": [
+      "eligibility",
+      "admission",
+      "marks",
+      "physics",
+      "mathematics"
+    ],
+    "expected_chunk_ids": [
+      "chk_doc_pdf_pdfpage_896e0c954203_0001_001",
+      "chk_doc_rvcesite_dc0a78db861d_001"
+    ],
+    "matches": [
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_896e0c954203_0001_001",
+        "title": "1ST-YEAR-BE-PROGRAM-MANAGEMENT-QUOTA-ADMISSION-2026-27.pdf (Page 1)",
+        "source_type": "pdf",
+        "snippet": "[1st-year-be-program-management-quota-admission-2026-27.pdf (page 1) | page 1] principal@rvce.edu.in rvcollegeofengineer"
+      },
+      {
+        "chunk_id": "chk_doc_rvcesite_dc0a78db861d_001",
+        "title": "Admissions - RVCE Main",
+        "source_type": "rvce_website",
+        "snippet": "[admissions - rvce main] page title: admissions - rvce main source url: https://rvce.edu.in/admissions/ page type: admis"
+      }
+    ]
+  },
+  "q5_fee_circular": {
+    "query": "Fee payment extension circular for higher semester",
+    "keywords": [
+      "circular",
+      "extension",
+      "fee",
+      "higher semester"
+    ],
+    "expected_chunk_ids": [
+      "chk_doc_pdf_pdfpage_ca8b1526a931_0001_001"
+    ],
+    "matches": [
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_ca8b1526a931_0001_001",
+        "title": "UG-higher-sem-fee-extension-circular.pdf (Page 1)",
+        "source_type": "pdf",
+        "snippet": "r.v college of engineering? bengaluru - 560 059 rve/ accts/& 84 /2025-2026 date: 16.10.2025 highersemesterugfeecircular "
+      }
+    ]
+  }
+}

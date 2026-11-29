@@ -1,0 +1,6 @@
+{
+  "min_text_length": 20,
+  "clean_phone_numbers": true,
+  "clean_urls": false,
+  "input_sources_count": 6
+}

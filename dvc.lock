@@ -1,0 +1,92 @@
+schema: '2.0'
+stages:
+  normalize:
+    cmd: cmd /c run_python.bat scripts/dvc_stage_normalize.py
+    deps:
+    - path: data/extracted/lmpp_companies.jsonl
+      hash: md5
+      md5: 316d1b67f81f689975eb5c91f3bcc518
+      size: 1075210
+    - path: data/extracted/pdf_pages.jsonl
+      hash: md5
+      md5: e7d74a07de7f120fa18e48437e951dd7
+      size: 217568
+    - path: data/extracted/placement_offers.jsonl
+      hash: md5
+      md5: bd17355fe20c1cfcd0afa49471d891c9
+      size: 350212
+    - path: data/extracted/rvce_website/pages.jsonl
+      hash: md5
+      md5: 20c1b2ac25a5776b88f4a952e762d6ed
+      size: 1359787
+    - path: scripts/dvc_stage_normalize.py
+      hash: md5
+      md5: 2f20d02bebc87b9680cf64c5b47d8b16
+      size: 5132
+    - path: src/normalization/canonical.py
+      hash: md5
+      md5: 31495049e324cec4c652b417410c1f20
+      size: 17132
+    params:
+      params.yaml:
+        normalize.min_text_length: 20
+    outs:
+    - path: data/canonical/campus_knowledge.jsonl
+      hash: md5
+      md5: e70ae65bb10b7e80088f96234f9e045c
+      size: 51719435
+  chunk:
+    cmd: cmd /c run_python.bat scripts/dvc_stage_chunk.py
+    deps:
+    - path: data/canonical/campus_knowledge.jsonl
+      hash: md5
+      md5: e70ae65bb10b7e80088f96234f9e045c
+      size: 51719435
+    - path: scripts/dvc_stage_chunk.py
+      hash: md5
+      md5: 6482066f92b225de56ab043bab72728d
+      size: 3061
+    - path: src/chunking/structure_chunker.py
+      hash: md5
+      md5: 2ef3f46b185323ea650374311ea7d1ee
+      size: 16816
+    params:
+      params.yaml:
+        chunking.chunk_overlap: 100
+        chunking.target_chunk_size: 800
+    outs:
+    - path: data/chunks/campus_chunks.jsonl
+      hash: md5
+      md5: cd39bf34587691fafa223896bf5ea4d8
+      size: 70914033
+    - path: data/context/context_statistics.json
+      hash: md5
+      md5: 5ec312c1c4d31da749fac251b639e417
+      size: 285
+    - path: data/context/document_relationships.json
+      hash: md5
+      md5: dd6283e747dbf515f43b7741632e50df
+      size: 2617654
+  evaluate_retrieval:
+    cmd: cmd /c run_python.bat scripts/dvc_stage_evaluate.py
+    deps:
+    - path: data/chunks/campus_chunks.jsonl
+      hash: md5
+      md5: cd39bf34587691fafa223896bf5ea4d8
+      size: 70914033
+    - path: scripts/dvc_stage_evaluate.py
+      hash: md5
+      md5: 413bdd1fa4c7f355f92040c719e8753b
+      size: 4613
+    - path: src/retrieval/hybrid.py
+      hash: md5
+      md5: 46ac0a9bdda3121a0287ac29b642776d
+      size: 13344
+    params:
+      params.yaml:
+        retrieval.top_k: 5
+    outs:
+    - path: data/reports/dvc_metrics.json
+      hash: md5
+      md5: dce60e9cb5c064ac988b1a0902096004
+      size: 1610
