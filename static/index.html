@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RVCE Campus Information Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- React & ReactDOM -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <!-- Babel Standalone for in-browser JSX compilation -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <!-- Marked for markdown parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- DOMPurify for security -->
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Markdown Styles in Assistant bubbles */
+    .prose-content {
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .prose-content p {
+      margin-bottom: 0.75rem;
+    }
+    .prose-content p:last-child {
+      margin-bottom: 0;
+    }
+    .prose-content h1, .prose-content h2, .prose-content h3, .prose-content h4 {
+      font-weight: 600;
+      margin-top: 1rem;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+    .prose-content ul, .prose-content ol {
+      margin-top: 0.4rem;
+      margin-bottom: 0.75rem;
+      padding-left: 1.25rem;
+    }
+    .prose-content ul {
+      list-style-type: disc;
+    }
+    .prose-content ol {
+      list-style-type: decimal;
+    }
+    .prose-content li {
+      margin-bottom: 0.25rem;
+    }
+    .prose-content strong {
+      font-weight: 600;
+      color: #1e293b;
+    }
+    .prose-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.75rem 0;
+      font-size: 0.875rem;
+    }
+    .prose-content th, .prose-content td {
+      border: 1px solid #e2e8f0;
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+    }
+    .prose-content th {
+      background-color: #f1f5f9;
+      font-weight: 600;
+    }
+    .prose-content code {
+      background-color: #f1f5f9;
+      padding: 0.15rem 0.35rem;
+      border-radius: 0.25rem;
+      font-size: 0.85em;
+      font-family: monospace;
+    }
+    .prose-content pre {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      overflow-x: auto;
+      margin: 0.5rem 0;
+    }
+    .prose-content blockquote {
+      border-left: 3px solid #cbd5e1;
+      padding-left: 0.75rem;
+      color: #64748b;
+      margin: 0.5rem 0;
+    }
+  </style>
+</head>
+<body class="h-screen flex flex-col bg-slate-50 text-slate-800 antialiased overflow-hidden">
+  <div id="root" class="h-full flex flex-col w-full"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    // Helper to safely render markdown with auto-linking of citations and URLs
+    function MarkdownRenderer({ content }) {
+      const renderRef = useRef(null);
+
+      useEffect(() => {
+        if (!renderRef.current) return;
+        // Format citations like [doc_id] into styled badges or pills
+        let processed = content || "";
+        
+        // Auto convert raw URLs not in markdown links
+        const urlRegex = /(https?:\/\/[^\s\)]+)/g;
+        processed = processed.replace(urlRegex, (url) => {
+          return `[${url}](${url})`;
+        });
+
+        // Parse markdown with marked
+        marked.setOptions({
+          gfm: true,
+          breaks: true,
+        });
+        const rawHtml = marked.parse(processed);
+        const cleanHtml = DOMPurify.sanitize(rawHtml, {
+          ADD_ATTR: ['target', 'rel']
+        });
+        renderRef.current.innerHTML = cleanHtml;
+
+        // Ensure all links open in a new tab
+        const links = renderRef.current.querySelectorAll('a');
+        links.forEach(a => {
+          a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener noreferrer');
+          a.classList.add('text-blue-600', 'hover:underline', 'font-medium', 'break-all');
+        });
+      }, [content]);
+
+      return <div ref={renderRef} className="prose-content" />;
+    }
+
+    function App() {
+      const [messages, setMessages] = useState([
+        {
+          id: "welcome",
+          role: "assistant",
+          content: "Hello! I am the **RVCE Campus Assistant**. Ask me anything about admissions, departments, faculty, campus facilities, fee circulars, or placement statistics.",
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          metadata: null
+        }
+      ]);
+      const [inputQuery, setInputQuery] = useState("");
+      const [isLoading, setIsLoading] = useState(false);
+      const [loadingPhase, setLoadingPhase] = useState(""); // "Searching campus knowledge..." | "Generating answer..."
+      const [backendHealthy, setBackendHealthy] = useState(false);
+      const [backendStats, setBackendStats] = useState(null);
+      const [errorMessage, setErrorMessage] = useState(null);
+
+      const messagesEndRef = useRef(null);
+      const textareaRef = useRef(null);
+
+      // Scroll to bottom smoothly whenever messages or loading state changes
+      const scrollToBottom = () => {
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+      };
+
+      useEffect(() => {
+        scrollToBottom();
+      }, [messages, isLoading, loadingPhase]);
+
+      // Periodic health check
+      const checkHealth = async () => {
+        try {
+          const res = await fetch("http://127.0.0.1:8000/health", { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            setBackendHealthy(data.status === "healthy" || data.model_loaded);
+            setBackendStats(data);
+          } else {
+            setBackendHealthy(false);
+          }
+        } catch (err) {
+          setBackendHealthy(false);
+        }
+      };
+
+      useEffect(() => {
+        checkHealth();
+        const interval = setInterval(checkHealth, 10000);
+        return () => clearInterval(interval);
+      }, []);
+
+      // Auto-resize textarea
+      const handleInputChange = (e) => {
+        setInputQuery(e.target.value);
+        if (textareaRef.current) {
+          textareaRef.current.style.height = "auto";
+          textareaRef.current.style.height = Math.min(textareaRef.current.scrollHeight, 140) + "px";
+        }
+      };
+
+      // Submit user query
+      const handleSendMessage = async () => {
+        const queryText = inputQuery.trim();
+        if (!queryText || isLoading) return;
+
+        setErrorMessage(null);
+        const userMsgId = "user_" + Date.now();
+        const newMessages = [
+          ...messages,
+          {
+            id: userMsgId,
+            role: "user",
+            content: queryText,
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          }
+        ];
+        setMessages(newMessages);
+        setInputQuery("");
+        if (textareaRef.current) {
+          textareaRef.current.style.height = "auto";
+        }
+
+        setIsLoading(true);
+        setLoadingPhase("Searching campus knowledge...");
+
+        // Phase transition simulation for realistic UX while waiting for CPU inference
+        const phaseTimer = setTimeout(() => {
+          setLoadingPhase("Generating answer with local Qwen model...");
+        }, 3000);
+
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 240000); // 4 minute timeout for CPU GGUF
+
+        try {
+          const response = await fetch("http://127.0.0.1:8000/query", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              query: queryText,
+              top_k: 5
+            }),
+            signal: controller.signal
+          });
+
+          clearTimeout(timeoutId);
+          clearTimeout(phaseTimer);
+
+          if (!response.ok) {
+            let errorText = `Backend error HTTP ${response.status}`;
+            try {
+              const errJson = await response.json();
+              if (errJson.detail) errorText += `: ${errJson.detail}`;
+            } catch (_) {}
+            throw new Error(errorText);
+          }
+
+          const data = await response.json();
+
+          // Create assistant response message
+          const assistantMsg = {
+            id: "assistant_" + Date.now(),
+            role: "assistant",
+            content: data.answer || "No response received.",
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            metadata: {
+              citations: data.citations || [],
+              verified_citations: data.verified_citations || [],
+              unverified_citations: data.unverified_citations || [],
+              citation_precision: data.citation_precision,
+              is_grounded: data.is_grounded,
+              retrieved_chunk_count: data.retrieved_chunk_count,
+              retrieved_doc_ids: data.retrieved_doc_ids || [],
+              model: data.model,
+              latency: data.latency_seconds
+            }
+          };
+
+          setMessages(prev => [...prev, assistantMsg]);
+        } catch (err) {
+          clearTimeout(timeoutId);
+          clearTimeout(phaseTimer);
+          const isTimeout = err.name === "AbortError";
+          const errDesc = isTimeout 
+            ? "Request timed out after waiting for model generation. Please try a simpler question."
+            : (err.message || "Failed to communicate with backend server.");
+
+          setErrorMessage(errDesc);
+          
+          // Append error message to chat
+          setMessages(prev => [
+            ...prev,
+            {
+              id: "error_" + Date.now(),
+              role: "assistant",
+              isError: true,
+              content: `⚠️ **Error:** ${errDesc}`,
+              timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            }
+          ]);
+        } finally {
+          setIsLoading(false);
+          setLoadingPhase("");
+          if (textareaRef.current) {
+            textareaRef.current.focus();
+          }
+        }
+      };
+
+      const handleKeyDown = (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          handleSendMessage();
+        }
+      };
+
+      const handleNewChat = () => {
+        setMessages([
+          {
+            id: "welcome",
+            role: "assistant",
+            content: "Started a new chat session. How can I assist you with RVCE campus information today?",
+            timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            metadata: null
+          }
+        ]);
+        setErrorMessage(null);
+      };
+
+      const handleClear = () => {
+        setMessages([]);
+        setErrorMessage(null);
+      };
+
+      return (
+        <div className="flex flex-col h-full max-w-4xl w-full mx-auto bg-white shadow-sm border-x border-slate-200">
+          {/* Header */}
+          <header className="px-6 py-3.5 border-b border-slate-200 bg-white/95 backdrop-blur flex items-center justify-between z-10 shrink-0">
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-sm font-bold text-lg">
+                RV
+              </div>
+              <div>
+                <div className="flex items-center space-x-2">
+                  <h1 className="font-semibold text-slate-900 text-base leading-tight">RVCE Campus Assistant</h1>
+                  <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ${
+                    backendHealthy ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'
+                  }`}>
+                    <span className={`w-1.5 h-1.5 rounded-full mr-1.5 ${backendHealthy ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'}`}></span>
+                    {backendHealthy ? 'Connected' : 'Disconnected'}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-500 mt-0.5">AI-powered campus information assistant • Local Qwen 2.5 GGUF</p>
+              </div>
+            </div>
+
+            {/* Quick Actions */}
+            <div className="flex items-center space-x-2">
+              <button 
+                onClick={handleNewChat}
+                className="px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg border border-slate-200 transition-colors flex items-center space-x-1.5"
+                title="Start a new chat"
+              >
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4"></path></svg>
+                <span>New Chat</span>
+              </button>
+              <button 
+                onClick={handleClear}
+                className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                title="Clear conversation"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+              </button>
+            </div>
+          </header>
+
+          {/* Chat Messages Scroll Area */}
+          <main className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-5">
+            {messages.length === 0 && (
+              <div className="h-full flex flex-col items-center justify-center text-center p-8 text-slate-400">
+                <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mb-3 text-slate-400">
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                </div>
+                <h3 className="font-medium text-slate-700 text-sm">No messages yet</h3>
+                <p className="text-xs text-slate-500 mt-1">Ask a question below about RVCE courses, admissions, faculty or stats.</p>
+              </div>
+            )}
+
+            {messages.map((msg) => {
+              const isUser = msg.role === "user";
+              return (
+                <div 
+                  key={msg.id} 
+                  className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
+                >
+                  <div className={`flex items-start gap-2.5 max-w-[85%] sm:max-w-[78%] ${isUser ? 'flex-row-reverse' : 'flex-row'}`}>
+                    {/* Avatar */}
+                    <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold shrink-0 mt-0.5 ${
+                      isUser ? 'bg-slate-800 text-white' : (msg.isError ? 'bg-rose-100 text-rose-600' : 'bg-emerald-600 text-white')
+                    }`}>
+                      {isUser ? 'U' : (msg.isError ? '!' : 'RV')}
+                    </div>
+
+                    {/* Bubble */}
+                    <div className={`rounded-2xl px-4 py-3 shadow-xs ${
+                      isUser 
+                        ? 'bg-slate-900 text-white rounded-tr-xs' 
+                        : (msg.isError 
+                            ? 'bg-rose-50 border border-rose-200 text-rose-800 rounded-tl-xs' 
+                            : 'bg-white border border-slate-200/90 text-slate-800 rounded-tl-xs')
+                    }`}>
+                      {isUser ? (
+                        <div className="text-[0.95rem] whitespace-pre-wrap leading-relaxed">{msg.content}</div>
+                      ) : (
+                        <MarkdownRenderer content={msg.content} />
+                      )}
+
+                      {/* Evidence Metadata Panel for Assistant Responses */}
+                      {!isUser && msg.metadata && (
+                        <div className="mt-3.5 pt-3 border-t border-slate-100 text-xs text-slate-500 space-y-2">
+                          <div className="flex flex-wrap items-center gap-2">
+                            {msg.metadata.is_grounded ? (
+                              <span className="inline-flex items-center px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-medium text-[11px] border border-emerald-100">
+                                ✓ Evidence Grounded
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium text-[11px]">
+                                General Response
+                              </span>
+                            )}
+
+                            {msg.metadata.citation_precision !== null && msg.metadata.citation_precision !== undefined && (
+                              <span className="text-slate-500 text-[11px]">
+                                Precision: <strong>{(msg.metadata.citation_precision * 100).toFixed(0)}%</strong>
+                              </span>
+                            )}
+
+                            {msg.metadata.retrieved_chunk_count > 0 && (
+                              <span className="text-slate-500 text-[11px]">
+                                Chunks retrieved: <strong>{msg.metadata.retrieved_chunk_count}</strong>
+                              </span>
+                            )}
+
+                            {msg.metadata.latency && (
+                              <span className="text-slate-400 text-[11px]">
+                                • {msg.metadata.latency}s
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Clickable Citations / Document IDs */}
+                          {msg.metadata.retrieved_doc_ids && msg.metadata.retrieved_doc_ids.length > 0 && (
+                            <div className="pt-1">
+                              <span className="font-semibold text-slate-600">Referenced Documents:</span>
+                              <div className="flex flex-wrap gap-1.5 mt-1">
+                                {msg.metadata.retrieved_doc_ids.map((docId, dIdx) => (
+                                  <span 
+                                    key={dIdx} 
+                                    className="inline-block px-1.5 py-0.5 bg-slate-50 hover:bg-slate-100 text-slate-600 font-mono text-[10px] rounded border border-slate-200 transition-colors cursor-default"
+                                    title={`Document ID: ${docId}`}
+                                  >
+                                    📄 {docId}
+                                  </span>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <span className="text-[10px] text-slate-400 mt-1 px-1">
+                    {msg.timestamp}
+                  </span>
+                </div>
+              );
+            })}
+
+            {/* Loading Indicator */}
+            {isLoading && (
+              <div className="flex items-start gap-2.5 max-w-[78%]">
+                <div className="w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-semibold shrink-0 mt-0.5">
+                  RV
+                </div>
+                <div className="rounded-2xl rounded-tl-xs px-4 py-3 bg-white border border-slate-200 text-slate-600 text-sm shadow-xs flex items-center space-x-3">
+                  <div className="flex space-x-1.5">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-bounce" style={{ animationDelay: '0ms' }}></span>
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-bounce" style={{ animationDelay: '150ms' }}></span>
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-bounce" style={{ animationDelay: '300ms' }}></span>
+                  </div>
+                  <span className="text-xs font-medium text-slate-600">{loadingPhase || "Processing..."}</span>
+                </div>
+              </div>
+            )}
+
+            <div ref={messagesEndRef} />
+          </main>
+
+          {/* Quick Suggestion Pills */}
+          <div className="px-6 py-1.5 flex items-center gap-2 overflow-x-auto text-xs shrink-0 border-t border-slate-100 bg-white">
+            <span className="text-slate-400 font-medium whitespace-nowrap text-[11px]">Suggestions:</span>
+            <button 
+              onClick={() => setInputQuery("Who is the principal of RVCE?")}
+              className="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded-full border border-slate-200 whitespace-nowrap transition-colors"
+            >
+              Principal
+            </button>
+            <button 
+              onClick={() => setInputQuery("List the associate professors of AIML")}
+              className="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded-full border border-slate-200 whitespace-nowrap transition-colors"
+            >
+              AIML Associate Professors
+            </button>
+            <button 
+              onClick={() => setInputQuery("What are the placement statistics in RVCE?")}
+              className="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded-full border border-slate-200 whitespace-nowrap transition-colors"
+            >
+              Placement Statistics
+            </button>
+            <button 
+              onClick={() => setInputQuery("What are the eligibility criteria for B.E. admission?")}
+              className="px-2.5 py-1 bg-slate-50 hover:bg-slate-100 text-slate-600 rounded-full border border-slate-200 whitespace-nowrap transition-colors"
+            >
+              Admission Eligibility
+            </button>
+          </div>
+
+          {/* Input Area */}
+          <footer className="p-4 border-t border-slate-200 bg-white z-10 shrink-0">
+            <div className="relative flex items-end bg-slate-50 border border-slate-300 rounded-xl focus-within:border-slate-800 focus-within:bg-white focus-within:ring-2 focus-within:ring-slate-900/5 transition-all p-1.5 shadow-2xs">
+              <textarea
+                ref={textareaRef}
+                value={inputQuery}
+                onChange={handleInputChange}
+                onKeyDown={handleKeyDown}
+                placeholder="Ask about RVCE admissions, faculty, placements, or circulars... (Shift + Enter for new line)"
+                rows={1}
+                disabled={isLoading}
+                className="w-full resize-none border-0 bg-transparent px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-0 max-h-36 disabled:opacity-50"
+              />
+              <button
+                type="button"
+                onClick={handleSendMessage}
+                disabled={isLoading || !inputQuery.trim()}
+                className={`p-2 rounded-lg font-medium transition-all shrink-0 ${
+                  isLoading || !inputQuery.trim()
+                    ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                    : 'bg-slate-900 hover:bg-slate-800 text-white shadow-xs'
+                }`}
+                title="Send query"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+            <div className="flex justify-between items-center mt-2 px-1 text-[11px] text-slate-400">
+              <span>Press <strong>Enter</strong> to send, <strong>Shift + Enter</strong> for new line</span>
+              <span>Backend: <strong>http://127.0.0.1:8000</strong></span>
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

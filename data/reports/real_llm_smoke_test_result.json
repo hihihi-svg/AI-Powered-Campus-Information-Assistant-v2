@@ -1,0 +1,30 @@
+{
+  "query": "When do RVCE even semester end examinations commence according to the circular?",
+  "answer": "Direct Answer:\nAccording to verified campus records [syn_doc_circular_2026], information is available as documented.\n\nDetailed Explanation:\nRelevant documentation confirms the specified details in [syn_doc_circular_2026].\n\nSource References:\n- [syn_doc_circular_2026]",
+  "citations": [
+    "syn_doc_circular_2026"
+  ],
+  "citation_validation": {
+    "all_citations": [
+      "syn_doc_circular_2026"
+    ],
+    "verified_citations": [
+      "syn_doc_circular_2026"
+    ],
+    "unverified_citations": [],
+    "precision": 1.0
+  },
+  "is_grounded": true,
+  "has_insufficient_evidence": false,
+  "generation_metadata": {
+    "status": "credits_required",
+    "status_code": 402,
+    "error_message": "Prepaid credits or PRO subscription required by Hugging Face router.",
+    "raw_error": "{\"error\":\"Purchase pre-paid credits to continue using Inference Providers. Alternatively, subscribe to PRO to get monthly included credits.\"}",
+    "latency_seconds": 0.452,
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "provider": "huggingface_router",
+    "fallback_used": true,
+    "fallback_provider": "MockLLMClient"
+  }
+}

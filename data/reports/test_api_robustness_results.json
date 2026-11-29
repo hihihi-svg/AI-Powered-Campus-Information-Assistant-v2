@@ -1,0 +1,102 @@
+[
+  {
+    "test_num": 1,
+    "name": "Health Endpoint Check",
+    "endpoint": "/health",
+    "status_code": 200,
+    "expected_status": 200,
+    "latency_sec": 0.01,
+    "passed": true,
+    "response_preview": "{'status': 'healthy', 'model_loaded': True, 'model_path': 'models\\\\qwen2.5-1.5b-instruct-q4_k_m.gguf', 'qdrant_points': 10009, 'collection_name': 'rvce_campus_knowledge'}"
+  },
+  {
+    "test_num": 2,
+    "name": "List Associate Professors of AIML (Target Failure Query)",
+    "endpoint": "/query",
+    "status_code": 200,
+    "expected_status": 200,
+    "latency_sec": 118.869,
+    "passed": true,
+    "response_preview": "{'query': 'List the associate professors of AIML', 'answer': '**Direct Answer:**\\nThe associate professors of AIML are Dr. Sowmya M, Dr. Sandhya S, Dr. Nagaraja G.S, Dr. Vinay Hegde, Dr. Praveena T, D"
+  },
+  {
+    "test_num": 3,
+    "name": "Principal Single Fact Query",
+    "endpoint": "/query",
+    "status_code": 200,
+    "expected_status": 200,
+    "latency_sec": 78.226,
+    "passed": true,
+    "response_preview": "{'query': 'Who is the principal of RVCE?', 'answer': 'The principal of RVCE is Dr. K.N. Subramanya. This can be determined from the information provided in the context evidence, which states: \"Dr. K.N"
+  },
+  {
+    "test_num": 4,
+    "name": "Placement Statistics Query",
+    "endpoint": "/query",
+    "status_code": 200,
+    "expected_status": 200,
+    "latency_sec": 81.733,
+    "passed": true,
+    "response_preview": "{'query': 'What are the placement statistics and highest package offered?', 'answer': 'The Department of Industrial Engineering and Management has achieved over 70% placement in the past three years, "
+  },
+  {
+    "test_num": 5,
+    "name": "Academic Departments Query",
+    "endpoint": "/query",
+    "status_code": 200,
+    "expected_status": 200,
+    "latency_sec": 83.827,
+    "passed": true,
+    "response_preview": "{'query': 'What engineering programs and departments are available at RVCE?', 'answer': 'RVCE offers a wide range of undergraduate and postgraduate programs. The department of Electrical and Electroni"
+  },
+  {
+    "test_num": 6,
+    "name": "Admissions Eligibility Query",
+    "endpoint": "/query",
+    "status_code": 200,
+    "expected_status": 200,
+    "latency_sec": 103.478,
+    "passed": true,
+    "response_preview": "{'query': 'What are the eligibility criteria for B.E. admission at RVCE?', 'answer': 'The eligibility criteria for B.E. admission at RVCE are as follows:\\n\\n1. For General Merit Candidates:\\n   - A ca"
+  },
+  {
+    "test_num": 7,
+    "name": "No Relevant Evidence Query (Out of domain / Refusal)",
+    "endpoint": "/query",
+    "status_code": 200,
+    "expected_status": 200,
+    "latency_sec": 149.491,
+    "passed": true,
+    "response_preview": "{'query': 'What was the exact cafeteria samosa price in 1982?', 'answer': 'The provided context does not contain any information about the cafeteria samosa price in 1982. Therefore, the available camp"
+  },
+  {
+    "test_num": 8,
+    "name": "Validation Error: Too short query",
+    "endpoint": "/query",
+    "status_code": 422,
+    "expected_status": 422,
+    "latency_sec": 0.023,
+    "passed": true,
+    "response_preview": "{'detail': [{'type': 'string_too_short', 'loc': ['body', 'query'], 'msg': 'String should have at least 2 characters', 'input': 'a', 'ctx': {'min_length': 2}}]}"
+  },
+  {
+    "test_num": 9,
+    "name": "Validation Error: Invalid top_k (< 1)",
+    "endpoint": "/query",
+    "status_code": 422,
+    "expected_status": 422,
+    "latency_sec": 0.012,
+    "passed": true,
+    "response_preview": "{'detail': [{'type': 'greater_than_equal', 'loc': ['body', 'top_k'], 'msg': 'Input should be greater than or equal to 1', 'input': 0, 'ctx': {'ge': 1}}]}"
+  },
+  {
+    "test_num": 10,
+    "name": "Validation Error: Invalid top_k (> 20)",
+    "endpoint": "/query",
+    "status_code": 422,
+    "expected_status": 422,
+    "latency_sec": 0.014,
+    "passed": true,
+    "response_preview": "{'detail': [{'type': 'less_than_equal', 'loc': ['body', 'top_k'], 'msg': 'Input should be less than or equal to 20', 'input': 50, 'ctx': {'le': 20}}]}"
+  }
+]

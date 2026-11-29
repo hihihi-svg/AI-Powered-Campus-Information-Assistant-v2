@@ -1,0 +1,145 @@
+{
+  "generated_at": "2026-11-28T19:08:41+00:00",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "vector_store": "qdrant",
+  "collection_name": "rvce_campus_knowledge",
+  "vector_dimension": 384,
+  "total_chunks_indexed": 8992,
+  "canonical_documents_covered": 6675,
+  "canonical_documents_coverage_pct": 100.0,
+  "cache_statistics": {
+    "cache_database": "data\\embeddings\\cache\\embedding_cache.db",
+    "total_cached_vectors": 7890,
+    "cache_hits": 7802,
+    "newly_computed": 0
+  },
+  "retrieval_verification": [
+    {
+      "query": "What are the admission fees for first year BE under management quota?",
+      "filter": null,
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.7862,
+          "chunk_id": "chk_doc_pdf_pdfpage_896e0c954203_0001_002",
+          "document_id": "doc_pdf_pdfpage_896e0c954203_0001",
+          "source_type": "pdf",
+          "title": "1ST-YEAR-BE-PROGRAM-MANAGEMENT-QUOTA-ADMISSION-2026-27.pdf (Page 1)"
+        },
+        {
+          "rank": 2,
+          "score": 0.7793,
+          "chunk_id": "chk_doc_pdf_pdfpage_3cf33e4e9fa5_0001_001",
+          "document_id": "doc_pdf_pdfpage_3cf33e4e9fa5_0001",
+          "source_type": "pdf",
+          "title": "3-COMEDK-QUOTA-ADMISSION-PROCESS-FEES-DETAILS-FOR-1ST-YEAR-B.E-2026-27-1.pdf (Page 1)"
+        },
+        {
+          "rank": 3,
+          "score": 0.7546,
+          "chunk_id": "chk_doc_pdf_pdfpage_463ec703933a_0001_001",
+          "document_id": "doc_pdf_pdfpage_463ec703933a_0001",
+          "source_type": "pdf",
+          "title": "4-MQ-QUOTA-ADMISSION-PROCESS-FEES-DETAILS-FOR-1ST-YEAR-B.E-2026-27.pdf (Page 1)"
+        }
+      ]
+    },
+    {
+      "query": "PhonePe placement eligibility criteria and package CTC",
+      "filter": {
+        "source_type": "website_third_party"
+      },
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.7644,
+          "chunk_id": "chk_doc_lmpp_69edb0da1dafb58cccd88cbb_001",
+          "document_id": "doc_lmpp_69edb0da1dafb58cccd88cbb",
+          "source_type": "website_third_party",
+          "title": "Placement Preparation & Company Profile: PhonePe"
+        },
+        {
+          "rank": 2,
+          "score": 0.7499,
+          "chunk_id": "chk_doc_lmpp_69fae2df460d65709c902f96_001",
+          "document_id": "doc_lmpp_69fae2df460d65709c902f96",
+          "source_type": "website_third_party",
+          "title": "Placement Preparation & Company Profile: Nokia"
+        },
+        {
+          "rank": 3,
+          "score": 0.7474,
+          "chunk_id": "chk_doc_lmpp_69edb0e01dafb58cccd88d17_001",
+          "document_id": "doc_lmpp_69edb0e01dafb58cccd88d17",
+          "source_type": "website_third_party",
+          "title": "Placement Preparation & Company Profile: Telstra"
+        }
+      ]
+    },
+    {
+      "query": "Which companies offered placements in Information Science?",
+      "filter": {
+        "source_type": "placement_offers"
+      },
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.6783,
+          "chunk_id": "chk_doc_offer_639d0c08-3ced-4bb2-ad98-4019ea02a581_001",
+          "document_id": "doc_offer_639d0c08-3ced-4bb2-ad98-4019ea02a581",
+          "source_type": "placement_offers",
+          "title": "Placement Offer: Infosys - ISE (FTE)"
+        },
+        {
+          "rank": 2,
+          "score": 0.6783,
+          "chunk_id": "chk_doc_offer_51899826-5273-4789-9b50-7a9ee5b63613_001",
+          "document_id": "doc_offer_51899826-5273-4789-9b50-7a9ee5b63613",
+          "source_type": "placement_offers",
+          "title": "Placement Offer: Infosys - ISE (FTE)"
+        },
+        {
+          "rank": 3,
+          "score": 0.6781,
+          "chunk_id": "chk_doc_offer_316659a1-f26e-40fa-a07b-289f4ec87611_001",
+          "document_id": "doc_offer_316659a1-f26e-40fa-a07b-289f4ec87611",
+          "source_type": "placement_offers",
+          "title": "Placement Offer: Infosys - ISE (FTE)"
+        }
+      ]
+    },
+    {
+      "query": "Fee payment extension circular dates",
+      "filter": {
+        "source_type": "pdf"
+      },
+      "hits": [
+        {
+          "rank": 1,
+          "score": 0.7757,
+          "chunk_id": "chk_doc_pdf_pdfpage_8c1029cccf06_0001_001",
+          "document_id": "doc_pdf_pdfpage_8c1029cccf06_0001",
+          "source_type": "pdf",
+          "title": "Fee-payment-extension-circular-28.09.26.pdf (Page 1)"
+        },
+        {
+          "rank": 2,
+          "score": 0.7222,
+          "chunk_id": "chk_doc_pdf_pdfpage_22e61ca6413e_0001_001",
+          "document_id": "doc_pdf_pdfpage_22e61ca6413e_0001",
+          "source_type": "pdf",
+          "title": "UG-Higher-Semester-Fee-Circular_2025.pdf (Page 1)"
+        },
+        {
+          "rank": 3,
+          "score": 0.7002,
+          "chunk_id": "chk_doc_pdf_pdfpage_ad1a9f97d6e0_0001_001",
+          "document_id": "doc_pdf_pdfpage_ad1a9f97d6e0_0001",
+          "source_type": "pdf",
+          "title": "UG-PG-Higher-semester-Fee-circular2026-27.pdf (Page 1)"
+        }
+      ]
+    }
+  ],
+  "status": "PASS"
+}

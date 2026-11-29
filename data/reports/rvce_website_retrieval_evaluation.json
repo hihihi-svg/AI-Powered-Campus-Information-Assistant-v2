@@ -1,0 +1,474 @@
+{
+  "timestamp": "2026-11-29T14:44:27+0530",
+  "total_queries": 8,
+  "total_qdrant_points": 10009,
+  "total_bm25_chunks": 33895,
+  "queries_with_website_chunks": 8,
+  "all_queries_grounded": false,
+  "results": [
+    {
+      "query_id": "q1",
+      "category": "Leadership / Institutional",
+      "query": "Who is the principal of RVCE?",
+      "retrieval": {
+        "latency_seconds": 0.594,
+        "total_chunks": 5,
+        "website_chunks_count": 3,
+        "chunks": [
+          {
+            "source_type": "rvce_website",
+            "score": 0.01639,
+            "title": "Key Executives - RVCE Main",
+            "source_url": "https://rvce.edu.in/about_us/key-executives/",
+            "excerpt": "[Key Executives - RVCE Main] Page title: Key Executives - RVCE Main Source URL: https://rvce.edu.in/..."
+          },
+          {
+            "source_type": "email",
+            "score": 0.01639,
+            "title": "Fwd: Invitation for Students to Participate in the Women Who Master Hackathon Aspire For Her X Logitech",
+            "source_url": null,
+            "excerpt": "Subject: Fwd: Invitation for Students to Participate in the Women Who Master Hackathon Aspire For He..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01613,
+            "title": "Key Executives - RVCE Main",
+            "source_url": "https://rvce.edu.in/about_us/key-executives/",
+            "excerpt": "[Key Executives - RVCE Main] ## Dr. Padmashree T  Associate Dean-PG Studies (IS)  adean.is@rvce.edu...."
+          },
+          {
+            "source_type": "email",
+            "score": 0.01613,
+            "title": "SDG -9 groups under the guidance of Principal sir",
+            "source_url": null,
+            "excerpt": "Subject: SDG -9 groups under the guidance of Principal sir From: Saraswathi K. <ksaraswathi@rvce.edu..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01587,
+            "title": "Key Executives - RVCE Main",
+            "source_url": "https://rvce.edu.in/about_us/key-executives/",
+            "excerpt": "[Key Executives - RVCE Main] Section: Dr. Nagashree N Rao hod.bt@rvce.edu.in  ## Dr. Jagadish H Pati..."
+          }
+        ]
+      },
+      "generation": {
+        "latency_seconds": 110.98,
+        "answer": "The principal of RVCE is Dr. K.N. Subramanya. This information is provided on the RVCE website under the Key Executives section, specifically in the \"Key Executives - RVCE Main\" document. The principal's contact details are listed as principal@rvce.edu.in....",
+        "citations": [],
+        "verified_citations": [],
+        "unverified_citations": [],
+        "citation_precision": null,
+        "is_grounded": false,
+        "grounding_status": "uncited"
+      },
+      "total_latency_seconds": 111.574
+    },
+    {
+      "query_id": "q2",
+      "category": "Academic Departments",
+      "query": "What engineering departments are available at RVCE?",
+      "retrieval": {
+        "latency_seconds": 0.843,
+        "total_chunks": 5,
+        "website_chunks_count": 5,
+        "chunks": [
+          {
+            "source_type": "rvce_website",
+            "score": 0.01639,
+            "title": "About the Department — Electrical and Electronics Engineering (about the department)",
+            "source_url": "https://rvce.edu.in/department/eee/about_the_department/",
+            "excerpt": "[About the Department — Electrical and Electronics Engineering (about the department) | Electrical a..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01639,
+            "title": "FAQ - RVCE Main",
+            "source_url": "https://rvce.edu.in/about_us/faq/",
+            "excerpt": "[FAQ - RVCE Main] Section: Frequently Asked Questions (FAQs) For KEA and COMEDK seats, the fees are ..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01613,
+            "title": "Facilities — Electronics and Instrumentation Engineering",
+            "source_url": "https://rvce.edu.in/department/eim/facilities/",
+            "excerpt": "[Facilities — Electronics and Instrumentation Engineering | Electronics and Instrumentation Engineer..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01613,
+            "title": "Admissions - RVCE Main",
+            "source_url": "https://rvce.edu.in/admissions/",
+            "excerpt": "[Admissions - RVCE Main] Section: Frequently asked Questions (FAQ) Where can I check the cut-off ran..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01587,
+            "title": "Facilities | RVCE Physics Department — Electronics and Telecommunication Engineering",
+            "source_url": "https://rvce.edu.in/department/etc/facilities/",
+            "excerpt": "[Facilities | RVCE Physics Department — Electronics and Telecommunication Engineering | Electronics ..."
+          }
+        ]
+      },
+      "generation": {
+        "latency_seconds": 66.2,
+        "answer": "The RVCE offers the following engineering departments:\n\n1. Electrical and Electronics Engineering (EEE)\n2. Electronics and Instrumentation Engineering (EIM)\n3. Electronics and Telecommunication Engineering (ETC)\n\nThese departments provide B.E., M.Tech., M.Sc. by Research, and Ph....",
+        "citations": [],
+        "verified_citations": [],
+        "unverified_citations": [],
+        "citation_precision": null,
+        "is_grounded": false,
+        "grounding_status": "uncited"
+      },
+      "total_latency_seconds": 67.043
+    },
+    {
+      "query_id": "q3",
+      "category": "Admissions",
+      "query": "What are the eligibility requirements for admission into undergraduate B.E. programmes at RVCE?",
+      "retrieval": {
+        "latency_seconds": 0.802,
+        "total_chunks": 5,
+        "website_chunks_count": 5,
+        "chunks": [
+          {
+            "source_type": "rvce_website",
+            "score": 0.03202,
+            "title": "Admissions - RVCE Main",
+            "source_url": "https://rvce.edu.in/admissions/",
+            "excerpt": "[Admissions - RVCE Main] Page title: Admissions - RVCE Main Source URL: https://rvce.edu.in/admissio..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.032,
+            "title": "Admissions - RVCE Main",
+            "source_url": "https://rvce.edu.in/admissions/",
+            "excerpt": "[Admissions - RVCE Main] Section: Eligibility for NRI / OCI / PIO / Nepal Citizens under Supernumera..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01639,
+            "title": "FAQ - RVCE Main",
+            "source_url": "https://rvce.edu.in/about_us/faq/",
+            "excerpt": "[FAQ - RVCE Main] Section: Frequently Asked Questions (FAQs) For KEA and COMEDK seats, the fees are ..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01613,
+            "title": "Admissions - RVCE Main",
+            "source_url": "https://rvce.edu.in/admissions/",
+            "excerpt": "[Admissions - RVCE Main] Section: Frequently asked Questions (FAQ) Where can I check the cut-off ran..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01587,
+            "title": "Admissions - RVCE Main",
+            "source_url": "https://rvce.edu.in/admissions/",
+            "excerpt": "[Admissions - RVCE Main] Section: 2. Admission for PhD in RVCE | Research centres: | | --- | | Dept...."
+          }
+        ]
+      },
+      "generation": {
+        "latency_seconds": 134.17,
+        "answer": "The eligibility requirements for admission into undergraduate B.E. programmes at RVCE are as follows:\n\n1. For General Merit Candidates:\n   - A candidate must have passed 2nd PUC / 12th Standard / equivalent examination with English as one of the languages.\n   - Minimum 45% aggreg...",
+        "citations": [],
+        "verified_citations": [],
+        "unverified_citations": [],
+        "citation_precision": null,
+        "is_grounded": false,
+        "grounding_status": "uncited"
+      },
+      "total_latency_seconds": 134.972
+    },
+    {
+      "query_id": "q4",
+      "category": "Academic Circulars & Planning",
+      "query": "What academic circulars or course planning details are published for undergraduate students?",
+      "retrieval": {
+        "latency_seconds": 0.425,
+        "total_chunks": 5,
+        "website_chunks_count": 5,
+        "chunks": [
+          {
+            "source_type": "rvce_website",
+            "score": 0.03252,
+            "title": "Academic Circular - RVCE Main",
+            "source_url": "https://rvce.edu.in/academic-circular/",
+            "excerpt": "[Academic Circular - RVCE Main] Page title: Academic Circular - RVCE Main Source URL: https://rvce.e..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.03128,
+            "title": "B.E first year Academic circulars - RVCE Main",
+            "source_url": "https://rvce.edu.in/b-e-first-year-academic-circulars/",
+            "excerpt": "[B.E first year Academic circulars - RVCE Main] Page title: B.E first year Academic circulars - RVCE..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.03058,
+            "title": "B.E first year Academic circulars - RVCE Main",
+            "source_url": "https://rvce.edu.in/b-e-first-year-academic-circulars/",
+            "excerpt": "[B.E first year Academic circulars - RVCE Main] Section: B.E first year Academic circulars > Academi..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01639,
+            "title": "Admissions - RVCE Main",
+            "source_url": "https://rvce.edu.in/admissions/",
+            "excerpt": "[Admissions - RVCE Main] Section: Frequently asked Questions (FAQ) Where can I check the cut-off ran..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01587,
+            "title": "FAQ - RVCE Main",
+            "source_url": "https://rvce.edu.in/about_us/faq/",
+            "excerpt": "[FAQ - RVCE Main] Section: Frequently Asked Questions (FAQs) For KEA and COMEDK seats, the fees are ..."
+          }
+        ]
+      },
+      "generation": {
+        "latency_seconds": 160.23,
+        "answer": "**Direct Answer:**\nUndergraduate students can find foundational academic circulars and course planning details on the RVCE website. These include:\n\n- **B.E. First Year Academic Circulars**: These provide information on foundational academic circulars, updates on VTU/Autonomous sc...",
+        "citations": [],
+        "verified_citations": [],
+        "unverified_citations": [],
+        "citation_precision": null,
+        "is_grounded": false,
+        "grounding_status": "uncited"
+      },
+      "total_latency_seconds": 160.655
+    },
+    {
+      "query_id": "q5",
+      "category": "Examinations",
+      "query": "What examination-related information and guidelines are published on the RVCE website?",
+      "retrieval": {
+        "latency_seconds": 0.766,
+        "total_chunks": 5,
+        "website_chunks_count": 4,
+        "chunks": [
+          {
+            "source_type": "rvce_website",
+            "score": 0.03103,
+            "title": "Academic Circular - RVCE Main",
+            "source_url": "https://rvce.edu.in/academic-circular/",
+            "excerpt": "[Academic Circular - RVCE Main] Page title: Academic Circular - RVCE Main Source URL: https://rvce.e..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01639,
+            "title": "Academics and Examinations - RVCE Main",
+            "source_url": "https://rvce.edu.in/academics_and_examinations/",
+            "excerpt": "[Academics and Examinations - RVCE Main] Page title: Academics and Examinations - RVCE Main Source U..."
+          },
+          {
+            "source_type": "email_attachment",
+            "score": 0.01639,
+            "title": "Attachment: Notification_AFCAT_01-2026.pdf",
+            "source_url": null,
+            "excerpt": "[Attachment: Notification_AFCAT_01-2026.pdf] [page 27] 27  12.3. Insurance. Rs. 1.25 crore Insurance..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01613,
+            "title": "Policies & Documents - RVCE Main",
+            "source_url": "https://rvce.edu.in/about_us/policies-documents/",
+            "excerpt": "[Policies & Documents - RVCE Main] Page title: Policies & Documents - RVCE Main Source URL: https://..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01613,
+            "title": "FAQ - RVCE Main",
+            "source_url": "https://rvce.edu.in/about_us/faq/",
+            "excerpt": "[FAQ - RVCE Main] Section: Frequently Asked Questions (FAQs) For KEA and COMEDK seats, the fees are ..."
+          }
+        ]
+      },
+      "generation": {
+        "latency_seconds": 181.13,
+        "answer": "The RVCE website publishes comprehensive examination-related information and guidelines for both undergraduate and postgraduate programmes. Here are the key points:\n\n1. **Academic Calendar**: Provides important academic dates for all undergraduate and postgraduate programmes, inc...",
+        "citations": [],
+        "verified_citations": [],
+        "unverified_citations": [],
+        "citation_precision": null,
+        "is_grounded": false,
+        "grounding_status": "uncited"
+      },
+      "total_latency_seconds": 181.896
+    },
+    {
+      "query_id": "q6",
+      "category": "Placement & Training",
+      "query": "What placement-related information and training facilities are published on the RVCE website?",
+      "retrieval": {
+        "latency_seconds": 1.142,
+        "total_chunks": 5,
+        "website_chunks_count": 5,
+        "chunks": [
+          {
+            "source_type": "rvce_website",
+            "score": 0.03151,
+            "title": "RVCE Bengaluru | Placement & Training Opportunities for Students",
+            "source_url": "https://rvce.edu.in/placement_and_training/",
+            "excerpt": "[RVCE Bengaluru | Placement & Training Opportunities for Students] ## Infrastructure & Facilities  P..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.0315,
+            "title": "Facilities — Information Science and Engineering",
+            "source_url": "https://rvce.edu.in/department/ise/facilities/",
+            "excerpt": "[Facilities — Information Science and Engineering | Information Science and Engineering] Page title:..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.03132,
+            "title": "RVCE Bengaluru | Placement & Training Opportunities for Students",
+            "source_url": "https://rvce.edu.in/placement_and_training/",
+            "excerpt": "[RVCE Bengaluru | Placement & Training Opportunities for Students] Page title: RVCE Bengaluru | Plac..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.03033,
+            "title": "RVCE Bengaluru | Placement & Training Opportunities for Students",
+            "source_url": "https://rvce.edu.in/placement_and_training/",
+            "excerpt": "[RVCE Bengaluru | Placement & Training Opportunities for Students] ###### Mission  - To develop the ..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01639,
+            "title": "Admissions - RVCE Main",
+            "source_url": "https://rvce.edu.in/admissions/",
+            "excerpt": "[Admissions - RVCE Main] Section: Frequently asked Questions (FAQ) Where can I check the cut-off ran..."
+          }
+        ]
+      },
+      "generation": {
+        "latency_seconds": 277.91,
+        "answer": "The RVCE website provides detailed placement-related information and training facilities. Specifically, the website mentions:\n\n- The Department of Placement & Training has a total floor area of 739 sq. mts, consisting of:\n  - 1 Seminar Hall of 70 seating capacity with audio video...",
+        "citations": [],
+        "verified_citations": [],
+        "unverified_citations": [],
+        "citation_precision": null,
+        "is_grounded": false,
+        "grounding_status": "uncited"
+      },
+      "total_latency_seconds": 279.052
+    },
+    {
+      "query_id": "q7",
+      "category": "Contact Details",
+      "query": "What are the contact details of the principal and the placement department at RVCE?",
+      "retrieval": {
+        "latency_seconds": 0.781,
+        "total_chunks": 5,
+        "website_chunks_count": 3,
+        "chunks": [
+          {
+            "source_type": "rvce_website",
+            "score": 0.032,
+            "title": "RVCE Bengaluru | Placement & Training Opportunities for Students",
+            "source_url": "https://rvce.edu.in/placement_and_training/",
+            "excerpt": "[RVCE Bengaluru | Placement & Training Opportunities for Students] Page title: RVCE Bengaluru | Plac..."
+          },
+          {
+            "source_type": "email",
+            "score": 0.01639,
+            "title": "Fwd: Campus: Wells Fargo Placement",
+            "source_url": null,
+            "excerpt": "Subject: Fwd: Campus: Wells Fargo Placement From: LALAN P <lalanp.ai24@rvce.edu.in> Date: 2026-11-04..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01639,
+            "title": "Admissions - RVCE Main",
+            "source_url": "https://rvce.edu.in/admissions/",
+            "excerpt": "[Admissions - RVCE Main] Section: Frequently asked Questions (FAQ) Where can I check the cut-off ran..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.01613,
+            "title": "FAQ - RVCE Main",
+            "source_url": "https://rvce.edu.in/about_us/faq/",
+            "excerpt": "[FAQ - RVCE Main] Page title: FAQ - RVCE Main Source URL: https://rvce.edu.in/about_us/faq/ Page typ..."
+          },
+          {
+            "source_type": "email",
+            "score": 0.01587,
+            "title": "Re: RVCE Summer Intern Placement for Graduating Class of 2028",
+            "source_url": null,
+            "excerpt": "Subject: Re: RVCE Summer Intern Placement for Graduating Class of 2028 From: ARCHIT PATIL <architpat..."
+          }
+        ]
+      },
+      "generation": {
+        "latency_seconds": 272.31,
+        "answer": "**Direct Answer:**\nThe contact details of the principal and the placement department at RVCE are as follows:\n\n- **Principal:**\n  - Name: Dr. D. Ranganath\n  - Contact: 9886130504 (Phone), 080-6818-8269 (Email)\n\n- **Placement Department:**\n  - Name: Dr. Shilpa D.R\n  - Contact: 8310...",
+        "citations": [],
+        "verified_citations": [],
+        "unverified_citations": [],
+        "citation_precision": null,
+        "is_grounded": false,
+        "grounding_status": "uncited"
+      },
+      "total_latency_seconds": 273.091
+    },
+    {
+      "query_id": "q8",
+      "category": "Statutory Approvals & Policies",
+      "query": "What statutory approvals, anti-ragging measures, or committees are established at RVCE?",
+      "retrieval": {
+        "latency_seconds": 0.652,
+        "total_chunks": 5,
+        "website_chunks_count": 3,
+        "chunks": [
+          {
+            "source_type": "rvce_website",
+            "score": 0.03151,
+            "title": "Statutory approvals - RVCE Main",
+            "source_url": "https://rvce.edu.in/statutory-approvals/",
+            "excerpt": "[Statutory approvals - RVCE Main] Page title: Statutory approvals - RVCE Main Source URL: https://rv..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.03132,
+            "title": "Statutory Committees - RVCE Main",
+            "source_url": "https://rvce.edu.in/statutory-committees/",
+            "excerpt": "[Statutory Committees - RVCE Main] ### Board of Exam (https://rvce.edu.in/wp-content/uploads/2025/11..."
+          },
+          {
+            "source_type": "pdf",
+            "score": 0.03132,
+            "title": "Anti-Ragging-RVCE2.pdf (Page 2)",
+            "source_url": "https://rvce.edu.in/wp-content/uploads/2026/10/Anti-Ragging-RVCE2.pdf",
+            "excerpt": "7. The o ence of ragging is not only punishable under Section ff 116 of the Karnataka Education Act,..."
+          },
+          {
+            "source_type": "rvce_website",
+            "score": 0.03101,
+            "title": "Statutory Committees - RVCE Main",
+            "source_url": "https://rvce.edu.in/statutory-committees/",
+            "excerpt": "[Statutory Committees - RVCE Main] Page title: Statutory Committees - RVCE Main Source URL: https://..."
+          },
+          {
+            "source_type": "pdf",
+            "score": 0.03058,
+            "title": "Anti-Ragging-RVCE2.pdf (Page 1)",
+            "source_url": "https://rvce.edu.in/wp-content/uploads/2026/10/Anti-Ragging-RVCE2.pdf",
+            "excerpt": "[Anti-Ragging-RVCE2.pdf (Page 1) | Page 1] Anti Ragging Antiragging Week is from 12th -18th August 2..."
+          }
+        ]
+      },
+      "generation": {
+        "latency_seconds": 239.57,
+        "answer": "RVCE has established several statutory approvals, anti-ragging measures, and committees to ensure the integrity and quality of its education programs. Here is a detailed breakdown:\n\n### Statutory Approvals\n\n1. **NBA-UG Aerospace Engineering - DCP:**\n   - **Document ID:** doc_rvce...",
+        "citations": [],
+        "verified_citations": [],
+        "unverified_citations": [],
+        "citation_precision": null,
+        "is_grounded": false,
+        "grounding_status": "uncited"
+      },
+      "total_latency_seconds": 240.222
+    }
+  ]
+}

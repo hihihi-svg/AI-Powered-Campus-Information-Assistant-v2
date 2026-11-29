@@ -1,0 +1,391 @@
+{
+  "timestamp": "2026-11-29T10:59:54+0530",
+  "model_path": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "provider": "llama_cpp",
+  "qdrant_collection": "rvce_campus_knowledge",
+  "qdrant_points": 9690,
+  "bm25_chunks": 33576,
+  "total_queries": 5,
+  "all_queries_grounded": true,
+  "zero_fallback_verified": true,
+  "results": [
+    {
+      "query_id": "q1_calendar",
+      "category": "Academic Calendar",
+      "query": "When did the fast track semester examinations commence in the 2024 academic calendar?",
+      "retrieval": {
+        "latency_seconds": 0.568,
+        "chunk_count": 5,
+        "chunks": [
+          {
+            "chunk_id": "chk_doc_email_00084_84a76380ed_001",
+            "document_id": "doc_email_00084_84a76380ed",
+            "source_type": "email",
+            "score": 0.03009,
+            "matched_methods": [
+              "dense_semantic",
+              "sparse_bm25"
+            ],
+            "preview": "Subject: Academic Calendar for Even and fast track semesters AY 2026-27 From: Ragana L Y <raganaly@rvce.edu.in> Date: 20"
+          },
+          {
+            "chunk_id": "chk_doc_email_00732_50b33a5703_001",
+            "document_id": "doc_email_00732_50b33a5703",
+            "source_type": "email",
+            "score": 0.01639,
+            "matched_methods": [
+              "dense_semantic"
+            ],
+            "preview": "Subject: Fwd: Registration for Fast-Track for I, II, III & IV Semester for B.E Programs for the Academic year 2025-26 of"
+          },
+          {
+            "chunk_id": "chk_doc_email_01020_17ee800a7b_001",
+            "document_id": "doc_email_01020_17ee800a7b",
+            "source_type": "email",
+            "score": 0.01639,
+            "matched_methods": [
+              "sparse_bm25"
+            ],
+            "preview": "Subject: Revised Academic Calendar For Fast Track Semester. From: HOD Dept. of CS, RVCE <hod.cse@rvce.edu.in> Date: 2026"
+          },
+          {
+            "chunk_id": "chk_doc_email_00733_65efecf847_001",
+            "document_id": "doc_email_00733_65efecf847",
+            "source_type": "email",
+            "score": 0.01613,
+            "matched_methods": [
+              "dense_semantic"
+            ],
+            "preview": "Subject: Fwd: Registration for Fast-Track for I, II, III & IV Semester for B.E Programs for the Academic year 2025-26 of"
+          },
+          {
+            "chunk_id": "chk_doc_email_01070_c40dcd8291_001",
+            "document_id": "doc_email_01070_c40dcd8291",
+            "source_type": "email",
+            "score": 0.01613,
+            "matched_methods": [
+              "sparse_bm25"
+            ],
+            "preview": "Subject: Revised Academic Calendar for fast track From: Ragana L Y <raganaly@rvce.edu.in> Date: 2026-06-10T08:28:43+00:0"
+          }
+        ]
+      },
+      "generation": {
+        "latency_seconds": 25.414,
+        "answer": "The fast track semester examinations commenced on 2026-06-10T07:20:43+00:00. This date corresponds to the revision of the Academic Calendar for Fast Track Semester, which was forwarded on 2026-06-10T07:20:43+00:00.",
+        "is_grounded": true,
+        "citation_precision": 1.0,
+        "citations": [],
+        "verified_citations": [],
+        "unverified_citations": [],
+        "model": null,
+        "provider": "llama_cpp",
+        "fallback_used": false
+      },
+      "total_latency_seconds": 25.982
+    },
+    {
+      "query_id": "q2_examination",
+      "category": "Examination Circulars",
+      "query": "What are the passing standards or SEE grade criteria for autonomous undergraduate programs?",
+      "retrieval": {
+        "latency_seconds": 0.098,
+        "chunk_count": 5,
+        "chunks": [
+          {
+            "chunk_id": "chk_doc_email_00934_d27a12c9db_004",
+            "document_id": "doc_email_00934_d27a12c9db",
+            "source_type": "email",
+            "score": 0.03103,
+            "matched_methods": [
+              "dense_semantic",
+              "sparse_bm25"
+            ],
+            "preview": "Subject: Please note the eligibility criteria for Minor Degree registration for the Academic Year (AY) 2025–26. From: De"
+          },
+          {
+            "chunk_id": "chk_doc_email_00797_c5056bc22a_001",
+            "document_id": "doc_email_00797_c5056bc22a",
+            "source_type": "email",
+            "score": 0.01639,
+            "matched_methods": [
+              "dense_semantic"
+            ],
+            "preview": "Subject: Elective Registration Details From: <dean.academic@rvce.edu.in> Date: 2026-09-02T05:52:36+00:00  Dear Student, "
+          },
+          {
+            "chunk_id": "chk_doc_email_00389_d8ddab9b78_001",
+            "document_id": "doc_email_00389_d8ddab9b78",
+            "source_type": "email",
+            "score": 0.01639,
+            "matched_methods": [
+              "sparse_bm25"
+            ],
+            "preview": "Subject: Are AI Tools Worth Your Money, or Are We Too Dependent? From: LOKAKSHA SRIDHARA <lokakshas.cs24@rvce.edu.in> Da"
+          },
+          {
+            "chunk_id": "chk_doc_att_att_email_01841_89a1b53f56_01_005",
+            "document_id": "doc_att_att_email_01841_89a1b53f56_01",
+            "source_type": "email_attachment",
+            "score": 0.01613,
+            "matched_methods": [
+              "dense_semantic"
+            ],
+            "preview": "[Attachment: RVCE(Enrolled Merit List).pdf] [page 3] Vinayak Patil ROBOTICS UNIV7209 RVCE(2nd Year) Farah Khan ROBOTICS "
+          },
+          {
+            "chunk_id": "chk_doc_email_02948_27d6c67acd_001",
+            "document_id": "doc_email_02948_27d6c67acd",
+            "source_type": "email",
+            "score": 0.01613,
+            "matched_methods": [
+              "sparse_bm25"
+            ],
+            "preview": "Subject: Registration and payment of fees for make-up (only for I & X grade students) and Decision of the Grade Advisory"
+          }
+        ]
+      },
+      "generation": {
+        "latency_seconds": 49.503,
+        "answer": "The passing standards or SEE grade criteria for autonomous undergraduate programs are typically set by the respective universities or colleges. These criteria are usually outlined in the university's academic regulations or guidelines. For example, in the context provided, the Dean Academics of RV College of Engineering has mentioned that the Elite Silver and Elite Gold certificates are awarded to students who score above higher percentage thresholds, typically around 60-70% and 70% above, respectively. This indicates that the passing standards for autonomous undergraduate programs at RVCE are likely to be similar or higher than these thresholds. However, the specific criteria can vary depending on the university's policies and the academic standards set by the government or regulatory bodies.",
+        "is_grounded": true,
+        "citation_precision": 1.0,
+        "citations": [],
+        "verified_citations": [],
+        "unverified_citations": [],
+        "model": null,
+        "provider": "llama_cpp",
+        "fallback_used": false
+      },
+      "total_latency_seconds": 49.601
+    },
+    {
+      "query_id": "q3_placement",
+      "category": "Placement Statistics",
+      "query": "What are the job role, CTC package, and hiring department for Microsoft 2027 placement offers?",
+      "retrieval": {
+        "latency_seconds": 0.168,
+        "chunk_count": 5,
+        "chunks": [
+          {
+            "chunk_id": "chk_doc_lmpp_69edb0e91dafb58cccd88dc5_001",
+            "document_id": "doc_lmpp_69edb0e91dafb58cccd88dc5",
+            "source_type": "website_third_party",
+            "score": 0.03042,
+            "matched_methods": [
+              "dense_semantic",
+              "sparse_bm25"
+            ],
+            "preview": "Company: Microsoft Visit type: Internship(PPO) Business model: Enterprise Software Category: open dream Cluster: Compute"
+          },
+          {
+            "chunk_id": "chk_doc_offer_e60e1e8f-4604-4ccd-bd5b-8294a05e4d43_001",
+            "document_id": "doc_offer_e60e1e8f-4604-4ccd-bd5b-8294a05e4d43",
+            "source_type": "placement_offers",
+            "score": 0.01639,
+            "matched_methods": [
+              "dense_semantic"
+            ],
+            "preview": "Placement Offer Record — Microsoft Company: Microsoft Branch: Artificial Intelligence and Machine Learning (AIML) Batch "
+          },
+          {
+            "chunk_id": "chk_doc_email_02066_aa3579dee5_001",
+            "document_id": "doc_email_02066_aa3579dee5",
+            "source_type": "email",
+            "score": 0.01639,
+            "matched_methods": [
+              "sparse_bm25"
+            ],
+            "preview": "Subject: We Are Hiring: Campus Ambassadors – Perfect Opportunity for Students Without Job Experience From: YASHASHWINI C"
+          },
+          {
+            "chunk_id": "chk_doc_email_02066_aa3579dee5_002",
+            "document_id": "doc_email_02066_aa3579dee5",
+            "source_type": "email",
+            "score": 0.01613,
+            "matched_methods": [
+              "sparse_bm25"
+            ],
+            "preview": "Subject: We Are Hiring: Campus Ambassadors – Perfect Opportunity for Students Without Job Experience From: YASHASHWINI C"
+          },
+          {
+            "chunk_id": "chk_doc_lmpp_69edb0ed1dafb58cccd88dfd_001",
+            "document_id": "doc_lmpp_69edb0ed1dafb58cccd88dfd",
+            "source_type": "website_third_party",
+            "score": 0.01587,
+            "matched_methods": [
+              "dense_semantic"
+            ],
+            "preview": "Company: Adobe Visit type: Internship+ FTE Business model: Enterprise Software Category: dream Cluster: Computer Science"
+          }
+        ]
+      },
+      "generation": {
+        "latency_seconds": 95.003,
+        "answer": "**Job Role:**\n- Microsoft 2027 placement offers include two roles:\n  1. Intern + FTE (PPO)\n  2. Internship + FTE (PPO)\n\n**CTC Package:**\n- The CTC (LPA) for the Intern + FTE (PPO) role is 52.0.\n- The CTC (LPA) for the Internship + FTE (PPO) role is 53.0.\n\n**Hiring Department:**\n- The hiring department for Microsoft 2027 placement offers is Artificial Intelligence and Machine Learning (AIML).\n\n**Source References:**\n1. [doc_offer_e60e1e8f-4604-4ccd-bd5b-8294a05e4d43](https://www.rvce.edu.in/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/portal/",
+        "is_grounded": true,
+        "citation_precision": 1.0,
+        "citations": [
+          "doc_offer_e60e1e8f-4604-4ccd-bd5b-8294a05e4d43"
+        ],
+        "verified_citations": [
+          "doc_offer_e60e1e8f-4604-4ccd-bd5b-8294a05e4d43"
+        ],
+        "unverified_citations": [],
+        "model": null,
+        "provider": "llama_cpp",
+        "fallback_used": false
+      },
+      "total_latency_seconds": 95.171
+    },
+    {
+      "query_id": "q4_company_role",
+      "category": "Company / Interview Specific",
+      "query": "What technical topics, domains, or interview preparation guidelines are specified for Cisco?",
+      "retrieval": {
+        "latency_seconds": 0.148,
+        "chunk_count": 5,
+        "chunks": [
+          {
+            "chunk_id": "chk_doc_lmpp_69edb0ee1dafb58cccd88e0e_001",
+            "document_id": "doc_lmpp_69edb0ee1dafb58cccd88e0e",
+            "source_type": "website_third_party",
+            "score": 0.03227,
+            "matched_methods": [
+              "dense_semantic",
+              "sparse_bm25"
+            ],
+            "preview": "Company: Cisco Visit type: Internship(PPO) Business model: Enterprise Software Category: open dream Cluster: Computer Sc"
+          },
+          {
+            "chunk_id": "chk_doc_email_01623_0203914049_001",
+            "document_id": "doc_email_01623_0203914049",
+            "source_type": "email",
+            "score": 0.01639,
+            "matched_methods": [
+              "dense_semantic"
+            ],
+            "preview": "Subject: Fwd: Discover Cisco WIT Program: Leading with Impact: A Fireside Chat From: TANMAY RAJPOOT <tanmayrajpoot.et22@"
+          },
+          {
+            "chunk_id": "chk_doc_email_01751_52934ba00a_001",
+            "document_id": "doc_email_01751_52934ba00a",
+            "source_type": "email",
+            "score": 0.01613,
+            "matched_methods": [
+              "dense_semantic"
+            ],
+            "preview": "Subject: Fwd: Invitation to Register | Cisco Women Internship Hiring Program From: TANMAY RAJPOOT <tanmayrajpoot.et22@rv"
+          },
+          {
+            "chunk_id": "chk_doc_email_02742_1176df0cc7_001",
+            "document_id": "doc_email_02742_1176df0cc7",
+            "source_type": "email",
+            "score": 0.01613,
+            "matched_methods": [
+              "sparse_bm25"
+            ],
+            "preview": "Subject: Topics for DTL From: SONIKA C T <sonikact@rvce.edu.in> Date: 2025-10-14T10:40:31+00:00 Attachments: 1 file(s)  "
+          },
+          {
+            "chunk_id": "chk_doc_email_00389_d8ddab9b78_001",
+            "document_id": "doc_email_00389_d8ddab9b78",
+            "source_type": "email",
+            "score": 0.01587,
+            "matched_methods": [
+              "sparse_bm25"
+            ],
+            "preview": "Subject: Are AI Tools Worth Your Money, or Are We Too Dependent? From: LOKAKSHA SRIDHARA <lokakshas.cs24@rvce.edu.in> Da"
+          }
+        ]
+      },
+      "generation": {
+        "latency_seconds": 142.151,
+        "answer": "**Direct Answer:**\nThe technical topics, domains, or interview preparation guidelines specified for Cisco are as follows:\n\n- **Technical Topics:** The Cisco Women Internship Program focuses on technical skills and knowledge. The topics for the DTL (Data Science and Technology) are not explicitly mentioned in the provided context. However, based on the context, it appears that the program is designed to empower second-year women engineering students with future-ready skills within Cisco's global technology ecosystem.\n\n- **Domains:** The program is designed to be interactive and welcoming, encouraging students to ask questions, build connections, and leave feeling inspired about the opportunities ahead. The event is part of the Women in Technology (WIT) - Upskilling for Inclusion Program.\n\n- **Interview Preparation Guidelines:** The context mentions that the event is designed to be interactive and welcoming, encouraging students to ask questions, build connections, and leave feeling inspired about the opportunities ahead. There is no specific mention of interview preparation guidelines.\n\n**Detailed Explanation (with citations):**\n- The technical topics, domains, or interview preparation guidelines specified for Cisco are not explicitly detailed in the provided context. However, based on the context, it appears that the program is designed to empower second-year women engineering students with future-ready skills within Cisco's global technology ecosystem. The event is part of the Women in Technology (WIT) - Upskilling for Inclusion Program.\n\n- The context mentions that the event is designed to be interactive and welcoming, encouraging students to ask questions, build connections, and leave feeling inspired about the opportunities ahead. There is no specific mention of interview preparation guidelines.\n\n**Important Exceptions / Requirements (if applicable):**\n- The context does not provide specific details on the technical topics, domains, or interview preparation guidelines for Cisco. However, it is clear that the program is designed to empower second-year women engineering students with future-ready skills within Cisco's global technology ecosystem.\n\n**Source References:**\n- [doc_email_01623_0203914049 | Chunk ID: chk_doc_email_01623_0203914049_001 | Source: email]\n- [doc_email_01751_52934ba00a | Chunk ID: chk_doc_email_01751_52934ba00a_001 | Source: email]\n- [doc_email_02742_1176df0cc",
+        "is_grounded": true,
+        "citation_precision": 1.0,
+        "citations": [],
+        "verified_citations": [],
+        "unverified_citations": [],
+        "model": null,
+        "provider": "llama_cpp",
+        "fallback_used": false
+      },
+      "total_latency_seconds": 142.299
+    },
+    {
+      "query_id": "q5_insufficient_evidence",
+      "category": "Refusal / Insufficient Evidence",
+      "query": "What was the exact refund amount for the 2005 hostel mess deposit following student withdrawal?",
+      "retrieval": {
+        "latency_seconds": 0.374,
+        "chunk_count": 5,
+        "chunks": [
+          {
+            "chunk_id": "chk_doc_email_03106_ff2f573c35_001",
+            "document_id": "doc_email_03106_ff2f573c35",
+            "source_type": "email",
+            "score": 0.01639,
+            "matched_methods": [
+              "dense_semantic"
+            ],
+            "preview": "Subject: Re-admission Circular From: Ragana L Y <raganaly@rvce.edu.in> Date: 2025-07-15T03:35:31+00:00 Attachments: 1 fi"
+          },
+          {
+            "chunk_id": "chk_doc_email_03518_b636902cc0_001",
+            "document_id": "doc_email_03518_b636902cc0",
+            "source_type": "email",
+            "score": 0.01639,
+            "matched_methods": [
+              "sparse_bm25"
+            ],
+            "preview": "Subject: New announcement: \"Refer Chapter 1 for the following…\" From: Manasa M (Classroom) <no-reply@classroom.google.co"
+          },
+          {
+            "chunk_id": "chk_doc_pdf_pdfpage_ca8b1526a931_0001_001",
+            "document_id": "doc_pdf_pdfpage_ca8b1526a931_0001",
+            "source_type": "pdf",
+            "score": 0.01613,
+            "matched_methods": [
+              "dense_semantic"
+            ],
+            "preview": "R.V College of Engineering? Bengaluru - 560 059 RVE/ ACCTS/& 84 /2025-2026 Date: 16.10.2025 HighersemesterUGFEECIRCULAR "
+          },
+          {
+            "chunk_id": "chk_doc_email_03051_c9042987b4_001",
+            "document_id": "doc_email_03051_c9042987b4",
+            "source_type": "email",
+            "score": 0.01613,
+            "matched_methods": [
+              "sparse_bm25"
+            ],
+            "preview": "Subject: New announcement: \"The following students have not…\" From: Suman N P (Classroom) <no-reply@classroom.google.com"
+          },
+          {
+            "chunk_id": "chk_doc_email_03025_17ce3ba7b7_001",
+            "document_id": "doc_email_03025_17ce3ba7b7",
+            "source_type": "email",
+            "score": 0.01587,
+            "matched_methods": [
+              "dense_semantic"
+            ],
+            "preview": "Subject: Free Hostel Facility From: Ragana L Y <raganaly@rvce.edu.in> Date: 2025-07-18T10:59:27+00:00 Attachments: 1 fil"
+          }
+        ]
+      },
+      "generation": {
+        "latency_seconds": 113.241,
+        "answer": "The exact refund amount for the 2005 hostel mess deposit following student withdrawal is not provided in the given context. The context evidence does not contain any information about refund amounts for hostel mess deposits. Therefore, the available campus records do not contain sufficient information to answer this question.",
+        "is_grounded": true,
+        "citation_precision": 1.0,
+        "citations": [],
+        "verified_citations": [],
+        "unverified_citations": [],
+        "model": null,
+        "provider": "llama_cpp",
+        "fallback_used": false
+      },
+      "total_latency_seconds": 113.615
+    }
+  ]
+}

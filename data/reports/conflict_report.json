@@ -1,0 +1,675 @@
+{
+  "generated_at": "2026-11-28T17:17:00+00:00",
+  "conflicts_count": 38,
+  "conflicts": [
+    {
+      "conflict_type": "company_eligibility_cgpa_variance",
+      "entity": "mathco",
+      "description": "Multiple minimum CGPA criteria reported for mathco: [6, 6.5]",
+      "records": [
+        {
+          "doc_id": "doc_lmpp_69faf519460d65709c902fa0",
+          "year": 2026,
+          "min_cgpa": 6.5
+        },
+        {
+          "doc_id": "doc_lmpp_69faf519460d65709c902fa0",
+          "year": 2026,
+          "min_cgpa": 6.5
+        },
+        {
+          "doc_id": "doc_lmpp_69faf519460d65709c902fa0",
+          "year": 2026,
+          "min_cgpa": 6.5
+        },
+        {
+          "doc_id": "doc_lmpp_69faf519460d65709c902fa0",
+          "year": 2027,
+          "min_cgpa": 6
+        }
+      ]
+    },
+    {
+      "conflict_type": "company_eligibility_cgpa_variance",
+      "entity": "infineon",
+      "description": "Multiple minimum CGPA criteria reported for infineon: [7, 8]",
+      "records": [
+        {
+          "doc_id": "doc_lmpp_69fae371460d65709c902f98",
+          "year": 2026,
+          "min_cgpa": 8
+        },
+        {
+          "doc_id": "doc_lmpp_69fae371460d65709c902f98",
+          "year": 2027,
+          "min_cgpa": 7
+        }
+      ]
+    },
+    {
+      "conflict_type": "company_eligibility_cgpa_variance",
+      "entity": "matrecomm",
+      "description": "Multiple minimum CGPA criteria reported for matrecomm: [7, 7.5]",
+      "records": [
+        {
+          "doc_id": "doc_lmpp_69fb1183460d65709c902fae",
+          "year": 2026,
+          "min_cgpa": 7.5
+        },
+        {
+          "doc_id": "doc_lmpp_69fb1183460d65709c902fae",
+          "year": 2026,
+          "min_cgpa": 7
+        }
+      ]
+    },
+    {
+      "conflict_type": "company_eligibility_cgpa_variance",
+      "entity": "impact analytics",
+      "description": "Multiple minimum CGPA criteria reported for impact analytics: [7, 7.5]",
+      "records": [
+        {
+          "doc_id": "doc_lmpp_69edb0e51dafb58cccd88d62",
+          "year": 2026,
+          "min_cgpa": 7.5
+        },
+        {
+          "doc_id": "doc_lmpp_69edb0e51dafb58cccd88d62",
+          "year": 2026,
+          "min_cgpa": 7
+        }
+      ]
+    },
+    {
+      "conflict_type": "company_eligibility_cgpa_variance",
+      "entity": "itc infotech",
+      "description": "Multiple minimum CGPA criteria reported for itc infotech: [6, 8]",
+      "records": [
+        {
+          "doc_id": "doc_lmpp_69edb0e21dafb58cccd88d38",
+          "year": 2026,
+          "min_cgpa": 8
+        },
+        {
+          "doc_id": "doc_lmpp_69edb0e21dafb58cccd88d38",
+          "year": 2026,
+          "min_cgpa": 6
+        }
+      ]
+    },
+    {
+      "conflict_type": "company_eligibility_cgpa_variance",
+      "entity": "renesas electronics",
+      "description": "Multiple minimum CGPA criteria reported for renesas electronics: [7, 8]",
+      "records": [
+        {
+          "doc_id": "doc_lmpp_6a134ea5460d65709c903057",
+          "year": 2026,
+          "min_cgpa": 8
+        },
+        {
+          "doc_id": "doc_lmpp_6a134ea5460d65709c903057",
+          "year": 2027,
+          "min_cgpa": 7
+        }
+      ]
+    },
+    {
+      "conflict_type": "company_eligibility_cgpa_variance",
+      "entity": "ltimindtree",
+      "description": "Multiple minimum CGPA criteria reported for ltimindtree: [6, 6.5]",
+      "records": [
+        {
+          "doc_id": "doc_lmpp_69fb26c6460d65709c902fc1",
+          "year": 2026,
+          "min_cgpa": 6
+        },
+        {
+          "doc_id": "doc_lmpp_69fb26c6460d65709c902fc1",
+          "year": 2027,
+          "min_cgpa": 6.5
+        }
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "phonepe",
+      "description": "LMPP lists CTC as 32.75 LPA, but 2027 placement offers show [32.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69edb0da1dafb58cccd88cba",
+      "lmpp_ctc_lpa": 32.75,
+      "offer_doc_sample": "doc_offer_89bf1430-27ba-427c-a76e-354f9f23c1aa",
+      "offer_ctcs_lpa": [
+        32.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "ringcentral",
+      "description": "LMPP lists CTC as 28.0 LPA, but 2027 placement offers show [24.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69edb0db1dafb58cccd88cce",
+      "lmpp_ctc_lpa": 28.0,
+      "offer_doc_sample": "doc_offer_32b16952-1814-4f2a-b4a9-4476efd7c332",
+      "offer_ctcs_lpa": [
+        24.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "arm",
+      "description": "LMPP lists CTC as 29.0 LPA, but 2027 placement offers show [35.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69fadfa7460d65709c902f8a",
+      "lmpp_ctc_lpa": 29.0,
+      "offer_doc_sample": "doc_offer_6448e44b-632d-4600-b212-d816ce46d439",
+      "offer_ctcs_lpa": [
+        35.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "mathco",
+      "description": "LMPP lists CTC as 4.5 LPA, but 2027 placement offers show [8.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69faf519460d65709c902fa0",
+      "lmpp_ctc_lpa": 4.5,
+      "offer_doc_sample": "doc_offer_8fa30752-631c-4e43-abfa-2906c1cf4a63",
+      "offer_ctcs_lpa": [
+        8.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "sap",
+      "description": "LMPP lists CTC as 2669843.0 LPA, but 2027 placement offers show [26.0, 26.7] LPA",
+      "lmpp_doc_id": "doc_lmpp_6a286ab12fc88d8629a776d0",
+      "lmpp_ctc_lpa": 2669843.0,
+      "offer_doc_sample": "doc_offer_08d222a6-5866-4182-b157-dad7cdadc717",
+      "offer_ctcs_lpa": [
+        26.0,
+        26.7
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "wells fargo",
+      "description": "LMPP lists CTC as 26.0 LPA, but 2027 placement offers show [24.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69edb0dc1dafb58cccd88cda",
+      "lmpp_ctc_lpa": 26.0,
+      "offer_doc_sample": "doc_offer_ad17cdf7-5422-4257-9943-244b3047eba4",
+      "offer_ctcs_lpa": [
+        24.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "airbus",
+      "description": "LMPP lists CTC as 10.0 LPA, but 2027 placement offers show [11.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69f9df4d460d65709c902f84",
+      "lmpp_ctc_lpa": 10.0,
+      "offer_doc_sample": "doc_offer_4200e420-79a7-4b93-b69f-6f8666d2b7e7",
+      "offer_ctcs_lpa": [
+        11.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "infineon",
+      "description": "LMPP lists CTC as 13.9 LPA, but 2027 placement offers show [17.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69fae371460d65709c902f98",
+      "lmpp_ctc_lpa": 13.9,
+      "offer_doc_sample": "doc_offer_f0ea6fdd-d695-43e2-a04a-dd4202c00540",
+      "offer_ctcs_lpa": [
+        17.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "onetrust",
+      "description": "LMPP lists CTC as 10.0 LPA, but 2027 placement offers show [16.2] LPA",
+      "lmpp_doc_id": "doc_lmpp_6a134a57460d65709c903055",
+      "lmpp_ctc_lpa": 10.0,
+      "offer_doc_sample": "doc_offer_0789104f-9adc-48f0-a61f-c308c0e21650",
+      "offer_ctcs_lpa": [
+        16.2
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "aveva",
+      "description": "LMPP lists CTC as 18.9 LPA, but 2027 placement offers show [16.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69edb0ed1dafb58cccd88e06",
+      "lmpp_ctc_lpa": 18.9,
+      "offer_doc_sample": "doc_offer_6b4d8f0e-9b09-4afe-8974-a5c1c7958ee3",
+      "offer_ctcs_lpa": [
+        16.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "hpe",
+      "description": "LMPP lists CTC as 9.0 LPA, but 2027 placement offers show [17.5, 19.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69edb0ed1dafb58cccd88e0b",
+      "lmpp_ctc_lpa": 9.0,
+      "offer_doc_sample": "doc_offer_0eb30bac-3c57-46a9-b39a-1afe1bbd1d09",
+      "offer_ctcs_lpa": [
+        17.5,
+        19.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "etg",
+      "description": "LMPP lists CTC as 13.0 LPA, but 2027 placement offers show [10.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69edb0e61dafb58cccd88d78",
+      "lmpp_ctc_lpa": 13.0,
+      "offer_doc_sample": "doc_offer_7327d90b-87d4-4433-9686-1c3fcd08660c",
+      "offer_ctcs_lpa": [
+        10.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "twilio",
+      "description": "LMPP lists CTC as 21.0 LPA, but 2027 placement offers show [20.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69edb0e11dafb58cccd88d28",
+      "lmpp_ctc_lpa": 21.0,
+      "offer_doc_sample": "doc_offer_7c12639e-0224-44f2-b87b-ee36beca0ecc",
+      "offer_ctcs_lpa": [
+        20.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "infosys",
+      "description": "LMPP lists CTC as 21.0 LPA, but 2027 placement offers show [7.0, 11.0, 16.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69edb0e51dafb58cccd88d6c",
+      "lmpp_ctc_lpa": 21.0,
+      "offer_doc_sample": "doc_offer_56f85ba1-504c-45b3-baaa-2c45144915f9",
+      "offer_ctcs_lpa": [
+        7.0,
+        11.0,
+        16.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "zs associates",
+      "description": "LMPP lists CTC as 18.5 LPA, but 2027 placement offers show [14.2, 19.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69edb0e71dafb58cccd88d94",
+      "lmpp_ctc_lpa": 18.5,
+      "offer_doc_sample": "doc_offer_4e2033d2-0cc7-4c53-9535-d8557b490dc6",
+      "offer_ctcs_lpa": [
+        14.2,
+        19.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "o9 solutions",
+      "description": "LMPP lists CTC as 10.53 LPA, but 2027 placement offers show [12.74] LPA",
+      "lmpp_doc_id": "doc_lmpp_69fb220b460d65709c902fb4",
+      "lmpp_ctc_lpa": 10.53,
+      "offer_doc_sample": "doc_offer_6a4aa9b7-d86b-49f5-afa0-5ecd48e684cf",
+      "offer_ctcs_lpa": [
+        12.74
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "bitgo",
+      "description": "LMPP lists CTC as 34.0 LPA, but 2027 placement offers show [33.0, 35.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69edb0db1dafb58cccd88ccc",
+      "lmpp_ctc_lpa": 34.0,
+      "offer_doc_sample": "doc_offer_f9039d8e-eb32-4bf8-a9d4-a0961c1d6016",
+      "offer_ctcs_lpa": [
+        33.0,
+        35.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "tekion",
+      "description": "LMPP lists CTC as 41.5 LPA, but 2027 placement offers show [41.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_6a286c30744b1a9e53e3a37e",
+      "lmpp_ctc_lpa": 41.5,
+      "offer_doc_sample": "doc_offer_4c9ccb7e-bf93-4d6b-8bcf-bbb33a787b29",
+      "offer_ctcs_lpa": [
+        41.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "cloudera",
+      "description": "LMPP lists CTC as 18.0 LPA, but 2027 placement offers show [25.0, 25.6] LPA",
+      "lmpp_doc_id": "doc_lmpp_6a91cfca744b1a9e53e3a3e6",
+      "lmpp_ctc_lpa": 18.0,
+      "offer_doc_sample": "doc_offer_e41468ec-aa03-44ae-9f14-21a25b475bf5",
+      "offer_ctcs_lpa": [
+        25.0,
+        25.6
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "mareana",
+      "description": "LMPP lists CTC as 10.0 LPA, but 2027 placement offers show [12.1] LPA",
+      "lmpp_doc_id": "doc_lmpp_69edb0ef1dafb58cccd88e24",
+      "lmpp_ctc_lpa": 10.0,
+      "offer_doc_sample": "doc_offer_025271c0-453f-4b5d-b017-807d0c5640d1",
+      "offer_ctcs_lpa": [
+        12.1
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "hsbc",
+      "description": "LMPP lists CTC as 1634123.0 LPA, but 2027 placement offers show [16.34] LPA",
+      "lmpp_doc_id": "doc_lmpp_69edb0e81dafb58cccd88db0",
+      "lmpp_ctc_lpa": 1634123.0,
+      "offer_doc_sample": "doc_offer_3423ff7c-bc6c-4858-a218-455df3edd339",
+      "offer_ctcs_lpa": [
+        16.34
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "telstra",
+      "description": "LMPP lists CTC as 9.43 LPA, but 2027 placement offers show [10.0, 11.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69edb0df1dafb58cccd88d16",
+      "lmpp_ctc_lpa": 9.43,
+      "offer_doc_sample": "doc_offer_8d3c083c-c7eb-4ca3-bce7-6fa02366bbf4",
+      "offer_ctcs_lpa": [
+        10.0,
+        11.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "arcesium",
+      "description": "LMPP lists CTC as 36.0 LPA, but 2027 placement offers show [45.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69edb0e91dafb58cccd88dc2",
+      "lmpp_ctc_lpa": 36.0,
+      "offer_doc_sample": "doc_offer_b210ee60-4c9f-4690-9293-09a12ea9499f",
+      "offer_ctcs_lpa": [
+        45.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "lancesoft",
+      "description": "LMPP lists CTC as 7.0 LPA, but 2027 placement offers show [6.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_6aef7662744b1a9e53e3a479",
+      "lmpp_ctc_lpa": 7.0,
+      "offer_doc_sample": "doc_offer_e51c6a7f-5215-4033-9e87-59b2cc064839",
+      "offer_ctcs_lpa": [
+        6.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "linkedin",
+      "description": "LMPP lists CTC as 40.0 LPA, but 2027 placement offers show [101.0, 140.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69ee56d9460d65709c902c3c",
+      "lmpp_ctc_lpa": 40.0,
+      "offer_doc_sample": "doc_offer_45d5c3a5-c2d2-4b40-9b1a-4041acd15f1b",
+      "offer_ctcs_lpa": [
+        101.0,
+        140.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "microsoft",
+      "description": "LMPP lists CTC as 53.0 LPA, but 2027 placement offers show [52.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_69edb0e91dafb58cccd88dc4",
+      "lmpp_ctc_lpa": 53.0,
+      "offer_doc_sample": "doc_offer_e60e1e8f-4604-4ccd-bd5b-8294a05e4d43",
+      "offer_ctcs_lpa": [
+        52.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "rocked",
+      "description": "LMPP lists CTC as 14.0 LPA, but 2027 placement offers show [15.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_6ab563f1744b1a9e53e3a419",
+      "lmpp_ctc_lpa": 14.0,
+      "offer_doc_sample": "doc_offer_5c65e8b9-17d2-4abc-a139-ec5577b7f56e",
+      "offer_ctcs_lpa": [
+        15.0
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "visa",
+      "description": "LMPP lists CTC as 28.0 LPA, but 2027 placement offers show [35.5, 35.58] LPA",
+      "lmpp_doc_id": "doc_lmpp_69ee5879460d65709c902c46",
+      "lmpp_ctc_lpa": 28.0,
+      "offer_doc_sample": "doc_offer_379e8428-5241-423a-b158-21944c8d42bb",
+      "offer_ctcs_lpa": [
+        35.5,
+        35.58
+      ]
+    },
+    {
+      "conflict_type": "company_ctc_discrepancy_across_sources",
+      "entity": "warner music group",
+      "description": "LMPP lists CTC as 26.0 LPA, but 2027 placement offers show [28.0] LPA",
+      "lmpp_doc_id": "doc_lmpp_6a9eb00d744b1a9e53e3a3fd",
+      "lmpp_ctc_lpa": 26.0,
+      "offer_doc_sample": "doc_offer_965ea6dd-1b02-4b9e-8e60-1bbc973e0d72",
+      "offer_ctcs_lpa": [
+        28.0
+      ]
+    },
+    {
+      "conflict_type": "fee_circular_extension_supersession",
+      "entity": "UG-higher-sem-fee-extension-circular.pdf vs UG-Higher-Semester-Fee-Circular_2025.pdf",
+      "description": "Fee payment circular has a corresponding extension circular with updated dates/deadlines",
+      "circular_1": {
+        "title": "UG-higher-sem-fee-extension-circular.pdf",
+        "records": [
+          {
+            "doc_id": "doc_pdf_pdfpage_ca8b1526a931_0001",
+            "academic_year": "UG-higher-sem-fee-extension-circular.pdf",
+            "dates_mentioned": [
+              "16.10.2025",
+              "15.10.2025",
+              "30.10.2025",
+              "30.10.2025",
+              "30.10.2025"
+            ],
+            "fees_mentioned": []
+          }
+        ]
+      },
+      "circular_2": {
+        "title": "UG-Higher-Semester-Fee-Circular_2025.pdf",
+        "records": [
+          {
+            "doc_id": "doc_pdf_pdfpage_22e61ca6413e_0001",
+            "academic_year": "UG-Higher-Semester-Fee-Circular_2025.pdf",
+            "dates_mentioned": [
+              "22.09.2025",
+              "29.09.2025",
+              "15.10.2025"
+            ],
+            "fees_mentioned": [
+              "100"
+            ]
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_22e61ca6413e_0002",
+            "academic_year": "UG-Higher-Semester-Fee-Circular_2025.pdf",
+            "dates_mentioned": [
+              "31-08-2020"
+            ],
+            "fees_mentioned": []
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_22e61ca6413e_0003",
+            "academic_year": "UG-Higher-Semester-Fee-Circular_2025.pdf",
+            "dates_mentioned": [
+              "31-00-2020",
+              "31-08-2020"
+            ],
+            "fees_mentioned": []
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_22e61ca6413e_0004",
+            "academic_year": "UG-Higher-Semester-Fee-Circular_2025.pdf",
+            "dates_mentioned": [
+              "31-00-2020",
+              "31-03-2020"
+            ],
+            "fees_mentioned": []
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_22e61ca6413e_0005",
+            "academic_year": "UG-Higher-Semester-Fee-Circular_2025.pdf",
+            "dates_mentioned": [
+              "31-00-2020",
+              "31-08-2020"
+            ],
+            "fees_mentioned": []
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_22e61ca6413e_0006",
+            "academic_year": "UG-Higher-Semester-Fee-Circular_2025.pdf",
+            "dates_mentioned": [
+              "31-00-2020",
+              "31-00-2020"
+            ],
+            "fees_mentioned": []
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_22e61ca6413e_0007",
+            "academic_year": "UG-Higher-Semester-Fee-Circular_2025.pdf",
+            "dates_mentioned": [],
+            "fees_mentioned": []
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_22e61ca6413e_0008",
+            "academic_year": "UG-Higher-Semester-Fee-Circular_2025.pdf",
+            "dates_mentioned": [],
+            "fees_mentioned": [
+              "2000",
+              "2000",
+              "2000",
+              "2000",
+              "18.00"
+            ]
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_22e61ca6413e_0009",
+            "academic_year": "UG-Higher-Semester-Fee-Circular_2025.pdf",
+            "dates_mentioned": [
+              "31-00-2020",
+              "31-00-2020"
+            ],
+            "fees_mentioned": []
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_22e61ca6413e_0010",
+            "academic_year": "UG-Higher-Semester-Fee-Circular_2025.pdf",
+            "dates_mentioned": [
+              "31-00-2020",
+              "31-00-2020"
+            ],
+            "fees_mentioned": []
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_22e61ca6413e_0011",
+            "academic_year": "UG-Higher-Semester-Fee-Circular_2025.pdf",
+            "dates_mentioned": [],
+            "fees_mentioned": []
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_22e61ca6413e_0012",
+            "academic_year": "UG-Higher-Semester-Fee-Circular_2025.pdf",
+            "dates_mentioned": [],
+            "fees_mentioned": []
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_22e61ca6413e_0013",
+            "academic_year": "UG-Higher-Semester-Fee-Circular_2025.pdf",
+            "dates_mentioned": [],
+            "fees_mentioned": [
+              "11"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "conflict_type": "fee_circular_extension_supersession",
+      "entity": "UG-higher-sem-fee-extension-circular.pdf vs UG-PG-Higher-semester-Fee-circular2026-27.pdf",
+      "description": "Fee payment circular has a corresponding extension circular with updated dates/deadlines",
+      "circular_1": {
+        "title": "UG-higher-sem-fee-extension-circular.pdf",
+        "records": [
+          {
+            "doc_id": "doc_pdf_pdfpage_ca8b1526a931_0001",
+            "academic_year": "UG-higher-sem-fee-extension-circular.pdf",
+            "dates_mentioned": [
+              "16.10.2025",
+              "15.10.2025",
+              "30.10.2025",
+              "30.10.2025",
+              "30.10.2025"
+            ],
+            "fees_mentioned": []
+          }
+        ]
+      },
+      "circular_2": {
+        "title": "UG-PG-Higher-semester-Fee-circular2026-27.pdf",
+        "records": [
+          {
+            "doc_id": "doc_pdf_pdfpage_ad1a9f97d6e0_0001",
+            "academic_year": "2026-2027",
+            "dates_mentioned": [
+              "13.08.2026",
+              "07.09.2026"
+            ],
+            "fees_mentioned": []
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_ad1a9f97d6e0_0002",
+            "academic_year": "2026-2027",
+            "dates_mentioned": [],
+            "fees_mentioned": [
+              "20,000",
+              "20,000",
+              "6,900",
+              "3,510"
+            ]
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_ad1a9f97d6e0_0003",
+            "academic_year": "2026-2027",
+            "dates_mentioned": [],
+            "fees_mentioned": []
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_ad1a9f97d6e0_0004",
+            "academic_year": "2026-2027",
+            "dates_mentioned": [],
+            "fees_mentioned": []
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_ad1a9f97d6e0_0005",
+            "academic_year": "2026-2027",
+            "dates_mentioned": [],
+            "fees_mentioned": []
+          },
+          {
+            "doc_id": "doc_pdf_pdfpage_ad1a9f97d6e0_0006",
+            "academic_year": "2026-2027",
+            "dates_mentioned": [],
+            "fees_mentioned": []
+          }
+        ]
+      }
+    }
+  ],
+  "policy": "All conflicting source records are retained with original source authority and timestamps."
+}

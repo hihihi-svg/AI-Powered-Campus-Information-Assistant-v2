@@ -1,0 +1,26 @@
+{
+  "generic-8k": {
+    "context_window": 8192,
+    "evidence_budget": 6877,
+    "tokens_used": 6855,
+    "included_chunks": 14,
+    "omitted_chunks": 36,
+    "remaining_tokens": 22
+  },
+  "claude-3-5-sonnet": {
+    "context_window": 200000,
+    "evidence_budget": 194869,
+    "tokens_used": 22563,
+    "included_chunks": 50,
+    "omitted_chunks": 0,
+    "remaining_tokens": 172306
+  },
+  "mistral-7b-instruct": {
+    "context_window": 4096,
+    "evidence_budget": 3421,
+    "tokens_used": 3421,
+    "included_chunks": 7,
+    "omitted_chunks": 43,
+    "remaining_tokens": 0
+  }
+}

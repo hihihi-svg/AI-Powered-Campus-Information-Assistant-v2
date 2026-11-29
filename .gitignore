@@ -1,0 +1,49 @@
+# Environments and Python artifacts
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.ipynb_checkpoints/
+.pytest_cache/
+
+# Sensitive configuration & credentials
+.env
+.env.local
+*.pem
+*.key
+
+# Server & debug logs
+logs/
+*.log
+
+# Heavy binary models & caches
+models/*.gguf
+models/*.bin
+models/*.onnx
+fastembed_cache/
+
+# Raw and bulky scraped assets (1 GB+)
+website pages/
+*.mhtml
+
+# Private personal Gmail archives and extracted emails/attachments
+*.mbox
+All mail Including Spam and Trash*
+data/raw/email/
+data/extracted/emails.jsonl
+data/extracted/email_attachments.jsonl
+data/extracted/email_threads.json
+data/extracted/email_attachments/
+data/extracted/emails*
+data/extracted/attachments*
+
+# Derived local index data & vector caches
+data/cleaned/
+data/canonical/
+data/chunks/
+data/embeddings/
+data/vector_store/
+data/context/
+
+# Temporary run probes
+scripts/_probe/

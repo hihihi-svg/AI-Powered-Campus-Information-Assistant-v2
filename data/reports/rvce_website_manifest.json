@@ -1,0 +1,58 @@
+{
+  "manifest_version": "1.0",
+  "created_at": "2026-11-29T14:45:00+0530",
+  "source_id": "src_rvce_web",
+  "source_name": "RVCE Official Website (saved pages)",
+  "source_directory": "website pages",
+  "files_inventory": {
+    "total_files": 215,
+    "mhtml_files": 213,
+    "pdf_files": 2,
+    "other_files": 0
+  },
+  "extraction_summary": {
+    "pages_extracted_ok": 213,
+    "unique_urls": 163,
+    "exact_duplicates": 50,
+    "canonical_records_added": 180,
+    "canonical_records_website": 163,
+    "canonical_records_pdf": 17,
+    "new_chunks_appended": 319,
+    "qdrant_points_before": 9690,
+    "qdrant_points_after": 10009,
+    "points_upserted": 319,
+    "bm25_chunks_total": 33895
+  },
+  "categories": {
+    "departments": 41,
+    "academics": 20,
+    "admissions": 3,
+    "research": 18,
+    "facilities": 23,
+    "placements": 16,
+    "student_life": 10,
+    "faculty": 18,
+    "institutional": 13,
+    "student_services": 1
+  },
+  "departments": {
+    "Electronics and Communication Engineering": 8,
+    "Electronics and Instrumentation Engineering": 8,
+    "Information Science and Engineering": 8,
+    "Chemistry": 7,
+    "Computer Science and Engineering": 8,
+    "Industrial Engineering and Management": 8,
+    "Mechanical Engineering": 8,
+    "Mathematics": 6,
+    "Physics": 6,
+    "Master of Computer Applications": 8,
+    "Electrical and Electronics Engineering": 8,
+    "Electronics and Telecommunication Engineering": 8,
+    "(none)": 32,
+    "Chemical Engineering": 8,
+    "Civil Engineering": 8,
+    "Aerospace Engineering": 8,
+    "Artificial Intelligence and Machine Learning": 8,
+    "Biotechnology": 8
+  }
+}

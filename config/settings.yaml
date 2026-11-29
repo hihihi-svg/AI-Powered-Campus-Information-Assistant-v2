@@ -1,0 +1,35 @@
+project:
+  name: rvce-campus-intelligence
+  schema_version: "1.0"
+paths:
+  raw_web: data/raw/web
+  raw_pdfs: data/raw/pdfs
+  raw_email: data/raw/email
+  extracted: data/extracted
+  cleaned: data/cleaned
+  canonical: data/canonical
+  chunks: data/chunks
+  embeddings: data/embeddings
+  vector_store: data/vector_store
+  context: data/context
+  reports: data/reports
+  logs: logs
+http:
+  user_agent: "RVCE-Campus-KB-Builder/0.1 (academic RAG project; respects robots.txt)"
+  timeout_seconds: 45
+  retries: 3
+  backoff_seconds: 2.0
+pdf:
+  min_native_chars_per_page: 40      # below this a page is treated as image-only and OCR is attempted
+  ocr_enabled: true
+  ocr_dpi: 200
+  low_quality_ocr_confidence: 0.6
+  table_extraction: true
+email:
+  save_attachments: true
+  attachments_dir: data/extracted/email_attachments
+  attachment_text_max_bytes: 25000000
+  ocr_image_attachments: false        # local OCR only; off by default for speed
+  ocr_attachment_pdf_scanned_pages: false
+privacy:
+  allow_hosted_services_for_email: false

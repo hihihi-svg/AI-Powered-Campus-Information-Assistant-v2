@@ -1,0 +1,505 @@
+{
+  "generated_at": "2026-11-28T17:17:00+00:00",
+  "total_documents_analyzed": 6675,
+  "exact_duplicate_groups": 357,
+  "exact_duplicate_instances": 971,
+  "near_duplicate_pairs": 284,
+  "exact_duplicates_sample": [
+    {
+      "content_hash": "9dfdc56ab53a0765a233b352d0ed4a2bcb2d5d5f34753c3c2a419b82a756548d",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_b1625d73-d9e6-4d7c-ae92-871e099fbe8c",
+        "doc_offer_d94fdbc1-f941-404a-8c9b-1e32256206c9"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "6c7d497cae6af3e82311587e005ccb47e911e8732e7ae0708ec15eacbd9ceb19",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_3423ff7c-bc6c-4858-a218-455df3edd339",
+        "doc_offer_60084ec6-73ff-4538-8d0c-de3f6b075ae4"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "24240b89a1e1afae7d1d1bcb3c30fb30349e15ff65b037d6f7faab8ccb8471a7",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_bac57aa0-b536-46db-8e43-a0307fc3bdcc",
+        "doc_offer_ff6df1c5-70d1-4f16-b662-8c8f0d8ff22b"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "d7f1b7cfd02230772bf4bf4cec2fb3e212bfed72a21f94c6366414d5eddad73a",
+      "count": 3,
+      "doc_ids": [
+        "doc_offer_147afb61-da03-49bd-83a3-d5ebfecfdb5b",
+        "doc_offer_4482ecf6-7161-4617-b4f6-92588e154a6d",
+        "doc_offer_ef2de64e-3f6e-4d61-a095-e4d780dd447d"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "7170722b59ced44f07674de5e0a9fbc83ce5bef575a2beb1340aed8d2687d560",
+      "count": 4,
+      "doc_ids": [
+        "doc_offer_0789104f-9adc-48f0-a61f-c308c0e21650",
+        "doc_offer_3f409426-0027-47bb-8b49-712e3b703451",
+        "doc_offer_4c72f7c1-9d45-45dc-a1c5-977b61740648",
+        "doc_offer_7182c4c2-7c09-4eaf-96b7-394a44a0253d"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers",
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "6c3817f72a414639023c158f49abe0b439492b58bcc6053d4242809102a32565",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_2bc02f9f-73bf-4af5-834c-cb96598448a3",
+        "doc_offer_5c52a6a8-be04-4420-a686-0b69a80e921c"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "a6b3955dc7ce9f4e73a4256e3359e842474e791eee15938ab2c6793f5bb654a3",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_4f15650c-60d1-4252-a171-c5a9f2e54e26",
+        "doc_offer_bef45a74-aaf9-4be2-b44b-cefb3ae67acb"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "fb7410823a433b1eb863f49200309786f5510c6b3c43dc9eeb46da7df0626083",
+      "count": 3,
+      "doc_ids": [
+        "doc_offer_4235b62a-e66d-4709-9798-34f34e6941c8",
+        "doc_offer_a0d81db9-28ac-4b8a-968b-a24b7ce45c2e",
+        "doc_offer_ca440f32-b1cd-4cb2-93ec-5172456e4a37"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "f91e5cb8e4ae46ab898ec657938ffb61f5ae1b96f249d8c9fd1e258fafc3fd6a",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_32b16952-1814-4f2a-b4a9-4476efd7c332",
+        "doc_offer_d04798e7-f854-4b34-944b-5b774205e160"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "59d07eb155b21b2bc64eac9f64361eb8db2b9e6ca42f90f1c459a10f2d3b9ba0",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_0d4e5753-07a7-4762-b9ef-bf5dec06d3c7",
+        "doc_offer_8ba8011c-6307-4685-84ee-782a2960079f"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "507660520ea097c4ef13eb3f6a00e2b10d0c6d2f9fb8c48530f942c9b07cb53b",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_3b9c3f71-1d41-4b74-931e-96800e08b68e",
+        "doc_offer_eabdd782-9a7a-4313-8699-7310a197ad0c"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "798e37b9700540f3d92a6be40a6cfb2ad4827607d4764086e56d1c0cc44fdafd",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_35806796-8e8d-49c5-b261-b828e2114146",
+        "doc_offer_d8e38d73-a1d7-4935-91a3-4ede56fb389f"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "45fb1dbdae33bb9869859a0ca528db1a4d98810de704361d20c974720c2fe0fc",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_23af02fc-2ecb-4eac-9b17-eebdc1b4c8cc",
+        "doc_offer_9cb7bd74-8a72-4e66-88df-504f76622a40"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "f64dd0f3217a5f19c2fb7ed1a69a48935f84ce7a85087d347054ab1d9ea71ad1",
+      "count": 3,
+      "doc_ids": [
+        "doc_offer_4a804cad-a148-4678-a64d-6b1d677d2d6d",
+        "doc_offer_6d284369-67a6-47c9-816c-41312401d670",
+        "doc_offer_cb4a4f0f-e78f-41a7-983e-46f650cb56ee"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "b5e49ab92bd0268e848f8ea6b772ef5bded904049aaeae7db33fbdd3ae52eab8",
+      "count": 3,
+      "doc_ids": [
+        "doc_offer_4c0e34e3-f130-481d-962b-bf2467052a6d",
+        "doc_offer_57f8d42a-d68c-4296-9492-3cc5dcfa0582",
+        "doc_offer_b3379a0f-f317-4fb5-8800-2c73fec7c1d2"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "f7719554e5c558af2b96ecdc8ab9d3a4ba580f8561f69a1b79b45e3eb84337c9",
+      "count": 5,
+      "doc_ids": [
+        "doc_offer_6271b185-8e8a-4d77-ad01-449704812989",
+        "doc_offer_6f100fa6-a7e1-4446-8b1d-c0e598506fd8",
+        "doc_offer_88881da4-e32d-4aef-b418-76fba6d41d51",
+        "doc_offer_b7349ebc-732c-4ce0-a9d5-8de646362607",
+        "doc_offer_c60c19c2-fcdd-4b71-879d-549d44b40adf"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers",
+        "placement_offers",
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "a4f135519a668c39abe81ce5b338904cdf9fc913272006495f55bc3f7a78eaee",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_916c0c51-c8ce-48a0-aa64-a927c10c6867",
+        "doc_offer_c06e1737-663f-481b-ad47-5c9f898db635"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "ca171481673852676c682f93522d98729cfa4998e4a0b6bd13595b67982891ce",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_692fd564-b34b-4eee-8db1-95c22a8d0d18",
+        "doc_offer_d87ebd83-7434-4bb9-9781-c35dddd727f1"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "6d55cf32df489444e60c9cee73078fad3698f6df885ddad447970ff341e3390e",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_50ad7681-591c-48b0-89a0-5f215dc6887c",
+        "doc_offer_8d527eda-460e-4e0b-bd61-b4983735a4fd"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "9ef5c92a794db13c13c37fcba0c76cd202354509d85a92db666f1e03ebc4606f",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_b6e94ce0-8534-416d-8506-3c4faa839ef2",
+        "doc_offer_e9138251-16e0-4251-89f8-7716078ba240"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "c93dc377fa18d6a1783439275e5b5a43dcca4659ab6b95d04345da54e06755fe",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_68ea0544-772d-427d-b19a-2ccb506fd505",
+        "doc_offer_df3fc15f-fb44-4d99-818b-684aa7be071f"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "532ca5ddb5b4a5f5750b25dc8aeee5b23db5260cdf367cc649ec94c8da01df0e",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_ae41f161-109a-4264-89a5-c3080d77eefb",
+        "doc_offer_fbc31647-35aa-4890-bf71-eeaa6ca008d8"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "5fa8fdd27883f19faea1b4e6729b17fcdeffbca6dfc49995886ff7da8da29a18",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_31e52b61-13b0-439b-837a-beecf13dacb0",
+        "doc_offer_453741bf-16c1-4c00-a275-fe7eefe24290"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "a9124d27155da8b36fef19af14a0d713bb7162737d4634aa4679f9858407179f",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_3ad46e30-317d-4b58-b8ea-4640efdba9bb",
+        "doc_offer_d05c1190-9ce3-4dab-83ed-f3b701dadfd3"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    },
+    {
+      "content_hash": "86c73aa709a606890d18440261322c0131d829f145e3c1ffc0f511160142af62",
+      "count": 2,
+      "doc_ids": [
+        "doc_offer_027c1cf7-b30d-4c5f-becf-cfebe207292e",
+        "doc_offer_7fca73b6-005f-4672-ae0c-6c7cc14720d9"
+      ],
+      "sources": [
+        "placement_offers",
+        "placement_offers"
+      ]
+    }
+  ],
+  "near_duplicates_sample": [
+    {
+      "doc_id_1": "doc_att_att_email_01453_ed4dd22447_01",
+      "doc_id_2": "doc_att_att_email_01821_ed839854ec_01",
+      "source_1": "email_attachment",
+      "source_2": "email_attachment",
+      "similarity": 0.9405
+    },
+    {
+      "doc_id_1": "doc_email_02566_e41fd8a3cc",
+      "doc_id_2": "doc_email_02580_bfdc338186",
+      "source_1": "email",
+      "source_2": "email",
+      "similarity": 0.8947
+    },
+    {
+      "doc_id_1": "doc_offer_a27a33f1-7f2b-4126-9840-ef7091a9cbf6",
+      "doc_id_2": "doc_offer_c054e1e0-2b1d-429e-a691-4f4eddb6ff86",
+      "source_1": "placement_offers",
+      "source_2": "placement_offers",
+      "similarity": 0.8864
+    },
+    {
+      "doc_id_1": "doc_offer_1942438c-0b52-432d-8eaa-06620b97060c",
+      "doc_id_2": "doc_offer_d56ba4ec-e2d6-4d6e-9873-23cafadbf217",
+      "source_1": "placement_offers",
+      "source_2": "placement_offers",
+      "similarity": 1.0
+    },
+    {
+      "doc_id_1": "doc_offer_05dbb50b-a496-40f4-b43e-1939c403735d",
+      "doc_id_2": "doc_offer_772465dc-673b-4bc7-80cd-afb6eb3e49ab",
+      "source_1": "placement_offers",
+      "source_2": "placement_offers",
+      "similarity": 0.8837
+    },
+    {
+      "doc_id_1": "doc_att_att_email_01001_76d4835246_01",
+      "doc_id_2": "doc_att_att_email_02007_1903c482bb_01",
+      "source_1": "email_attachment",
+      "source_2": "email_attachment",
+      "similarity": 0.9375
+    },
+    {
+      "doc_id_1": "doc_email_02057_f64b841e6b",
+      "doc_id_2": "doc_email_02059_9141a6c823",
+      "source_1": "email",
+      "source_2": "email",
+      "similarity": 0.9553
+    },
+    {
+      "doc_id_1": "doc_att_att_email_02041_f56cae6aac_01",
+      "doc_id_2": "doc_att_att_email_02511_6bfafc37e2_01",
+      "source_1": "email_attachment",
+      "source_2": "email_attachment",
+      "similarity": 0.9333
+    },
+    {
+      "doc_id_1": "doc_offer_a27a33f1-7f2b-4126-9840-ef7091a9cbf6",
+      "doc_id_2": "doc_offer_a2d1439b-9328-465e-9f88-24a283dfe01b",
+      "source_1": "placement_offers",
+      "source_2": "placement_offers",
+      "similarity": 0.8864
+    },
+    {
+      "doc_id_1": "doc_att_att_email_01453_ed4dd22447_01",
+      "doc_id_2": "doc_att_att_email_01725_ffdc2ee167_01",
+      "source_1": "email_attachment",
+      "source_2": "email_attachment",
+      "similarity": 0.9405
+    },
+    {
+      "doc_id_1": "doc_email_01161_454f0d2a88",
+      "doc_id_2": "doc_email_01199_435ed55745",
+      "source_1": "email",
+      "source_2": "email",
+      "similarity": 0.9067
+    },
+    {
+      "doc_id_1": "doc_att_att_email_03650_ba7b8b4039_09",
+      "doc_id_2": "doc_att_att_email_03663_2ef0900ea6_06",
+      "source_1": "email_attachment",
+      "source_2": "email_attachment",
+      "similarity": 0.965
+    },
+    {
+      "doc_id_1": "doc_offer_4482ecf6-7161-4617-b4f6-92588e154a6d",
+      "doc_id_2": "doc_offer_b62b8ad5-8e5f-4a93-8c5c-f249a7eb6e9b",
+      "source_1": "placement_offers",
+      "source_2": "placement_offers",
+      "similarity": 0.8889
+    },
+    {
+      "doc_id_1": "doc_email_00140_6c46189a00",
+      "doc_id_2": "doc_email_00141_ca1bb695bf",
+      "source_1": "email",
+      "source_2": "email",
+      "similarity": 0.901
+    },
+    {
+      "doc_id_1": "doc_offer_b0898404-ca38-4a4f-b2b7-0bde6fd0fb41",
+      "doc_id_2": "doc_offer_bdbc489a-39a4-4318-a508-2596a8a3c5c4",
+      "source_1": "placement_offers",
+      "source_2": "placement_offers",
+      "similarity": 0.8913
+    },
+    {
+      "doc_id_1": "doc_email_00632_39764a5bb2",
+      "doc_id_2": "doc_email_00656_c023bcacf8",
+      "source_1": "email",
+      "source_2": "email",
+      "similarity": 0.9289
+    },
+    {
+      "doc_id_1": "doc_email_02340_1af3e3d522",
+      "doc_id_2": "doc_email_02358_03456f2299",
+      "source_1": "email",
+      "source_2": "email",
+      "similarity": 0.9625
+    },
+    {
+      "doc_id_1": "doc_lmpp_69fb24cd460d65709c902fbb",
+      "doc_id_2": "doc_lmpp_6a00b3a47de644e631f94b37",
+      "source_1": "website_third_party",
+      "source_2": "website_third_party",
+      "similarity": 0.8977
+    },
+    {
+      "doc_id_1": "doc_offer_6816897e-7362-4ccb-bba6-c495ec91d252",
+      "doc_id_2": "doc_offer_d517afc6-2658-4490-87c5-50c17dc0573e",
+      "source_1": "placement_offers",
+      "source_2": "placement_offers",
+      "similarity": 0.8837
+    },
+    {
+      "doc_id_1": "doc_att_att_email_01852_4ce7cd3736_01",
+      "doc_id_2": "doc_att_att_email_01973_53e98c6fa8_01",
+      "source_1": "email_attachment",
+      "source_2": "email_attachment",
+      "similarity": 0.9333
+    },
+    {
+      "doc_id_1": "doc_email_00035_094ce47ec3",
+      "doc_id_2": "doc_email_00100_9ab20a2b56",
+      "source_1": "email",
+      "source_2": "email",
+      "similarity": 0.9238
+    },
+    {
+      "doc_id_1": "doc_offer_05dbb50b-a496-40f4-b43e-1939c403735d",
+      "doc_id_2": "doc_offer_8c0908cd-a4e5-454a-8be9-a231b00f1d4e",
+      "source_1": "placement_offers",
+      "source_2": "placement_offers",
+      "similarity": 0.8837
+    },
+    {
+      "doc_id_1": "doc_email_03375_1db0f08bf1",
+      "doc_id_2": "doc_email_03377_13f9df5a03",
+      "source_1": "email",
+      "source_2": "email",
+      "similarity": 0.8889
+    },
+    {
+      "doc_id_1": "doc_email_03642_2122682138",
+      "doc_id_2": "doc_email_03651_df087e6645",
+      "source_1": "email",
+      "source_2": "email",
+      "similarity": 0.9485
+    },
+    {
+      "doc_id_1": "doc_att_att_email_02937_1b1ff51cfa_01",
+      "doc_id_2": "doc_att_att_email_02961_3c1df3c35a_01",
+      "source_1": "email_attachment",
+      "source_2": "email_attachment",
+      "similarity": 0.9204
+    }
+  ],
+  "policy": "No duplicate record is deleted. Redundant instances are flagged in metadata with pointer to primary."
+}

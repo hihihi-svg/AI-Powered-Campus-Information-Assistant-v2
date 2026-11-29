@@ -1,0 +1,64 @@
+sources:
+  rvce_website:
+    source_id: src_rvce_web
+    source_type: website
+    source_name: RVCE Official Website
+    source_authority: official
+    base_url: https://rvce.edu.in/
+    allowed_domains: [rvce.edu.in, www.rvce.edu.in]
+    seed_urls: [https://rvce.edu.in/]
+    max_pages: 400
+    max_depth: 3
+    delay_seconds: 1.5
+    # Pages a human saved from a browser can be dropped here and are ingested as-is
+    manual_html_dir: data/raw/web/rvce_manual
+    notes: >
+      robots.txt is fetched first. If it is unreachable because of an access block (HTTP 401/403),
+      the crawl is NOT performed and the limitation is recorded in the ingestion report.
+  lmpp:
+    source_id: src_lmpp
+    source_type: website_third_party
+    source_name: Last Minute Placement Prep
+    source_authority: third_party
+    base_url: https://www.lastminuteplacementprep.in/
+    public_api_endpoints:
+      - /api/companies
+      - /api/companies/names
+      - /api/companies/placement-hub-settings
+      - /api/companies/home-stats
+      - /api/events
+    # Verified HTTP 401 (login required) during inspection. Recorded as limitation, never bypassed.
+    auth_gated_endpoints_known: [/api/experiences, /api/leaderboard, "/api/companies/{id}"]
+    delay_seconds: 1.0
+    notes: >
+      Third-party. robots.txt carries Content-Signal search=yes, ai-train=no, use=reference.
+      Content is used here for retrieval reference only (no model training) and must be labelled third-party.
+  rvce_placements_2027:
+    source_id: src_rvce_placements_2027
+    source_type: placement_offers
+    source_name: RVCE Placements 2027
+    source_authority: third_party_student_maintained
+    base_url: https://rvce-placements-2027.pages.dev/
+    page_urls: [https://rvce-placements-2027.pages.dev/offers, https://rvce-placements-2027.pages.dev/companies, https://rvce-placements-2027.pages.dev/guide]
+    # The SPA reads this public Supabase REST API with its own embedded publishable (anon) key.
+    # The key is discovered from the site's public JS bundle at run time, not stored in the repo.
+    supabase_table: placement_offers
+    supabase_state_table: site_state
+    page_size: 250
+  pdfs:
+    source_id: src_pdfs
+    source_type: pdf
+    source_name: RVCE Supplied PDF Documents
+    source_authority: official_supplied
+    dir: data/raw/pdfs
+    expected_count: 15
+  email:
+    source_id: src_email
+    source_type: email
+    source_name: Gmail Takeout MBOX
+    source_authority: private_correspondence
+    dir: data/raw/email
+    # Fallback search locations (read-only). The original MBOX is never modified or moved.
+    fallback_paths: ["."]
+    glob: "*.mbox"
+    expected_messages: 3056

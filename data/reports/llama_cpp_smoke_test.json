@@ -1,0 +1,74 @@
+{
+  "execution_mode": "LIVE_INFERENCE",
+  "model_name": "Qwen2.5-1.5B-Instruct-GGUF",
+  "quantization": "Q4_K_M",
+  "model_path": "C:\\Users\\lalan\\Desktop\\Campus Info Assistant\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "model_file_size_bytes": 1117320736,
+  "model_file_size_mb": 1065.56,
+  "runtime": "llama-cpp-python 0.3.19",
+  "cpu_thread_count": 6,
+  "context_length": 2048,
+  "ram_usage_mb": 2457.86,
+  "queries_tested": [
+    {
+      "query_type": "factual_with_citation",
+      "query": "When do RVCE even semester end examinations commence according to autonomous circulars?",
+      "response": "According to the autonomous circular provided, RV College of Engineering (RVCE) even semester end examinations (SEE) for B.E. programs commence on December 15, 2026.",
+      "citations": [],
+      "citation_validation": {
+        "all_citations": [],
+        "verified_citations": [],
+        "unverified_citations": [],
+        "precision": 1.0
+      },
+      "is_grounded": true,
+      "has_insufficient_evidence": false,
+      "metrics": {
+        "status": "success",
+        "text": "According to the autonomous circular provided, RV College of Engineering (RVCE) even semester end examinations (SEE) for B.E. programs commence on December 15, 2026.",
+        "latency_seconds": 17.397,
+        "prompt_tokens": 559,
+        "completion_tokens": 40,
+        "total_tokens": 599,
+        "tokens_per_second": 2.3,
+        "ram_usage_mb": 1769.49,
+        "model_path": "C:\\Users\\lalan\\Desktop\\Campus Info Assistant\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "model_name": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "threads": 6,
+        "context_length": 2048,
+        "temperature": 0.2,
+        "provider": "llama_cpp"
+      }
+    },
+    {
+      "query_type": "missing_info_refusal",
+      "query": "What salary packages and roles are offered by Microsoft during RVCE campus placements?",
+      "response": "The RVCE Summer Internship Program, conducted in collaboration with Mindenious, offers several salary packages and roles to students. According to the provided context, the program offers:\n\n- Certificates from IBM, Microsoft, Meta, and Mindenious\n- Letter of Recommendation\n- Certificate of Excellence for Top Performers\n- Lifetime access to recorded sessions & project resources\n- Eligibility for 6-12 month stipend-based MNC internships (IBM, Microsoft, Oracle, Deloitte, etc.)\n\nThe program is designed to provide hands-on industry exposure, expert-led training, and prestigious certifications from globally recognized institutions. The duration of the program is 2-3 months, with batches held in June, July, and August. The program structure includes live sessions with industry experts, minor and major projects, and career development training.\n\nThe program is mandatory for on-campus placement eligibility and essential for internal academic credit fulfillment. The application link is provided as https://forms.gle/LfMUvXfBZ7oHQp91A, and a mandatory referral code is available for a 30% scholarship on the basic fees.\n\nHowever, the context does not provide specific salary packages or roles offered by Microsoft during RVCE campus placements. The information",
+      "citations": [],
+      "citation_validation": {
+        "all_citations": [],
+        "verified_citations": [],
+        "unverified_citations": [],
+        "precision": 1.0
+      },
+      "is_grounded": true,
+      "has_insufficient_evidence": false,
+      "metrics": {
+        "status": "success",
+        "text": "The RVCE Summer Internship Program, conducted in collaboration with Mindenious, offers several salary packages and roles to students. According to the provided context, the program offers:\n\n- Certificates from IBM, Microsoft, Meta, and Mindenious\n- Letter of Recommendation\n- Certificate of Excellence for Top Performers\n- Lifetime access to recorded sessions & project resources\n- Eligibility for 6-12 month stipend-based MNC internships (IBM, Microsoft, Oracle, Deloitte, etc.)\n\nThe program is designed to provide hands-on industry exposure, expert-led training, and prestigious certifications from globally recognized institutions. The duration of the program is 2-3 months, with batches held in June, July, and August. The program structure includes live sessions with industry experts, minor and major projects, and career development training.\n\nThe program is mandatory for on-campus placement eligibility and essential for internal academic credit fulfillment. The application link is provided as https://forms.gle/LfMUvXfBZ7oHQp91A, and a mandatory referral code is available for a 30% scholarship on the basic fees.\n\nHowever, the context does not provide specific salary packages or roles offered by Microsoft during RVCE campus placements. The information",
+        "latency_seconds": 43.231,
+        "prompt_tokens": 1342,
+        "completion_tokens": 256,
+        "total_tokens": 1598,
+        "tokens_per_second": 5.92,
+        "ram_usage_mb": 2457.86,
+        "model_path": "C:\\Users\\lalan\\Desktop\\Campus Info Assistant\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "model_name": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+        "threads": 6,
+        "context_length": 2048,
+        "temperature": 0.2,
+        "provider": "llama_cpp"
+      }
+    }
+  ]
+}

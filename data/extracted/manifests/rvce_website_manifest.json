@@ -1,0 +1,29 @@
+{
+  "source_id": "src_rvce_web",
+  "robots": {
+    "robots_url": "https://rvce.edu.in/robots.txt",
+    "checked_at": "2026-11-28T15:48:59+00:00",
+    "status": 403,
+    "text": null,
+    "can_crawl": false,
+    "reason": "robots.txt returned HTTP 403. Treated as an access restriction; crawl not performed and no block-evasion attempted."
+  },
+  "discovered": [],
+  "failed": [],
+  "documents_linked": [],
+  "limitations": [
+    {
+      "type": "robots_or_access_block",
+      "detail": "robots.txt returned HTTP 403. Treated as an access restriction; crawl not performed and no block-evasion attempted.",
+      "url": "https://rvce.edu.in/robots.txt"
+    }
+  ],
+  "warnings": [],
+  "started_at": "2026-11-28T15:48:56+00:00",
+  "finished_at": "2026-11-28T15:48:59+00:00",
+  "manual": {
+    "dir": "data/raw/web/rvce_manual",
+    "failed": []
+  },
+  "page_ids": []
+}

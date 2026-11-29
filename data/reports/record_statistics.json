@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-11-28T17:17:01+00:00",
+  "total_canonical_documents": 6675,
+  "source_type_breakdown": {
+    "placement_offers": 467,
+    "website_third_party": 392,
+    "pdf": 61,
+    "email": 3696,
+    "email_attachment": 2059
+  },
+  "source_authority_breakdown": {
+    "third_party_student_maintained": 467,
+    "third_party": 392,
+    "official_supplied": 61,
+    "private_correspondence": 5755
+  },
+  "category_breakdown": {
+    "placements": 467,
+    "placement_prep": 392,
+    "admissions": 1,
+    "fees_and_regulations": 60,
+    "email_communication": 3696,
+    "email_attachment": 2059
+  },
+  "content_length_stats": {
+    "min": 8,
+    "max": 970456,
+    "avg": 5058.4
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "generated_at": "2026-11-28T16:23:08+00:00",
+  "sources": {
+    "website": {
+      "status": "BLOCKED",
+      "pages_discovered": 0,
+      "pages_extracted": 0,
+      "documents_linked": 0,
+      "failed": [],
+      "warnings": [],
+      "limitations": [
+        {
+          "type": "robots_or_access_block",
+          "detail": "robots.txt returned HTTP 403. Treated as an access restriction; crawl not performed and no block-evasion attempted.",
+          "url": "https://rvce.edu.in/robots.txt"
+        },
+        {
+          "type": "no_website_content",
+          "detail": "No RVCE website content was obtainable. Supply browser-saved pages in data/raw/web/rvce_manual or re-run when access is permitted."
+        }
+      ]
+    },
+    "lmpp": {
+      "status": "EXTRACTED",
+      "pages_discovered": 7,
+      "records_extracted": 392,
+      "failed": [],
+      "warnings": [
+        {
+          "warning": "robots.txt Content-Signal: search=yes,ai-train=no,use=reference -> ai-train=no respected (no training); content used for retrieval reference only."
+        }
+      ],
+      "limitations": [
+        {
+          "type": "login_required",
+          "endpoint": "/api/experiences",
+          "http_status": 401,
+          "detail": "Interview experiences / per-company detail require a signed-in account; not accessed."
+        },
+        {
+          "type": "login_required",
+          "endpoint": "/api/leaderboard",
+          "http_status": 401,
+          "detail": "Interview experiences / per-company detail require a signed-in account; not accessed."
+        },
+        {
+          "type": "login_required",
+          "endpoint": "/api/companies/{id}",
+          "http_status": 401,
+          "detail": "Per-company detail (interview rounds, questions) requires sign-in; only the public company listing was extracted."
+        }
+      ]
+    },
+    "placements": {
+      "status": "EXTRACTED",
+      "pages_discovered": 3,
+      "records_extracted": 467,
+      "source_reported_total": 467,
+      "failed": [],
+      "warnings": [],
+      "limitations": []
+    },
+    "pdfs": {
+      "status": "EXTRACTED",
+      "documents_extracted": 15,
+      "pages_processed": 61,
+      "ocr_pages": 61,
+      "pages_needing_review": 0,
+      "failed": [],
+      "warnings": [],
+      "limitations": []
+    },
+    "email": {
+      "status": "EXTRACTED",
+      "records_extracted": 3696,
+      "attachments_extracted": 2059,
+      "threads": 3058,
+      "failed": [],
+      "warnings": [
+        {
+          "warning": "parsed 3696 messages; user-stated expectation was ~3056"
+        }
+      ],
+      "limitations": []
+    }
+  },
+  "totals": {
+    "pages_discovered": 10,
+    "pages_extracted": 0,
+    "documents_extracted": 4570,
+    "pdf_pages_processed": 61,
+    "emails_processed": 3696,
+    "attachments_extracted": 2059,
+    "placement_offers": 467,
+    "lmpp_company_records": 392,
+    "failed_records": 0,
+    "warnings": 2,
+    "limitations": 5
+  },
+  "failed_records": [],
+  "warnings": [
+    {
+      "source": "lmpp",
+      "warning": "robots.txt Content-Signal: search=yes,ai-train=no,use=reference -> ai-train=no respected (no training); content used for retrieval reference only."
+    },
+    {
+      "source": "email",
+      "warning": "parsed 3696 messages; user-stated expectation was ~3056"
+    }
+  ],
+  "limitations": [
+    {
+      "source": "website",
+      "type": "robots_or_access_block",
+      "detail": "robots.txt returned HTTP 403. Treated as an access restriction; crawl not performed and no block-evasion attempted.",
+      "url": "https://rvce.edu.in/robots.txt"
+    },
+    {
+      "source": "website",
+      "type": "no_website_content",
+      "detail": "No RVCE website content was obtainable. Supply browser-saved pages in data/raw/web/rvce_manual or re-run when access is permitted."
+    },
+    {
+      "source": "lmpp",
+      "type": "login_required",
+      "endpoint": "/api/experiences",
+      "http_status": 401,
+      "detail": "Interview experiences / per-company detail require a signed-in account; not accessed."
+    },
+    {
+      "source": "lmpp",
+      "type": "login_required",
+      "endpoint": "/api/leaderboard",
+      "http_status": 401,
+      "detail": "Interview experiences / per-company detail require a signed-in account; not accessed."
+    },
+    {
+      "source": "lmpp",
+      "type": "login_required",
+      "endpoint": "/api/companies/{id}",
+      "http_status": 401,
+      "detail": "Per-company detail (interview rounds, questions) requires sign-in; only the public company listing was extracted."
+    }
+  ],
+  "pending": []
+}

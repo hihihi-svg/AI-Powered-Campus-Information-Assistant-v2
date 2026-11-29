@@ -1,0 +1,21 @@
+{
+  "generated_at": "2026-11-28T17:20:58+00:00",
+  "total_chunks_written": 33576,
+  "input_documents": 6675,
+  "average_chunks_per_doc": 5.03,
+  "token_metrics": {
+    "min": 5,
+    "max": 5662,
+    "mean": 388.6,
+    "median": 432,
+    "p95": 498
+  },
+  "sources": {
+    "placement_offers": 467,
+    "website_third_party": 392,
+    "pdf": 75,
+    "email": 5039,
+    "email_attachment": 27603
+  },
+  "status": "PASS"
+}

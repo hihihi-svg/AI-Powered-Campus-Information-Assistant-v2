@@ -1,0 +1,835 @@
+[
+  {
+    "query_id": 1,
+    "query": "PhonePe placement eligibility criteria and technical interview rounds",
+    "filters": {
+      "source_type": "website_third_party"
+    },
+    "latency_ms": 1277.27,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_lmpp_69edb0da1dafb58cccd88cbb_001",
+        "score": 0.032787,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_69edb0da1dafb58cccd88cbb",
+        "title": "Placement Preparation & Company Profile: PhonePe",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_lmpp_69fae2df460d65709c902f96_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_69fae2df460d65709c902f96",
+        "title": "Placement Preparation & Company Profile: Nokia",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_lmpp_6a00919e460d65709c903018_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "sparse_bm25"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_6a00919e460d65709c903018",
+        "title": "Placement Preparation & Company Profile: Honda Motorcycle and Scooter",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 2,
+    "query": "What are the interview questions asked by Cisco for software roles?",
+    "filters": {
+      "source_type": "website_third_party"
+    },
+    "latency_ms": 673.42,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_lmpp_69edb0ee1dafb58cccd88e0e_001",
+        "score": 0.032787,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_69edb0ee1dafb58cccd88e0e",
+        "title": "Placement Preparation & Company Profile: Cisco",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_lmpp_6ab7fdb6744b1a9e53e3a42b_001",
+        "score": 0.031258,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_6ab7fdb6744b1a9e53e3a42b",
+        "title": "Placement Preparation & Company Profile: BMC Software",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_lmpp_69edb0dd1dafb58cccd88ce5_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_69edb0dd1dafb58cccd88ce5",
+        "title": "Placement Preparation & Company Profile: Saviynt",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 3,
+    "query": "Atlassian recruitment pattern and coding test rounds",
+    "filters": {
+      "source_type": "website_third_party"
+    },
+    "latency_ms": 657.62,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_lmpp_69edb0ea1dafb58cccd88dd1_001",
+        "score": 0.032787,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_69edb0ea1dafb58cccd88dd1",
+        "title": "Placement Preparation & Company Profile: Atlassian",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_lmpp_69edb0e41dafb58cccd88d53_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_69edb0e41dafb58cccd88d53",
+        "title": "Placement Preparation & Company Profile: Rippling",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_lmpp_6a00919e460d65709c903018_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "sparse_bm25"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_6a00919e460d65709c903018",
+        "title": "Placement Preparation & Company Profile: Honda Motorcycle and Scooter",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 4,
+    "query": "Oracle selection process and required CGPA criteria",
+    "filters": null,
+    "latency_ms": 197.98,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_lmpp_69edb0db1dafb58cccd88cc3_001",
+        "score": 0.032258,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_69edb0db1dafb58cccd88cc3",
+        "title": "Placement Preparation & Company Profile: Oracle",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_lmpp_69edb0ed1dafb58cccd88e09_001",
+        "score": 0.032018,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_69edb0ed1dafb58cccd88e09",
+        "title": "Placement Preparation & Company Profile: Oracle Financial Services Software",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_email_00003_75c0741a56_001",
+        "score": 0.016393,
+        "matched_methods": [
+          "sparse_bm25"
+        ],
+        "source_type": "email",
+        "document_id": "doc_email_00003_75c0741a56",
+        "title": "Placement Notification \u2013 Internship Selection & Application Process",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 5,
+    "query": "Which student received the highest package in CSE 2027 batch?",
+    "filters": {
+      "placement_year": 2027
+    },
+    "latency_ms": 690.28,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_lmpp_6a9c3b9c744b1a9e53e3a3f8_001",
+        "score": 0.016393,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_6a9c3b9c744b1a9e53e3a3f8",
+        "title": "Placement Preparation & Company Profile: MSD",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_lmpp_6ab7fdb6744b1a9e53e3a42b_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_6ab7fdb6744b1a9e53e3a42b",
+        "title": "Placement Preparation & Company Profile: BMC Software",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_lmpp_6a9c3e11744b1a9e53e3a3fa_001",
+        "score": 0.015873,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_6a9c3e11744b1a9e53e3a3fa",
+        "title": "Placement Preparation & Company Profile: Smartsheet",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 6,
+    "query": "What is the package offered by Texas Instruments for ECE students?",
+    "filters": null,
+    "latency_ms": 288.39,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_lmpp_69f9dcc1460d65709c902f7f_001",
+        "score": 0.032522,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_69f9dcc1460d65709c902f7f",
+        "title": "Placement Preparation & Company Profile: Texas Instruments",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_lmpp_69edb0ea1dafb58cccd88dc9_001",
+        "score": 0.032522,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_69edb0ea1dafb58cccd88dc9",
+        "title": "Placement Preparation & Company Profile: Texas Instruments",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_lmpp_69fb2a3a460d65709c902fca_001",
+        "score": 0.015873,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_69fb2a3a460d65709c902fca",
+        "title": "Placement Preparation & Company Profile: Analog Devices",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 7,
+    "query": "List of companies offering more than 20 LPA in 2027 placements",
+    "filters": {
+      "placement_year": 2027
+    },
+    "latency_ms": 889.22,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_offer_11d51480-42fe-4824-9698-4fe89f2ca450_001",
+        "score": 0.016393,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "placement_offers",
+        "document_id": "doc_offer_11d51480-42fe-4824-9698-4fe89f2ca450",
+        "title": "Placement Offer: Vivriti Next Limited - AIML (Intern + PBC)",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_offer_f30102d9-ba19-4cbb-89f4-c2743caa3bd9_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "placement_offers",
+        "document_id": "doc_offer_f30102d9-ba19-4cbb-89f4-c2743caa3bd9",
+        "title": "Placement Offer: Lowe's - AIML (FTE)",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_offer_3aa2a802-496b-41e3-9d80-8c5958b94e25_001",
+        "score": 0.015873,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "placement_offers",
+        "document_id": "doc_offer_3aa2a802-496b-41e3-9d80-8c5958b94e25",
+        "title": "Placement Offer: Vivriti Next Limited - CD (Intern + PBC)",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 8,
+    "query": "Offers made in Information Science and Engineering branch",
+    "filters": {
+      "department": "ISE"
+    },
+    "latency_ms": 497.4,
+    "hits": []
+  },
+  {
+    "query_id": 9,
+    "query": "Fastrack examination timetable and registration guidelines",
+    "filters": {
+      "source_type": "pdf"
+    },
+    "latency_ms": 910.18,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_8efc11ec2d35_0001_001",
+        "score": 0.032787,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "pdf",
+        "document_id": "doc_pdf_pdfpage_8efc11ec2d35_0001",
+        "title": "3-M.Tech_MCA-Procedure-and-Balance-Fees-Details-for-Admission-2026-2027-2.pdf (Page 1)",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_8efc11ec2d35_0002_001",
+        "score": 0.031498,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "pdf",
+        "document_id": "doc_pdf_pdfpage_8efc11ec2d35_0002",
+        "title": "3-M.Tech_MCA-Procedure-and-Balance-Fees-Details-for-Admission-2026-2027-2.pdf (Page 2)",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_3cf33e4e9fa5_0001_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "pdf",
+        "document_id": "doc_pdf_pdfpage_3cf33e4e9fa5_0001",
+        "title": "3-COMEDK-QUOTA-ADMISSION-PROCESS-FEES-DETAILS-FOR-1ST-YEAR-B.E-2026-27-1.pdf (Page 1)",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 10,
+    "query": "Grading system and SGPA CGPA calculation academic regulations",
+    "filters": {
+      "source_type": "pdf"
+    },
+    "latency_ms": 570.08,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_8efc11ec2d35_0001_001",
+        "score": 0.032266,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "pdf",
+        "document_id": "doc_pdf_pdfpage_8efc11ec2d35_0001",
+        "title": "3-M.Tech_MCA-Procedure-and-Balance-Fees-Details-for-Admission-2026-2027-2.pdf (Page 1)",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_3cf33e4e9fa5_0001_001",
+        "score": 0.016393,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "pdf",
+        "document_id": "doc_pdf_pdfpage_3cf33e4e9fa5_0001",
+        "title": "3-COMEDK-QUOTA-ADMISSION-PROCESS-FEES-DETAILS-FOR-1ST-YEAR-B.E-2026-27-1.pdf (Page 1)",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_45b8e54ffcbe_0001_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "pdf",
+        "document_id": "doc_pdf_pdfpage_45b8e54ffcbe_0001",
+        "title": "2-KEA-QUOTA-ADMISSION-PROCESS-FEES-DETAILS-FOR-1ST-YEAR-B.E-2026-27-1.pdf (Page 1)",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 11,
+    "query": "Autonomous curriculum structure and credit requirements for BE degree",
+    "filters": null,
+    "latency_ms": 182.42,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_att_att_email_01841_89a1b53f56_01_003",
+        "score": 0.016393,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "email_attachment",
+        "document_id": "doc_att_att_email_01841_89a1b53f56_01",
+        "title": "Attachment: RVCE(Enrolled Merit List).pdf",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_att_att_email_00916_4d19744784_01_001",
+        "score": 0.016393,
+        "matched_methods": [
+          "sparse_bm25"
+        ],
+        "source_type": "email_attachment",
+        "document_id": "doc_att_att_email_00916_4d19744784_01",
+        "title": "Attachment: Orientation for BE minor degree ppt.pdf",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_lmpp_69edb0e21dafb58cccd88d33_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "website_third_party",
+        "document_id": "doc_lmpp_69edb0e21dafb58cccd88d33",
+        "title": "Placement Preparation & Company Profile: Eightfold AI",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 12,
+    "query": "What are the annual tuition fees for first year BE under government quota?",
+    "filters": null,
+    "latency_ms": 258.02,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_45b8e54ffcbe_0001_001",
+        "score": 0.031754,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "pdf",
+        "document_id": "doc_pdf_pdfpage_45b8e54ffcbe_0001",
+        "title": "2-KEA-QUOTA-ADMISSION-PROCESS-FEES-DETAILS-FOR-1ST-YEAR-B.E-2026-27-1.pdf (Page 1)",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_3cf33e4e9fa5_0001_001",
+        "score": 0.031514,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "pdf",
+        "document_id": "doc_pdf_pdfpage_3cf33e4e9fa5_0001",
+        "title": "3-COMEDK-QUOTA-ADMISSION-PROCESS-FEES-DETAILS-FOR-1ST-YEAR-B.E-2026-27-1.pdf (Page 1)",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_896e0c954203_0001_002",
+        "score": 0.016393,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "pdf",
+        "document_id": "doc_pdf_pdfpage_896e0c954203_0001",
+        "title": "1ST-YEAR-BE-PROGRAM-MANAGEMENT-QUOTA-ADMISSION-2026-27.pdf (Page 1)",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 13,
+    "query": "Fee payment extension circular and last date notification",
+    "filters": {
+      "source_type": "pdf"
+    },
+    "latency_ms": 832.74,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_8c1029cccf06_0001_001",
+        "score": 0.032787,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "pdf",
+        "document_id": "doc_pdf_pdfpage_8c1029cccf06_0001",
+        "title": "Fee-payment-extension-circular-28.09.26.pdf (Page 1)",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_8c1029cccf06_0001_002",
+        "score": 0.032002,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "pdf",
+        "document_id": "doc_pdf_pdfpage_8c1029cccf06_0001",
+        "title": "Fee-payment-extension-circular-28.09.26.pdf (Page 1)",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_ca8b1526a931_0001_001",
+        "score": 0.031498,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "pdf",
+        "document_id": "doc_pdf_pdfpage_ca8b1526a931_0001",
+        "title": "UG-higher-sem-fee-extension-circular.pdf (Page 1)",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 14,
+    "query": "Management quota fee structure for Computer Science Engineering",
+    "filters": null,
+    "latency_ms": 266.39,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_896e0c954203_0001_002",
+        "score": 0.016393,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "pdf",
+        "document_id": "doc_pdf_pdfpage_896e0c954203_0001",
+        "title": "1ST-YEAR-BE-PROGRAM-MANAGEMENT-QUOTA-ADMISSION-2026-27.pdf (Page 1)",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_email_02900_0a06b6d815_001",
+        "score": 0.016393,
+        "matched_methods": [
+          "sparse_bm25"
+        ],
+        "source_type": "email",
+        "document_id": "doc_email_02900_0a06b6d815",
+        "title": "Fee circular 2nd year NRI Quota.",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_pdf_pdfpage_3cf33e4e9fa5_0001_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "pdf",
+        "document_id": "doc_pdf_pdfpage_3cf33e4e9fa5_0001",
+        "title": "3-COMEDK-QUOTA-ADMISSION-PROCESS-FEES-DETAILS-FOR-1ST-YEAR-B.E-2026-27-1.pdf (Page 1)",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 15,
+    "query": "Google Classroom assignment submission deadline notification",
+    "filters": {
+      "source_type": "email"
+    },
+    "latency_ms": 1041.23,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_email_00321_1da54a4676_001",
+        "score": 0.016393,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "email",
+        "document_id": "doc_email_00321_1da54a4676",
+        "title": "New announcement: \"Dear Students, Find the attachment\u2026\"",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_email_02805_788f0e4305_001",
+        "score": 0.016393,
+        "matched_methods": [
+          "sparse_bm25"
+        ],
+        "source_type": "email",
+        "document_id": "doc_email_02805_788f0e4305",
+        "title": "FCPS Google Classroom",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_email_00136_db7df241b8_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "email",
+        "document_id": "doc_email_00136_db7df241b8",
+        "title": "New announcement: \"All teams pending for presentation of A\u2026\"",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 16,
+    "query": "Placement registration form link sent by placement cell email",
+    "filters": {
+      "source_type": "email"
+    },
+    "latency_ms": 759.38,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_email_03509_c420abeb6d_001",
+        "score": 0.032018,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "email",
+        "document_id": "doc_email_03509_c420abeb6d",
+        "title": "Fwd: E-CELL REGISTRATION FORM",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_email_03510_abe4fcda76_003",
+        "score": 0.031025,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "email",
+        "document_id": "doc_email_03510_abe4fcda76",
+        "title": "E-CELL REGISTRATION FORM",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_email_03510_abe4fcda76_001",
+        "score": 0.016393,
+        "matched_methods": [
+          "sparse_bm25"
+        ],
+        "source_type": "email",
+        "document_id": "doc_email_03510_abe4fcda76",
+        "title": "E-CELL REGISTRATION FORM",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 17,
+    "query": "Spreadsheet of short-listed students for interview round",
+    "filters": {
+      "source_type": "email_attachment"
+    },
+    "latency_ms": 507.09,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_att_att_email_03629_e30875e633_04_001",
+        "score": 0.016393,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "email_attachment",
+        "document_id": "doc_att_att_email_03629_e30875e633_04",
+        "title": "Attachment: 8. Excel template for group Formation..xlsx",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_att_att_email_01326_e5ae423d49_02_001",
+        "score": 0.016393,
+        "matched_methods": [
+          "sparse_bm25"
+        ],
+        "source_type": "email_attachment",
+        "document_id": "doc_att_att_email_01326_e5ae423d49_02",
+        "title": "Attachment: Short Bio.docx",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_att_att_email_03626_f1ec6be184_01_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "email_attachment",
+        "document_id": "doc_att_att_email_03626_f1ec6be184_01",
+        "title": "Attachment: 8. Excel template for group Formation..xlsx",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 18,
+    "query": "Circular regarding holiday on account of festival",
+    "filters": {
+      "source_type": "email"
+    },
+    "latency_ms": 543.18,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_email_00387_d5b305d223_001",
+        "score": 0.032787,
+        "matched_methods": [
+          "dense_semantic",
+          "sparse_bm25"
+        ],
+        "source_type": "email",
+        "document_id": "doc_email_00387_d5b305d223",
+        "title": "Holiday on 26th October on account of valmiki jayanthi",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_email_00007_f4d18c9415_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "email",
+        "document_id": "doc_email_00007_f4d18c9415",
+        "title": "Re: Come on",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_email_03680_e797f36e89_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "sparse_bm25"
+        ],
+        "source_type": "email",
+        "document_id": "doc_email_03680_e797f36e89",
+        "title": "Quiklrn: Account Recovery",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 19,
+    "query": "ECE department faculty coordinator for internship circular",
+    "filters": null,
+    "latency_ms": 272.06,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_att_att_email_03066_121c75a249_01_001",
+        "score": 0.016393,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "email_attachment",
+        "document_id": "doc_att_att_email_03066_121c75a249_01",
+        "title": "Attachment: VC_Internship_Brochure_2025 (1).pdf",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_email_03170_f5a0a33287_001",
+        "score": 0.016393,
+        "matched_methods": [
+          "sparse_bm25"
+        ],
+        "source_type": "email",
+        "document_id": "doc_email_03170_f5a0a33287",
+        "title": "Internship Programs in CSE Department",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_att_att_email_02954_c9bad0b47a_01_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "email_attachment",
+        "document_id": "doc_att_att_email_02954_c9bad0b47a_01",
+        "title": "Attachment: VC_Internship_Brochure_2025 (1) (1) (1) (2) (1).pdf",
+        "preview": ""
+      }
+    ]
+  },
+  {
+    "query_id": 20,
+    "query": "Inquiry about semester grade card issuance and reply thread",
+    "filters": {
+      "source_type": "email"
+    },
+    "latency_ms": 587.82,
+    "hits": [
+      {
+        "chunk_id": "chk_doc_email_01677_cf6b875e0f_001",
+        "score": 0.016393,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "email",
+        "document_id": "doc_email_01677_cf6b875e0f",
+        "title": "Re: Invitation to respond to the form \" IV Semester - Experiential Learning Theme Selection - 2024 Batch; 2022 Scheme \"",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_email_02948_27d6c67acd_001",
+        "score": 0.016393,
+        "matched_methods": [
+          "sparse_bm25"
+        ],
+        "source_type": "email",
+        "document_id": "doc_email_02948_27d6c67acd",
+        "title": "Registration and payment of fees for make-up (only for I & X grade students) and Decision of the Grade Advisory Committee on 01/09/25 in the Board Room",
+        "preview": ""
+      },
+      {
+        "chunk_id": "chk_doc_email_01843_faf251d739_001",
+        "score": 0.016129,
+        "matched_methods": [
+          "dense_semantic"
+        ],
+        "source_type": "email",
+        "document_id": "doc_email_01843_faf251d739",
+        "title": "Re: U iz first yr studant pliz I am gib you my app for placemant",
+        "preview": ""
+      }
+    ]
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "generated_at": "2026-11-28T16:38:00+00:00",
+  "user_expected": 3056,
+  "total_physical_entries": 3696,
+  "entries_with_message_id": 3696,
+  "entries_without_message_id": 0,
+  "unique_message_ids": 3696,
+  "duplicate_message_id_groups": 0,
+  "extra_entries_in_duplicate_groups": 0,
+  "duplicate_group_classes": {},
+  "gmail_label_counts": {
+    "Inbox": 3603,
+    "Unread": 2313,
+    "Category Forums": 2196,
+    "Opened": 1338,
+    "Important": 1265,
+    "Category Updates": 962,
+    "Category Personal": 346,
+    "Category Promotions": 149,
+    "Sent": 97,
+    "Archived": 62,
+    "Spam": 7,
+    "Drafts": 6,
+    "Category Purchases": 2,
+    "Category Bills": 1,
+    "Starred": 1
+  },
+  "folder_buckets": {
+    "Other(inbox/archive/etc)": 3586,
+    "Spam": 7,
+    "Sent": 97,
+    "Drafts": 6
+  },
+  "date_range": [
+    "2024-10-18",
+    "2026-11-28"
+  ],
+  "without_message_id_sample_ids": [],
+  "candidate_counts_vs_expected": {
+    "all_physical_entries": {
+      "count": 3696,
+      "diff_from_3056": 640
+    },
+    "unique_message_ids_plus_missing_ids": {
+      "count": 3696,
+      "diff_from_3056": 640
+    },
+    "unique_message_ids_only": {
+      "count": 3696,
+      "diff_from_3056": 640
+    },
+    "entries_excluding_Spam_and_Trash": {
+      "count": 3689,
+      "diff_from_3056": 633
+    },
+    "entries_excluding_Trash": {
+      "count": 3696,
+      "diff_from_3056": 640
+    },
+    "entries_excluding_Spam": {
+      "count": 3689,
+      "diff_from_3056": 633
+    },
+    "entries_excluding_Drafts": {
+      "count": 3690,
+      "diff_from_3056": 634
+    },
+    "unique_gmail_thread_ids": {
+      "count": 3097,
+      "diff_from_3056": 41
+    },
+    "unique_content_signatures": {
+      "count": 3659,
+      "diff_from_3056": 603
+    }
+  },
+  "policy": "No email is deleted or merged. Duplicate-Message-ID entries are flagged in canonical metadata only.",
+  "duplicate_groups": []
+}

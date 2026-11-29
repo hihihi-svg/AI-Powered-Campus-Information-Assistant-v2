@@ -1,0 +1,25 @@
+{
+  "mbox": {
+    "path": "All mail Including Spam and Trash-002.mbox",
+    "size_before": 3039404693,
+    "size_after": 3039404693,
+    "mtime_before": 1795879846.718415,
+    "mtime_after": 1795879846.718415,
+    "sha256_before": "8ed70a624e014542ca65e886533f12d0d232d421be3af9f3b032adea1533ad27",
+    "sha256_after": "8ed70a624e014542ca65e886533f12d0d232d421be3af9f3b032adea1533ad27",
+    "unchanged": true
+  },
+  "message_count": 3696,
+  "attachment_count": 2059,
+  "thread_count": 3058,
+  "parse_failures": [],
+  "attachment_text_methods": {
+    "not_attempted": 956,
+    "openpyxl": 140,
+    "unsupported": 27,
+    "pymupdf": 786,
+    "docx_xml": 81,
+    "pptx_xml": 52,
+    "decode_utf-8": 17
+  }
+}

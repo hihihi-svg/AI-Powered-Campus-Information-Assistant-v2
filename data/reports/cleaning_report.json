@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-11-28T17:17:01+00:00",
+  "cleaning_stats": {
+    "total_input_records": 6675,
+    "total_canonical_docs": 6675,
+    "sources": {
+      "placement_offers": 467,
+      "lmpp_companies": 392,
+      "pdf_pages": 61,
+      "emails": 3696,
+      "email_attachments": 2059,
+      "web_pages": 0
+    },
+    "unicode_normalizations": 0,
+    "whitespace_cleanings": 0,
+    "quoted_sections_split": 548
+  },
+  "exact_duplicates": 971,
+  "near_duplicate_pairs": 284,
+  "conflicts_flagged": 38,
+  "schema_validation_status": "PASS"
+}
