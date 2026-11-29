@@ -9,6 +9,7 @@ __pycache__/
 # Sensitive configuration & credentials
 .env
 .env.local
+.streamlit/secrets.toml
 *.pem
 *.key
 
