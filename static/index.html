@@ -212,7 +212,7 @@
       // Periodic health check
       const checkHealth = async () => {
         try {
-          const res = await fetch("http://127.0.0.1:8000/health", { cache: "no-store" });
+          const res = await fetch("/health", { cache: "no-store" });
           if (res.ok) {
             const data = await res.json();
             setBackendHealthy(data.status === "healthy" || data.model_loaded);
@@ -274,7 +274,7 @@
         const timeoutId = setTimeout(() => controller.abort(), 240000); // 4 minute timeout for CPU GGUF
 
         try {
-          const response = await fetch("http://127.0.0.1:8000/query", {
+          const response = await fetch("/query", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",

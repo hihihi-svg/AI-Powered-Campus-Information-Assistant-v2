@@ -1,0 +1,65 @@
+services:
+  # ===========================================================================
+  # FastAPI RAG Backend + Chatbot Frontend
+  # ===========================================================================
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: rvce-assistant:latest
+    container_name: rvce-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+    volumes:
+      - ./data/vector_store/qdrant:/app/data/vector_store/qdrant
+      - ./data/embeddings/cache:/app/data/embeddings/cache
+      - ./data/chunks:/app/data/chunks
+      - ./data/canonical:/app/data/canonical
+      - ./data/context:/app/data/context
+      - ./data/reports:/app/data/reports
+      - ./models:/app/models
+      - ./config:/app/config
+      - ./mlruns:/app/mlruns
+    depends_on:
+      - mlflow
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/health"]
+      interval: 20s
+      timeout: 10s
+      retries: 3
+      start_period: 45s
+    networks:
+      - rvce-network
+
+  # ===========================================================================
+  # MLflow Experiment Tracking Server
+  # ===========================================================================
+  mlflow:
+    image: rvce-assistant:latest
+    container_name: rvce-mlflow
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - MLFLOW_ALLOW_FILE_STORE=true
+    volumes:
+      - ./mlruns:/app/mlruns
+    command: ["mlflow", "ui", "--host", "0.0.0.0", "--port", "5000", "--backend-store-uri", "/app/mlruns"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:5000/"]
+      interval: 15s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    networks:
+      - rvce-network
+
+networks:
+  rvce-network:
+    name: rvce-network
+    driver: bridge
