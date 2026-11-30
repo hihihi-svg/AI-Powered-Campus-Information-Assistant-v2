@@ -1,0 +1,45 @@
+{
+  "pipeline_name": "rvce_campus_information_assistant",
+  "dvc_version_schema": "2.0",
+  "stages": {
+    "normalize": {
+      "inputs": [
+        "data/extracted/lmpp_companies.jsonl",
+        "data/extracted/pdf_pages.jsonl",
+        "data/extracted/placement_offers.jsonl",
+        "data/extracted/rvce_website/pages.jsonl"
+      ],
+      "outputs": [
+        "data/canonical/campus_knowledge.jsonl"
+      ],
+      "status": "materialized_and_packaged"
+    },
+    "chunk": {
+      "inputs": [
+        "data/canonical/campus_knowledge.jsonl"
+      ],
+      "outputs": [
+        "data/chunks/campus_chunks.jsonl",
+        "data/context/document_relationships.json",
+        "data/context/context_statistics.json"
+      ],
+      "status": "materialized_and_packaged"
+    },
+    "evaluate_retrieval": {
+      "inputs": [
+        "data/chunks/campus_chunks.jsonl"
+      ],
+      "outputs": [
+        "data/reports/dvc_metrics.json"
+      ],
+      "status": "materialized_and_packaged"
+    }
+  },
+  "embedding_cache": {
+    "path": "data/embeddings/cache/embedding_cache.db",
+    "dvc_hash": "325e11fb7654b2d8595cd3dc12f32671",
+    "size_bytes": 17534976,
+    "status": "packaged"
+  },
+  "remote_status": "No external cloud remote configured. All required assets are directly materialized and included in this package."
+}

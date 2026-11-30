@@ -15,7 +15,7 @@ import time
 from typing import Any, Optional
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI, HTTPException, Request, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from starlette.staticfiles import StaticFiles
@@ -24,6 +24,20 @@ from pydantic import BaseModel, Field
 from src.retrieval.hybrid import HybridRetriever
 from src.generation.generator import LLMAnswerGenerator
 from src.generation.providers.llama_cpp_provider import LlamaCppProvider
+from src.monitoring.langsmith_tracer import RAGTracer
+from src.monitoring.metrics import (
+    HTTP_REQUESTS_TOTAL,
+    HTTP_REQUEST_DURATION_SECONDS,
+    HTTP_REQUESTS_IN_PROGRESS,
+    RAG_QUERIES_TOTAL,
+    RAG_RETRIEVAL_EMPTY_TOTAL,
+    RAG_GENERATION_ERRORS_TOTAL,
+    RAG_INFERENCES_IN_PROGRESS,
+    RAG_RETRIEVED_CHUNKS_TOTAL,
+    RAG_CHUNKS_PER_QUERY,
+    LLM_RESPONSE_CHARS,
+    get_metrics_payload,
+)
 
 logger = logging.getLogger("rvce_api")
 logging.basicConfig(level=logging.INFO)
@@ -47,6 +61,51 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def prometheus_http_middleware(request: Request, call_next):
+    """Measures HTTP request latency, status codes, and active in-flight counts."""
+    path = request.url.path
+    if path == "/":
+        endpoint = "/"
+    elif path.startswith("/query"):
+        endpoint = "/query"
+    elif path.startswith("/health"):
+        endpoint = "/health"
+    elif path.startswith("/metrics"):
+        endpoint = "/metrics"
+    elif path.startswith("/docs") or path.startswith("/redoc") or path.startswith("/openapi"):
+        endpoint = "/docs"
+    elif path.startswith("/static"):
+        endpoint = "/static"
+    else:
+        endpoint = "other"
+
+    method = request.method
+    HTTP_REQUESTS_IN_PROGRESS.labels(method=method, endpoint=endpoint).inc()
+    t0 = time.time()
+    try:
+        response = await call_next(request)
+        elapsed = time.time() - t0
+        status_code = str(response.status_code)
+        HTTP_REQUESTS_TOTAL.labels(method=method, endpoint=endpoint, status=status_code).inc()
+        HTTP_REQUEST_DURATION_SECONDS.labels(method=method, endpoint=endpoint).observe(elapsed)
+        return response
+    except Exception as exc:
+        elapsed = time.time() - t0
+        HTTP_REQUESTS_TOTAL.labels(method=method, endpoint=endpoint, status="500").inc()
+        HTTP_REQUEST_DURATION_SECONDS.labels(method=method, endpoint=endpoint).observe(elapsed)
+        raise exc
+    finally:
+        HTTP_REQUESTS_IN_PROGRESS.labels(method=method, endpoint=endpoint).dec()
+
+
+@app.get("/metrics", include_in_schema=False)
+def prometheus_metrics():
+    """Exposes official Prometheus metrics for infrastructure and application scraping."""
+    payload, content_type = get_metrics_payload()
+    return Response(content=payload, media_type=content_type)
 
 # Serve static frontend if directory exists
 static_dir = Path("static")
@@ -93,6 +152,7 @@ class QueryRequest(BaseModel):
     query: str = Field(..., min_length=2, max_length=1000, description="The user query about RVCE campus.")
     top_k: int = Field(default=5, ge=1, le=20, description="Number of context chunks to retrieve.")
     alpha: float = Field(default=0.5, ge=0.0, le=1.0, description="Dense vs sparse weighting (0.5 for RRF).")
+    include_context: bool = Field(default=False, description="Whether to include raw retrieved chunk texts in the response for evaluation/auditing.")
 
 
 class CitationDetail(BaseModel):
@@ -110,6 +170,7 @@ class QueryResponse(BaseModel):
     unverified_citations: list[str] = []
     retrieved_chunk_count: int = 0
     retrieved_doc_ids: list[str] = []
+    retrieval_context: list[str] = []
     model: str = ""
     provider: str = ""
     latency_seconds: float = 0.0
@@ -175,20 +236,37 @@ def query_campus(req: QueryRequest):
             detail=f"Pipeline initialization failed: {e}",
         )
 
+    # Initialize LangSmith RAG Tracer (privacy-safe, no-op if disabled)
+    tracer = RAGTracer(
+        retrieval_config={
+            "top_k": req.top_k,
+            "alpha": req.alpha,
+        }
+    )
+
     # Acquire inference semaphore with bounded queue timeout to prevent CPU thrashing
     acquired = _INFERENCE_SEMAPHORE.acquire(timeout=_SEMAPHORE_TIMEOUT_SECONDS)
     if not acquired:
         logger.warning("Inference capacity busy; rejecting concurrent query: %r", req.query)
+        RAG_QUERIES_TOTAL.labels(status="rejected_busy").inc()
+        tracer.end_root(status_code=429, error="Inference capacity busy; concurrency limit reached.")
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail="The campus assistant is currently processing another query. Please wait a few seconds and try again.",
         )
 
+    RAG_INFERENCES_IN_PROGRESS.inc()
     try:
         # 1. Retrieve hybrid chunks
         try:
-            retrieved_chunks = retriever.retrieve(query=req.query, top_k=req.top_k)
+            retrieved_chunks = retriever.retrieve(query=req.query, top_k=req.top_k, tracer=tracer)
+            RAG_RETRIEVED_CHUNKS_TOTAL.inc(len(retrieved_chunks))
+            RAG_CHUNKS_PER_QUERY.observe(len(retrieved_chunks))
+            if len(retrieved_chunks) == 0:
+                RAG_RETRIEVAL_EMPTY_TOTAL.inc()
         except Exception as e:
+            RAG_GENERATION_ERRORS_TOTAL.labels(error_type="retrieval_failed").inc()
+            tracer.end_root(status_code=500, error=f"Retrieval failed: {e}")
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                 detail=f"Retrieval failed: {e}",
@@ -199,8 +277,13 @@ def query_campus(req: QueryRequest):
             gen_result = generator.generate_answer(
                 query=req.query,
                 retrieved_chunks=retrieved_chunks,
+                tracer=tracer,
             )
+            answer_text = gen_result.get("answer", "")
+            LLM_RESPONSE_CHARS.observe(len(answer_text))
         except Exception as e:
+            RAG_GENERATION_ERRORS_TOTAL.labels(error_type="generation_failed").inc()
+            tracer.end_root(status_code=500, error=f"LLM Generation failed: {e}")
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                 detail=f"LLM Generation failed: {e}",
@@ -208,30 +291,44 @@ def query_campus(req: QueryRequest):
 
         total_latency = time.time() - start_time
         doc_ids = []
+        retrieval_contexts = []
         for c in retrieved_chunks:
             chunk_data = c.get("chunk", {})
             did = chunk_data.get("document_id") or c.get("document_id") or c.get("doc_id")
             if did and did not in doc_ids:
                 doc_ids.append(did)
+            if req.include_context:
+                ctx_body = (chunk_data.get("content") or chunk_data.get("text") or c.get("content") or c.get("text") or "").strip()
+                if ctx_body:
+                    retrieval_contexts.append(ctx_body)
 
         val_meta = gen_result.get("citation_validation", {})
         gen_meta = gen_result.get("generation_metadata", {})
         precision_val = val_meta.get("precision")
         citation_precision = round(precision_val, 3) if precision_val is not None else None
+        is_grounded = gen_result.get("is_grounded", False)
+
+        tracer.end_root(
+            status_code=200,
+            retrieved_chunk_count=len(retrieved_chunks),
+            is_grounded=is_grounded,
+        )
 
         return QueryResponse(
             query=req.query,
             answer=gen_result.get("answer", ""),
-            is_grounded=gen_result.get("is_grounded", False),
+            is_grounded=is_grounded,
             citation_precision=citation_precision,
             citations=gen_result.get("citations", []),
             verified_citations=val_meta.get("verified_citations", []),
             unverified_citations=val_meta.get("unverified_citations", []),
             retrieved_chunk_count=len(retrieved_chunks),
             retrieved_doc_ids=doc_ids,
+            retrieval_context=retrieval_contexts,
             model=str(gen_meta.get("model", "")),
             provider=str(gen_meta.get("provider", "")),
             latency_seconds=round(total_latency, 3),
         )
     finally:
+        RAG_INFERENCES_IN_PROGRESS.dec()
         _INFERENCE_SEMAPHORE.release()

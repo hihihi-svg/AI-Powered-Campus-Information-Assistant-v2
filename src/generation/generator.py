@@ -376,8 +376,11 @@ class LLMAnswerGenerator:
         retrieved_chunks: list[dict[str, Any]],
         context_text: Optional[str] = None,
         deduplicate_evidence: bool = True,
+        tracer: Any = None,
     ) -> dict[str, Any]:
         """Generates a grounded, cited answer for a query."""
+        # 1. Context Assembly (Span 6)
+        t0_ctx = time.time()
         # Normalize retrieved_chunks to flatten nested 'chunk' dict if present
         normalized_chunks = []
         for c in retrieved_chunks:
@@ -391,8 +394,10 @@ class LLMAnswerGenerator:
             else:
                 normalized_chunks.append(c)
 
+        dropped_count = 0
         if deduplicate_evidence and normalized_chunks:
             normalized_chunks, dropped = dedupe_chunks(normalized_chunks)
+            dropped_count = len(dropped)
 
         if not context_text:
             formatted_chunks = []
@@ -409,7 +414,41 @@ class LLMAnswerGenerator:
                 formatted_chunks.append(f"{header_line}\n{body}")
             context_text = "\n\n".join(formatted_chunks)
 
+        t_ctx = time.time() - t0_ctx
+        est_tokens = len(context_text.split()) * 4 // 3 if context_text else 0
+        doc_count = len(set(c.get("document_id") for c in normalized_chunks if c.get("document_id")))
+        if tracer:
+            tracer.trace_context_assembly(
+                doc_count=doc_count,
+                chunk_count=len(normalized_chunks),
+                estimated_tokens=est_tokens,
+                dropped_duplicates=dropped_count,
+                duration=t_ctx,
+                success=True,
+            )
+
         if not normalized_chunks or not context_text.strip():
+            if tracer:
+                tracer.trace_llm_generation(
+                    model_id=str(getattr(self.llama_cpp_provider, "model_path", self.model_name)),
+                    provider=self.effective_provider,
+                    temperature=self.temperature or 0.1,
+                    max_tokens=self.max_tokens or 512,
+                    duration=0.001,
+                    token_count=0,
+                    stop_reason="insufficient_evidence",
+                    fallback_used=False,
+                    success=True,
+                )
+                tracer.trace_citation_verification(
+                    total_citations=0,
+                    valid_citations=0,
+                    invalid_citations=0,
+                    is_grounded=True,
+                    duration=0.001,
+                    precision=None,
+                    success=True,
+                )
             return {
                 "query": query,
                 "answer": (
@@ -443,7 +482,26 @@ class LLMAnswerGenerator:
             query=query,
         )
 
+        # 2. LLM Generation (Span 7)
+        t0_gen = time.time()
         raw_response, call_meta = self._call_llm(RAG_SYSTEM_PROMPT, user_prompt)
+        t_gen = time.time() - t0_gen
+        gen_tokens = len(raw_response.split()) * 4 // 3 if raw_response else 0
+        if tracer:
+            tracer.trace_llm_generation(
+                model_id=str(call_meta.get("model", self.model_name)),
+                provider=str(call_meta.get("provider", self.effective_provider)),
+                temperature=self.temperature or 0.1,
+                max_tokens=self.max_tokens or 512,
+                duration=t_gen,
+                token_count=gen_tokens,
+                stop_reason=call_meta.get("stop_reason"),
+                fallback_used=call_meta.get("fallback_used", False),
+                success=call_meta.get("status") in ("success", "fallback"),
+            )
+
+        # 3. Citation Verification (Span 8)
+        t0_cite = time.time()
         citations = self.extract_citations(raw_response)
         val = self.verify_citations(citations, normalized_chunks)
 
@@ -455,6 +513,17 @@ class LLMAnswerGenerator:
             validation=val,
             support=support,
         )
+        t_cite = time.time() - t0_cite
+        if tracer:
+            tracer.trace_citation_verification(
+                total_citations=len(citations),
+                valid_citations=len(val.get("verified_citations", [])),
+                invalid_citations=len(val.get("unverified_citations", [])),
+                is_grounded=is_grounded,
+                duration=t_cite,
+                precision=val.get("precision"),
+                success=True,
+            )
 
         return {
             "query": query,

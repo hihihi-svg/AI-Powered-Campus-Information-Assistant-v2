@@ -14,6 +14,7 @@ import math
 import re
 from collections import defaultdict
 from pathlib import Path
+import time
 from typing import Any, Callable
 
 from src.common import ROOT, read_json, read_jsonl
@@ -283,6 +284,7 @@ class HybridRetriever:
         entity_weight: float = 0.5,
         expand_threads: bool = True,
         thread_expansion_limit: int = 2,
+        tracer: Any = None,
     ) -> list[dict[str, Any]]:
         """Run hybrid multi-stage retrieval and return top_k reranked and expanded results."""
         if not query or not query.strip():
@@ -290,8 +292,27 @@ class HybridRetriever:
 
         # 1. Dense Semantic Retrieval
         dense_results = []
+        t0_dense = time.time()
+        dense_success = True
+        dense_err = None
         try:
+            # Trace embedding step
+            t0_emb = time.time()
+            from src.common import sha256_text
+            c_hash = sha256_text(query)
+            cached_vec = self.embedder.cache.get(c_hash)
+            cache_hit = cached_vec is not None and len(cached_vec) == self.embedder.expected_dim
             q_vec = self.embedder.embed_text(query)
+            t_emb = time.time() - t0_emb
+            if tracer:
+                tracer.trace_embedding(
+                    model_name=self.embedder.model_name,
+                    dim=len(q_vec),
+                    duration=t_emb,
+                    cache_hit=cache_hit,
+                    success=True,
+                )
+
             q_hits = self.vector_store.search(
                 query_vector=q_vec,
                 limit=top_k * 2,
@@ -308,20 +329,66 @@ class HybridRetriever:
                     "chunk": self.chunk_by_id.get(cid, hit["payload"]),
                 })
         except Exception as e:
+            dense_success = False
+            dense_err = str(e)
             print(f"[Warning] Dense retrieval failed: {e}")
+        finally:
+            t_dense = time.time() - t0_dense
+            if tracer:
+                scores = [r["score"] for r in dense_results] if dense_results else []
+                tracer.trace_dense_retrieval(
+                    collection_name=self.vector_store.collection_name,
+                    top_k=top_k * 2,
+                    duration=t_dense,
+                    chunk_count=len(dense_results),
+                    min_score=min(scores) if scores else None,
+                    max_score=max(scores) if scores else None,
+                    success=dense_success,
+                    error=dense_err,
+                )
 
         # 2. Sparse Lexical BM25 Retrieval
+        t0_bm25 = time.time()
         bm25_results = self.bm25.query(query, top_k=top_k * 2, filters=filters)
+        t_bm25 = time.time() - t0_bm25
+        if tracer:
+            tracer.trace_bm25_retrieval(
+                top_k=top_k * 2,
+                duration=t_bm25,
+                candidate_count=len(bm25_results),
+                success=True,
+            )
 
         # 3. Exact Entity Matching
+        t0_ent = time.time()
         entity_results = self.exact_matcher.match(query, top_k=top_k, filters=filters)
+        t_ent = time.time() - t0_ent
+        if tracer:
+            tracer.trace_exact_matching(
+                duration=t_ent,
+                matched_entity_count=len(entity_results),
+                detected_types=["department", "year", "company", "course"],
+                success=True,
+            )
 
         # 4. Multi-signal Reciprocal Rank Fusion (RRF)
+        t0_rrf = time.time()
+        total_candidates_before = len(dense_results) + len(bm25_results) + len(entity_results)
         fused = reciprocal_rank_fusion(
             ranked_lists=[dense_results, bm25_results, entity_results],
             weights=[dense_weight, bm25_weight, entity_weight],
             k_const=60,
         )
+        t_rrf = time.time() - t0_rrf
+        if tracer:
+            tracer.trace_rrf_fusion(
+                duration=t_rrf,
+                candidates_before=total_candidates_before,
+                results_after=len(fused),
+                k_const=60,
+                weights=[dense_weight, bm25_weight, entity_weight],
+                success=True,
+            )
 
         top_candidates = fused[:top_k]
 

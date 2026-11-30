@@ -1,0 +1,204 @@
+{
+  "evaluation_framework": "DeepEval",
+  "framework_version": "4.3.6",
+  "timestamp": "2026-11-30T17:19:13.790204Z",
+  "total_cases_evaluated": 2,
+  "total_duration_seconds": 0.65,
+  "judge_model": "mock:qwen2.5-1.5b",
+  "config": {
+    "judge_provider": "mock",
+    "judge_model_name": "qwen2.5-1.5b",
+    "local_model_path": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "thresholds": {
+      "faithfulness": 0.7,
+      "answer_relevancy": 0.7,
+      "contextual_relevancy": 0.7,
+      "contextual_precision": 0.7,
+      "contextual_recall": 0.7
+    },
+    "output_dir": "data/evaluation/deepeval",
+    "include_ground_truth_metrics": true,
+    "enable_langsmith_logging": true,
+    "timeout_seconds": 90.0
+  },
+  "aggregates": {
+    "faithfulness": {
+      "mean_score": 1.0,
+      "evaluated_count": 2,
+      "skipped_count": 0,
+      "passed_count": 2,
+      "pass_rate": 1.0
+    },
+    "answer_relevancy": {
+      "mean_score": 1.0,
+      "evaluated_count": 2,
+      "skipped_count": 0,
+      "passed_count": 2,
+      "pass_rate": 1.0
+    },
+    "contextual_relevancy": {
+      "mean_score": 1.0,
+      "evaluated_count": 2,
+      "skipped_count": 0,
+      "passed_count": 2,
+      "pass_rate": 1.0
+    },
+    "contextual_precision": {
+      "mean_score": 1.0,
+      "evaluated_count": 2,
+      "skipped_count": 0,
+      "passed_count": 2,
+      "pass_rate": 1.0
+    },
+    "contextual_recall": {
+      "mean_score": 1.0,
+      "evaluated_count": 2,
+      "skipped_count": 0,
+      "passed_count": 2,
+      "pass_rate": 1.0
+    }
+  },
+  "overall_mean_score": 1.0,
+  "test_cases": [
+    {
+      "case_id": "test_001",
+      "input": "Who is the principal of RVCE?",
+      "actual_output": "Direct Answer:\nDr. K. N. Subramanya is the Principal of RV College of Engineering (RVCE), Bengaluru [Document ID: rvce_executives | Chunk ID: c_001].\n\nDetailed Explanation:\nDr. K. N. Subramanya heads the institution as Principal, supported by Vice Principal Dr. K. S. Geetha.\n\nSource References:\n- Document ID: rvce_executives | Chunk ID: c_001",
+      "expected_output": "Dr. K. N. Subramanya is the Principal of RV College of Engineering (RVCE), Bengaluru.",
+      "retrieval_chunk_count": 2,
+      "average_score": 1.0,
+      "all_passed": true,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "yes",
+          "execution_time_seconds": 0.227,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "yes",
+          "execution_time_seconds": 0.117,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "yes",
+          "execution_time_seconds": 0.093,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "yes",
+          "execution_time_seconds": 0.048,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "yes",
+          "execution_time_seconds": 0.041,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "test_name": "smoke_q1_principal"
+      },
+      "timestamp": "2026-11-30T17:19:13.669157Z"
+    },
+    {
+      "case_id": "test_002",
+      "input": "What are the placement statistics for the Computer Science department in RVCE?",
+      "actual_output": "Direct Answer:\nThe Computer Science and Engineering (CSE) department at RVCE consistently records exceptional placement statistics with over 90% placement rates [Document ID: cse_placements | Chunk ID: c_002].\n\nDetailed Explanation:\nStudents receive offers from tier-1 technology firms including Microsoft and Amazon, maintaining an average package above 15 LPA.\n\nSource References:\n- Document ID: cse_placements | Chunk ID: c_002",
+      "expected_output": "The Computer Science and Engineering department at RVCE records top placement statistics with over 90% placement rates and high salary packages from premier companies.",
+      "retrieval_chunk_count": 2,
+      "average_score": 1.0,
+      "all_passed": true,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "yes",
+          "execution_time_seconds": 0.027,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "yes",
+          "execution_time_seconds": 0.017,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "yes",
+          "execution_time_seconds": 0.027,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "yes",
+          "execution_time_seconds": 0.017,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "yes",
+          "execution_time_seconds": 0.031,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "test_name": "smoke_q2_cse_placement"
+      },
+      "timestamp": "2026-11-30T17:19:13.790078Z"
+    }
+  ]
+}

@@ -22,3 +22,6 @@ fastapi>=0.110.0
 uvicorn>=0.28.0
 mlflow>=2.15.0
 streamlit>=1.35.0
+langsmith>=0.1.0
+deepeval>=4.0.0
+prometheus-client>=0.20.0

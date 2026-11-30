@@ -22,6 +22,15 @@ services:
       - OMP_WAIT_POLICY=PASSIVE
       - LLM_THREADS=4
       - FASTEMBED_THREADS=2
+      - LANGSMITH_TRACING=${LANGSMITH_TRACING:-false}
+      - LANGSMITH_API_KEY=${LANGSMITH_API_KEY:-}
+      - LANGSMITH_PROJECT=${LANGSMITH_PROJECT:-rvce-campus-assistant}
+      - LANGSMITH_ENDPOINT=${LANGSMITH_ENDPOINT:-https://api.smith.langchain.com}
+      - LANGSMITH_SANITIZE_TRACES=${LANGSMITH_SANITIZE_TRACES:-true}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - HUGGINGFACEHUB_API_TOKEN=${HUGGINGFACEHUB_API_TOKEN:-}
+      - DEEPEVAL_JUDGE_PROVIDER=${DEEPEVAL_JUDGE_PROVIDER:-openai}
+      - DEEPEVAL_JUDGE_MODEL=${DEEPEVAL_JUDGE_MODEL:-gpt-4o-mini}
     volumes:
       - ./data/vector_store/qdrant:/app/data/vector_store/qdrant
       - ./data/embeddings/cache:/app/data/embeddings/cache
@@ -29,6 +38,8 @@ services:
       - ./data/canonical:/app/data/canonical
       - ./data/context:/app/data/context
       - ./data/reports:/app/data/reports
+      - ./data/evaluation:/app/data/evaluation
+      - ./src:/app/src
       - ./models:/app/models
       - ./config:/app/config
       - ./mlruns:/app/mlruns
@@ -67,7 +78,92 @@ services:
     networks:
       - rvce-network
 
+  # ===========================================================================
+  # Prometheus Time-Series Metrics Scraper & Alert Manager
+  # ===========================================================================
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    container_name: rvce-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=7d"
+      - "--web.enable-lifecycle"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    networks:
+      - rvce-network
+    depends_on:
+      - backend
+
+  # ===========================================================================
+  # Grafana Real-Time Visualization & Dashboarding
+  # ===========================================================================
+  grafana:
+    image: grafana/grafana:11.0.0
+    container_name: rvce-grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-admin}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - ./monitoring/grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./monitoring/grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    networks:
+      - rvce-network
+    depends_on:
+      - prometheus
+
+  # ===========================================================================
+  # Node Exporter (Host / WSL2 Linux VM System Metrics)
+  # ===========================================================================
+  node-exporter:
+    image: prom/node-exporter:v1.8.1
+    container_name: rvce-node-exporter
+    restart: unless-stopped
+    ports:
+      - "9100:9100"
+    command:
+      - "--path.procfs=/host/proc"
+      - "--path.sysfs=/host/sys"
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+    networks:
+      - rvce-network
+
+  # ===========================================================================
+  # cAdvisor (Docker Container Resource Monitoring)
+  # ===========================================================================
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    container_name: rvce-cadvisor
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    networks:
+      - rvce-network
+
 networks:
   rvce-network:
     name: rvce-network
     driver: bridge
+
+volumes:
+  prometheus-data:
+  grafana-data:

@@ -1,0 +1,62 @@
+{
+  "pipeline": {
+    "canonical_documents": 6557,
+    "total_chunks": 21196,
+    "qdrant_points": 10009,
+    "embedding_dimensions": 384,
+    "embedding_model": "BAAI/bge-small-en-v1.5"
+  },
+  "retrieval": {
+    "benchmark_queries": 5,
+    "top_k": 5,
+    "hit_rate_at_k": 1.0,
+    "average_latency_seconds": 0.261
+  },
+  "query_details": [
+    {
+      "query": "Who is the principal of RVCE?",
+      "category": "leadership",
+      "retrieved_count": 5,
+      "matched_terms": 2,
+      "total_terms": 2,
+      "term_recall": 1.0,
+      "latency_seconds": 0.454
+    },
+    {
+      "query": "What are the placement statistics in RVCE?",
+      "category": "placements",
+      "retrieved_count": 5,
+      "matched_terms": 2,
+      "total_terms": 3,
+      "term_recall": 0.67,
+      "latency_seconds": 0.178
+    },
+    {
+      "query": "List the associate professors of AIML",
+      "category": "faculty",
+      "retrieved_count": 5,
+      "matched_terms": 2,
+      "total_terms": 2,
+      "term_recall": 1.0,
+      "latency_seconds": 0.411
+    },
+    {
+      "query": "What are the eligibility criteria for B.E. admission?",
+      "category": "admissions",
+      "retrieved_count": 5,
+      "matched_terms": 5,
+      "total_terms": 5,
+      "term_recall": 1.0,
+      "latency_seconds": 0.136
+    },
+    {
+      "query": "Fee payment extension circular for higher semester",
+      "category": "circulars",
+      "retrieved_count": 5,
+      "matched_terms": 4,
+      "total_terms": 4,
+      "term_recall": 1.0,
+      "latency_seconds": 0.128
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "collection_name": "rvce_campus_knowledge",
+  "points_count": 10009,
+  "vector_size": 384,
+  "vector_distance": "Cosine",
+  "payload_schema": {},
+  "engine": "qdrant_embedded_local",
+  "storage_file": "storage.sqlite"
+}

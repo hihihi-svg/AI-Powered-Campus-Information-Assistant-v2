@@ -1,0 +1,52 @@
+groups:
+  - name: rvce_rag_assistant_alerts
+    rules:
+      # 1. Backend Service Availability
+      - alert: BackendServiceUnavailable
+        expr: up{job="rvce-backend"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "RVCE Campus Assistant FastAPI backend is down"
+          description: "Prometheus has been unable to scrape metrics from rvce-backend:8000 for more than 1 minute."
+
+      # 2. Elevated HTTP 5xx Server Error Rate
+      - alert: HighHttpServerErrorRate
+        expr: (sum(rate(http_requests_total{status=~"5.."}[5m])) / (sum(rate(http_requests_total[5m])) > 0)) * 100 > 5
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "HTTP 5xx server error rate exceeds 5%"
+          description: "HTTP 5xx error rate on the backend is currently {{ $value | printf \"%.2f\" }}% over the last 5 minutes."
+
+      # 3. High 95th Percentile API Latency
+      - alert: HighP95Latency
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket{endpoint="/query"}[5m])) by (le)) > 60
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "P95 query latency exceeds 60 seconds"
+          description: "The 95th percentile query latency on /query has exceeded 60 seconds (current: {{ $value | printf \"%.2f\" }}s)."
+
+      # 4. Elevated Backend Memory Usage
+      - alert: HighBackendMemoryUsage
+        expr: process_resident_memory_bytes{job="rvce-backend"} > 5.5e9
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Backend resident memory usage high (> 5.5 GB)"
+          description: "rvce-backend is consuming {{ $value | humanize1024 }} resident memory, nearing the 6 GB container limit."
+
+      # 5. RAG Generation Failures Detected
+      - alert: RAGGenerationFailuresDetected
+        expr: sum(rate(rag_generation_errors_total[5m])) > 0.02
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "RAG generation errors increasing"
+          description: "LLM generation errors are occurring at rate of {{ $value }} errors/sec."

@@ -59,6 +59,10 @@ mlartifacts/
 # Temporary scraper/probe dumps
 scripts/_probe/
 
+# Deployment handoff raw data mirrors (preserved in ZIP and local data directory)
+deployment_handoff/knowledge_base/
+deployment_handoff/qdrant/snapshots/
+
 # Whitelist DVC tracking files
 !*.dvc
 !**/.dvc

@@ -1,0 +1,3 @@
+case_id,query,average_score,all_passed,faithfulness_score,faithfulness_passed,answer_relevancy_score,answer_relevancy_passed,contextual_relevancy_score,contextual_relevancy_passed,contextual_precision_score,contextual_precision_status,contextual_recall_score,contextual_recall_status
+test_001,Who is the principal of RVCE?,1.0,True,1.0,True,1.0,True,1.0,True,1.0,True,1.0,True
+test_002,What are the placement statistics for the Computer Science department in RVCE?,1.0,True,1.0,True,1.0,True,1.0,True,1.0,True,1.0,True

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "00030121-c28c-5a1c-8af0-dc79e9e6c011",
+    "vector_len": 384,
+    "vector_preview": [
+      -0.0104119423776865,
+      0.0042856899090111256,
+      0.023712359368801117,
+      -0.058145660907030106,
+      -0.025579791516065598
+    ],
+    "payload_keys": [
+      "chunk_id",
+      "document_id",
+      "source_id",
+      "source_type",
+      "source_url",
+      "title",
+      "category",
+      "academic_year",
+      "placement_year",
+      "department",
+      "page_number",
+      "email_thread_id",
+      "parent_document_id",
+      "related_document_ids",
+      "chunk_index",
+      "total_chunks",
+      "content",
+      "content_hash",
+      "token_count"
+    ],
+    "payload_title": "Attachment: December 2025 activity points .pdf",
+    "payload_source_type": "email_attachment"
+  },
+  {
+    "id": "0003872d-a7c7-5702-9bfc-adf27ee69823",
+    "vector_len": 384,
+    "vector_preview": [
+      -0.022691532969474792,
+      -0.00833757035434246,
+      0.00772392563521862,
+      -0.011559207923710346,
+      -0.00557616725564003
+    ],
+    "payload_keys": [
+      "chunk_id",
+      "document_id",
+      "source_id",
+      "source_type",
+      "source_url",
+      "title",
+      "category",
+      "academic_year",
+      "placement_year",
+      "department",
+      "page_number",
+      "email_thread_id",
+      "parent_document_id",
+      "related_document_ids",
+      "chunk_index",
+      "total_chunks",
+      "content",
+      "content_hash",
+      "token_count"
+    ],
+    "payload_title": "Shaping 2026: ETHDenver, India Ascends, and a New Season of Building",
+    "payload_source_type": "email"
+  },
+  {
+    "id": "000b6382-b5fc-55f9-abe5-d63c20ff448b",
+    "vector_len": 384,
+    "vector_preview": [
+      -0.04850907251238823,
+      0.03993450477719307,
+      -0.014290943741798401,
+      -0.010464442893862724,
+      -0.04476938396692276
+    ],
+    "payload_keys": [
+      "chunk_id",
+      "document_id",
+      "source_id",
+      "source_type",
+      "source_url",
+      "title",
+      "category",
+      "academic_year",
+      "placement_year",
+      "department",
+      "page_number",
+      "email_thread_id",
+      "parent_document_id",
+      "related_document_ids",
+      "chunk_index",
+      "total_chunks",
+      "content",
+      "content_hash",
+      "token_count"
+    ],
+    "payload_title": "Attachment: YUGAANTAR BROCHURE.pdf",
+    "payload_source_type": "email_attachment"
+  },
+  {
+    "id": "0010d09d-f0b5-589b-8983-2cd8b06bbae3",
+    "vector_len": 384,
+    "vector_preview": [
+      -0.05560634657740593,
+      0.03578890860080719,
+      0.0030363816767930984,
+      -0.08381014317274094,
+      0.00047615604125894606
+    ],
+    "payload_keys": [
+      "chunk_id",
+      "document_id",
+      "source_id",
+      "source_type",
+      "source_url",
+      "title",
+      "category",
+      "academic_year",
+      "placement_year",
+      "department",
+      "page_number",
+      "email_thread_id",
+      "parent_document_id",
+      "related_document_ids",
+      "chunk_index",
+      "total_chunks",
+      "content",
+      "content_hash",
+      "token_count"
+    ],
+    "payload_title": "Re: Invitation to participate in campus recruitment drive in R V College of Engineering- for the graduating batch 2027.",
+    "payload_source_type": "email"
+  },
+  {
+    "id": "0010e1b1-5b78-5df9-8c52-8765c380b51f",
+    "vector_len": 384,
+    "vector_preview": [
+      -0.004969611298292875,
+      0.03371923416852951,
+      0.014245095662772655,
+      -0.09369149059057236,
+      0.012931096367537975
+    ],
+    "payload_keys": [
+      "chunk_id",
+      "document_id",
+      "source_id",
+      "source_type",
+      "source_url",
+      "title",
+      "category",
+      "academic_year",
+      "placement_year",
+      "department",
+      "page_number",
+      "email_thread_id",
+      "parent_document_id",
+      "related_document_ids",
+      "chunk_index",
+      "total_chunks",
+      "content",
+      "content_hash",
+      "token_count"
+    ],
+    "payload_title": "Invitation to Participate in IIT Bombay Techfest \u2013 Action Required",
+    "payload_source_type": "email"
+  }
+]
