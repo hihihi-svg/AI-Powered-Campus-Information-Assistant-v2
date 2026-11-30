@@ -1,0 +1,74 @@
+{
+  "benchmark_label": "baseline",
+  "timestamp": "2026-11-30 00:10:51",
+  "total_queries": 5,
+  "successful_queries": 2,
+  "avg_latency_sec": 138.37,
+  "peak_cpu_observed": 1869.32,
+  "avg_cpu_observed": 390.13,
+  "peak_ram_mb": 1769.47,
+  "query_results": [
+    {
+      "query_index": 1,
+      "query": "Who is the principal of RVCE?",
+      "status_code": 200,
+      "total_latency_sec": 104.135,
+      "api_latency_sec": 103.714,
+      "peak_cpu_percent": 1869.32,
+      "avg_cpu_percent": 843.49,
+      "peak_mem_mb": 1766.4,
+      "token_count": 28,
+      "chunk_count": 3,
+      "doc_ids": [
+        "doc_rvcesite_85c846dcd704",
+        "doc_email_00322_700c9d8f55"
+      ],
+      "citations": [],
+      "verified_citations": [],
+      "is_grounded": false,
+      "answer_preview": "The principal of RVCE is Dr. K.N. Subramanya. This can be determined from the information provided in the context eviden..."
+    },
+    {
+      "query_index": 2,
+      "query": "What are the CSE department details?",
+      "status_code": 200,
+      "total_latency_sec": 172.614,
+      "api_latency_sec": 172.035,
+      "peak_cpu_percent": 1806.12,
+      "avg_cpu_percent": 1107.14,
+      "peak_mem_mb": 1769.47,
+      "token_count": 95,
+      "chunk_count": 3,
+      "doc_ids": [
+        "doc_rvcesite_ad7136717761",
+        "doc_rvcesite_c521ba37e2ea",
+        "doc_lmpp_69edb0e01dafb58cccd88d21"
+      ],
+      "citations": [],
+      "verified_citations": [],
+      "is_grounded": false,
+      "answer_preview": "The CSE department at RVCE offers world-class infrastructure and facilities that foster innovation, research, and practi..."
+    },
+    {
+      "query_index": 3,
+      "query": "What clubs are available at RVCE?",
+      "status_code": 500,
+      "error": "HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",
+      "latency": 180.017
+    },
+    {
+      "query_index": 4,
+      "query": "Explain the admission process.",
+      "status_code": 500,
+      "error": "HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",
+      "latency": 180.008
+    },
+    {
+      "query_index": 5,
+      "query": "Retrieve information involving multiple documents.",
+      "status_code": 500,
+      "error": "HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",
+      "latency": 180.017
+    }
+  ]
+}

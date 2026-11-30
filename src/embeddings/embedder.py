@@ -1,6 +1,7 @@
 """Embedding generator supporting CPU ONNX inference (fastembed), caching, retries, and dimension checks."""
 from __future__ import annotations
 
+import os
 import time
 from typing import Any, Iterable
 from src.common import ROOT, load_yaml, get_logger
@@ -24,8 +25,9 @@ class EmbeddingEngine:
     def _load_model(self):
         if self._model is None:
             from fastembed import TextEmbedding
-            log.info("Loading fastembed model: %s", self.model_name)
-            self._model = TextEmbedding(model_name=self.model_name)
+            threads = int(os.getenv("FASTEMBED_THREADS", "2"))
+            log.info("Loading fastembed model: %s (threads=%d)", self.model_name, threads)
+            self._model = TextEmbedding(model_name=self.model_name, threads=threads)
 
     def embed_texts(self, texts: list[str]) -> list[list[float]]:
         """Embed a batch of raw texts with retries and dimension validation."""
@@ -51,11 +53,26 @@ class EmbeddingEngine:
         raise RuntimeError(f"Failed to embed batch after {self.max_retries} attempts: {last_err}")
 
     def embed_text(self, text: str) -> list[float]:
-        """Embed a single query or text string."""
+        """Embed a single query or text string with SQLite cache lookup."""
+        if not text:
+            raise ValueError("Failed to generate embedding for empty text")
+
+        from src.common import sha256_text
+        c_hash = sha256_text(text)
+        cached = self.cache.get(c_hash)
+        if cached is not None and len(cached) == self.expected_dim:
+            return cached
+
         vectors = self.embed_texts([text])
         if not vectors:
             raise ValueError("Failed to generate embedding for empty text")
-        return vectors[0]
+
+        vec = vectors[0]
+        try:
+            self.cache.put_many([(c_hash, vec, self.model_name)])
+        except Exception as e:
+            log.warning("Failed to cache query embedding: %s", e)
+        return vec
 
 
         raise RuntimeError(f"Failed to embed batch after {self.max_retries} attempts: {last_err}")

@@ -41,6 +41,7 @@ class BM25Retriever:
         self.doc_lens: list[int] = []
         self.doc_freqs: dict[str, int] = defaultdict(int)
         self.term_freqs: list[dict[str, int]] = []
+        self.inverted_index: dict[str, list[tuple[int, int]]] = defaultdict(list)
 
         if chunks:
             self.index(chunks)
@@ -52,9 +53,10 @@ class BM25Retriever:
         self.doc_lens = []
         self.doc_freqs = defaultdict(int)
         self.term_freqs = []
+        self.inverted_index = defaultdict(list)
 
         total_tokens = 0
-        for chunk in chunks:
+        for i, chunk in enumerate(chunks):
             # Chunk records store their body under "content" (older fixtures used "text").
             # Indexing only chunk["text"] silently reduced BM25 to title-only matching.
             text = f"{chunk.get('title', '')} {chunk.get('content') or chunk.get('text') or ''}"
@@ -68,8 +70,9 @@ class BM25Retriever:
                 tf[t] += 1
             self.term_freqs.append(tf)
 
-            for t in tf:
+            for t, count in tf.items():
                 self.doc_freqs[t] += 1
+                self.inverted_index[t].append((i, count))
 
         self.avg_doc_len = (total_tokens / self.corpus_size) if self.corpus_size > 0 else 0.0
 
@@ -83,7 +86,7 @@ class BM25Retriever:
         if not tokens or self.corpus_size == 0:
             return []
 
-        scores: list[float] = [0.0] * self.corpus_size
+        scores: dict[int, float] = defaultdict(float)
 
         for token in tokens:
             df = self.doc_freqs.get(token, 0)
@@ -92,10 +95,7 @@ class BM25Retriever:
             # Standard Lucene/BM25 IDF
             idf = math.log(1.0 + (self.corpus_size - df + 0.5) / (df + 0.5))
 
-            for i in range(self.corpus_size):
-                tf = self.term_freqs[i].get(token, 0)
-                if tf == 0:
-                    continue
+            for i, tf in self.inverted_index.get(token, []):
                 doc_len = self.doc_lens[i]
                 denom = tf + self.k1 * (1.0 - self.b + self.b * (doc_len / (self.avg_doc_len or 1.0)))
                 score = idf * (tf * (self.k1 + 1.0)) / denom
@@ -103,7 +103,7 @@ class BM25Retriever:
 
         # Apply optional metadata filtering
         results = []
-        for i, score in enumerate(scores):
+        for i, score in scores.items():
             if score <= 0.0:
                 continue
             chunk = self.chunks[i]
@@ -137,6 +137,10 @@ class ExactEntityMatcher:
 
     def __init__(self, chunks: list[dict[str, Any]] | None = None):
         self.chunks = chunks or []
+        self._normalized_texts: list[str] = [
+            f"{c.get('title', '')} {c.get('content') or c.get('text') or ''}".upper()
+            for c in self.chunks
+        ]
 
     def match(
         self,
@@ -161,7 +165,7 @@ class ExactEntityMatcher:
             return []
 
         results = []
-        for chunk in self.chunks:
+        for i, chunk in enumerate(self.chunks):
             if filters:
                 match = True
                 for k, v in filters.items():
@@ -171,7 +175,7 @@ class ExactEntityMatcher:
                 if not match:
                     continue
 
-            text_upper = f"{chunk.get('title', '')} {chunk.get('content') or chunk.get('text') or ''}".upper()
+            text_upper = self._normalized_texts[i]
             score = 0.0
             for ent_type, val in detected_entities:
                 if ent_type == "department":
@@ -256,6 +260,11 @@ class HybridRetriever:
         chunks_file = Path(chunks_path or (ROOT / "data" / "chunks" / "campus_chunks.jsonl"))
         self.chunks = list(read_jsonl(chunks_file)) if chunks_file.exists() else []
         self.chunk_by_id = {c["chunk_id"]: c for c in self.chunks}
+        self.chunks_by_doc_id: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for c in self.chunks:
+            doc_id = c.get("document_id")
+            if doc_id:
+                self.chunks_by_doc_id[doc_id].append(c)
 
         rel_file = Path(relationships_path or (ROOT / "data" / "context" / "document_relationships.json"))
         self.relationships = read_json(rel_file) if rel_file.exists() else {}
@@ -347,8 +356,9 @@ class HybridRetriever:
                 if tid == doc_id:
                     continue
                 # Add first chunk of thread sibling
-                for candidate_chunk in self.chunks:
-                    if candidate_chunk.get("document_id") == tid and candidate_chunk["chunk_id"] not in existing_cids:
+                sibling_chunks = self.chunks_by_doc_id.get(tid, [])
+                for candidate_chunk in sibling_chunks:
+                    if candidate_chunk["chunk_id"] not in existing_cids:
                         existing_cids.add(candidate_chunk["chunk_id"])
                         expanded.append({
                             "chunk_id": candidate_chunk["chunk_id"],

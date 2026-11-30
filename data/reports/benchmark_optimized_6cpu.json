@@ -1,0 +1,43 @@
+{
+  "benchmark_label": "optimized_6cpu",
+  "timestamp": "2026-11-30 07:36:43",
+  "total_queries": 5,
+  "successful_queries": 0,
+  "avg_latency_sec": 0.0,
+  "peak_cpu_observed": 0.0,
+  "avg_cpu_observed": 0.0,
+  "peak_ram_mb": 0.0,
+  "query_results": [
+    {
+      "query_index": 1,
+      "query": "Who is the principal of RVCE?",
+      "status_code": 429,
+      "latency": 5.301
+    },
+    {
+      "query_index": 2,
+      "query": "What are the CSE department details?",
+      "status_code": 429,
+      "latency": 5.157
+    },
+    {
+      "query_index": 3,
+      "query": "What clubs are available at RVCE?",
+      "status_code": 429,
+      "latency": 5.111
+    },
+    {
+      "query_index": 4,
+      "query": "Explain the admission process.",
+      "status_code": 429,
+      "latency": 5.082
+    },
+    {
+      "query_index": 5,
+      "query": "Retrieve information involving multiple documents.",
+      "status_code": 500,
+      "error": "HTTPConnectionPool(host='127.0.0.1', port=8000): Read timed out. (read timeout=180)",
+      "latency": 180.014
+    }
+  ]
+}

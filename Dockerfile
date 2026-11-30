@@ -11,7 +11,13 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     CMAKE_ARGS="-DGGML_BLAS=OFF" \
     PORT=8000 \
-    HOST=0.0.0.0
+    HOST=0.0.0.0 \
+    OMP_NUM_THREADS=4 \
+    OPENBLAS_NUM_THREADS=4 \
+    MKL_NUM_THREADS=4 \
+    OMP_WAIT_POLICY=PASSIVE \
+    LLM_THREADS=4 \
+    FASTEMBED_THREADS=2
 
 # Install native compilation toolchain and diagnostic tools
 RUN apt-get update && apt-get install -y --no-install-recommends \

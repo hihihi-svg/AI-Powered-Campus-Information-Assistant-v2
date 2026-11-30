@@ -27,15 +27,15 @@ _INFERENCE_LOCK = threading.Lock()
 
 def get_default_thread_count() -> int:
     """Calculates a safe default CPU thread count."""
-    cpu_cores = os.cpu_count() or 4
     env_threads = os.getenv("LLM_THREADS")
     if env_threads:
         try:
             return max(1, int(env_threads))
         except ValueError:
             logger.warning("Invalid LLM_THREADS value '%s', falling back to auto-detection.", env_threads)
-    # Default to min(8, max(2, cpu_cores // 2))
-    return min(8, max(2, cpu_cores // 2))
+    # Conservative CPU allocation: default to 4 threads (max 4 on multi-core CPU)
+    cpu_cores = os.cpu_count() or 4
+    return min(4, max(1, cpu_cores // 2))
 
 
 class LlamaCppProvider:
@@ -113,15 +113,24 @@ class LlamaCppProvider:
         )
 
         try:
-            instance = Llama(
-                model_path=str(self.model_path),
-                n_ctx=self.context_length,
-                n_threads=self.threads,
-                n_gpu_layers=0,  # Strict CPU inference
-                verbose=False,
-            )
+            import inspect
+            llama_kwargs = {
+                "model_path": str(self.model_path),
+                "n_ctx": self.context_length,
+                "n_threads": self.threads,
+                "n_batch": int(os.getenv("LLM_BATCH_SIZE", "256")),
+                "n_gpu_layers": 0,  # Strict CPU inference
+                "use_mmap": True,
+                "use_mlock": False,
+                "verbose": False,
+            }
+            sig = inspect.signature(Llama.__init__)
+            if "n_threads_batch" in sig.parameters:
+                llama_kwargs["n_threads_batch"] = self.threads
+
+            instance = Llama(**llama_kwargs)
             self._load_time = time.time() - t0
-            logger.info("Model loaded successfully in %.2f seconds.", self._load_time)
+            logger.info("Model loaded successfully in %.2f seconds (threads=%d, batch=%d).", self._load_time, self.threads, llama_kwargs["n_batch"])
             _MODEL_CACHE[cache_key] = instance
             self._llm = instance
             self._load_error = None

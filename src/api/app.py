@@ -9,6 +9,8 @@ Provides production REST API endpoints for:
 from __future__ import annotations
 
 import logging
+import os
+import threading
 import time
 from typing import Any, Optional
 from pathlib import Path
@@ -25,6 +27,11 @@ from src.generation.providers.llama_cpp_provider import LlamaCppProvider
 
 logger = logging.getLogger("rvce_api")
 logging.basicConfig(level=logging.INFO)
+
+# Inference concurrency semaphore and health cache
+_INFERENCE_SEMAPHORE = threading.Semaphore(1)
+_SEMAPHORE_TIMEOUT_SECONDS = float(os.getenv("INFERENCE_QUEUE_TIMEOUT", "5.0"))
+_cached_points_info: tuple[float, int] = (0.0, 0)
 
 app = FastAPI(
     title="RVCE Campus Information Assistant API",
@@ -130,11 +137,18 @@ def startup_event():
 @app.get("/health", response_model=HealthResponse)
 def health():
     """Health check endpoint reporting model and vector index readiness."""
-    try:
-        retriever = get_retriever()
-        points = retriever.vector_store.count()
-    except Exception:
-        points = 0
+    global _cached_points_info
+    now = time.time()
+    points = 0
+    if now - _cached_points_info[0] < 60.0 and _cached_points_info[1] > 0:
+        points = _cached_points_info[1]
+    else:
+        try:
+            retriever = get_retriever()
+            points = retriever.vector_store.count()
+            _cached_points_info = (now, points)
+        except Exception:
+            points = _cached_points_info[1] if _cached_points_info[1] > 0 else 0
 
     model_path = Path("models/qwen2.5-1.5b-instruct-q4_k_m.gguf")
     model_exists = model_path.exists() and model_path.stat().st_size > 10_000_000
@@ -161,51 +175,63 @@ def query_campus(req: QueryRequest):
             detail=f"Pipeline initialization failed: {e}",
         )
 
-    # 1. Retrieve hybrid chunks
-    try:
-        retrieved_chunks = retriever.retrieve(query=req.query, top_k=req.top_k)
-    except Exception as e:
+    # Acquire inference semaphore with bounded queue timeout to prevent CPU thrashing
+    acquired = _INFERENCE_SEMAPHORE.acquire(timeout=_SEMAPHORE_TIMEOUT_SECONDS)
+    if not acquired:
+        logger.warning("Inference capacity busy; rejecting concurrent query: %r", req.query)
         raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Retrieval failed: {e}",
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="The campus assistant is currently processing another query. Please wait a few seconds and try again.",
         )
 
-    # 2. Generate grounded answer
     try:
-        gen_result = generator.generate_answer(
+        # 1. Retrieve hybrid chunks
+        try:
+            retrieved_chunks = retriever.retrieve(query=req.query, top_k=req.top_k)
+        except Exception as e:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail=f"Retrieval failed: {e}",
+            )
+
+        # 2. Generate grounded answer
+        try:
+            gen_result = generator.generate_answer(
+                query=req.query,
+                retrieved_chunks=retrieved_chunks,
+            )
+        except Exception as e:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail=f"LLM Generation failed: {e}",
+            )
+
+        total_latency = time.time() - start_time
+        doc_ids = []
+        for c in retrieved_chunks:
+            chunk_data = c.get("chunk", {})
+            did = chunk_data.get("document_id") or c.get("document_id") or c.get("doc_id")
+            if did and did not in doc_ids:
+                doc_ids.append(did)
+
+        val_meta = gen_result.get("citation_validation", {})
+        gen_meta = gen_result.get("generation_metadata", {})
+        precision_val = val_meta.get("precision")
+        citation_precision = round(precision_val, 3) if precision_val is not None else None
+
+        return QueryResponse(
             query=req.query,
-            retrieved_chunks=retrieved_chunks,
+            answer=gen_result.get("answer", ""),
+            is_grounded=gen_result.get("is_grounded", False),
+            citation_precision=citation_precision,
+            citations=gen_result.get("citations", []),
+            verified_citations=val_meta.get("verified_citations", []),
+            unverified_citations=val_meta.get("unverified_citations", []),
+            retrieved_chunk_count=len(retrieved_chunks),
+            retrieved_doc_ids=doc_ids,
+            model=str(gen_meta.get("model", "")),
+            provider=str(gen_meta.get("provider", "")),
+            latency_seconds=round(total_latency, 3),
         )
-    except Exception as e:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"LLM Generation failed: {e}",
-        )
-
-    total_latency = time.time() - start_time
-    doc_ids = []
-    for c in retrieved_chunks:
-        chunk_data = c.get("chunk", {})
-        did = chunk_data.get("document_id") or c.get("document_id") or c.get("doc_id")
-        if did and did not in doc_ids:
-            doc_ids.append(did)
-
-    val_meta = gen_result.get("citation_validation", {})
-    gen_meta = gen_result.get("generation_metadata", {})
-    precision_val = val_meta.get("precision")
-    citation_precision = round(precision_val, 3) if precision_val is not None else None
-
-    return QueryResponse(
-        query=req.query,
-        answer=gen_result.get("answer", ""),
-        is_grounded=gen_result.get("is_grounded", False),
-        citation_precision=citation_precision,
-        citations=gen_result.get("citations", []),
-        verified_citations=val_meta.get("verified_citations", []),
-        unverified_citations=val_meta.get("unverified_citations", []),
-        retrieved_chunk_count=len(retrieved_chunks),
-        retrieved_doc_ids=doc_ids,
-        model=str(gen_meta.get("model", "")),
-        provider=str(gen_meta.get("provider", "")),
-        latency_seconds=round(total_latency, 3),
-    )
+    finally:
+        _INFERENCE_SEMAPHORE.release()
