@@ -39,7 +39,9 @@ services:
       - ./data/context:/app/data/context
       - ./data/reports:/app/data/reports
       - ./data/evaluation:/app/data/evaluation
+      - ./data/monitoring:/app/data/monitoring
       - ./src:/app/src
+      - ./tests:/app/tests
       - ./models:/app/models
       - ./config:/app/config
       - ./mlruns:/app/mlruns

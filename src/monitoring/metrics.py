@@ -153,6 +153,52 @@ BACKEND_START_TIME_SECONDS = Gauge(
 )
 BACKEND_START_TIME_SECONDS.set(time.time())
 
+# ==============================================================================
+# 6. River Online Drift Detection Metrics (Phase 3 MLOps)
+# ==============================================================================
+
+RAG_DRIFT_OBSERVATIONS_TOTAL = Counter(
+    "rag_drift_observations_total",
+    "Total feature observations ingested by River drift detectors",
+    ["detector", "feature", "environment"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DRIFT_DETECTED_TOTAL = Counter(
+    "rag_drift_detected_total",
+    "Total statistical drift events flagged by River drift detectors",
+    ["detector", "feature", "environment"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DRIFT_DETECTOR_STATUS = Gauge(
+    "rag_drift_detector_status",
+    "River detector operational status (1.0 = nominal, 0.0 = drift declared)",
+    ["detector", "feature"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DRIFT_FEATURE_VALUE = Gauge(
+    "rag_drift_feature_value",
+    "Latest numerical value observed for monitored drift feature",
+    ["feature"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DRIFT_LAST_DETECTION_TIMESTAMP = Gauge(
+    "rag_drift_last_detection_timestamp",
+    "Unix timestamp of the most recent drift event flagged by detector",
+    ["detector", "feature"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DRIFT_DETECTOR_ERRORS_TOTAL = Counter(
+    "rag_drift_detector_errors_total",
+    "Total internal update errors encountered during drift evaluation",
+    ["detector"],
+    registry=METRICS_REGISTRY,
+)
+
 
 def get_metrics_payload() -> tuple[bytes, str]:
     """Generates the latest Prometheus metrics payload and content type."""

@@ -25,6 +25,11 @@ from src.retrieval.hybrid import HybridRetriever
 from src.generation.generator import LLMAnswerGenerator
 from src.generation.providers.llama_cpp_provider import LlamaCppProvider
 from src.monitoring.langsmith_tracer import RAGTracer
+from src.monitoring.drift import (
+    get_drift_monitor,
+    extract_query_features,
+    run_drift_simulation,
+)
 from src.monitoring.metrics import (
     HTTP_REQUESTS_TOTAL,
     HTTP_REQUEST_DURATION_SECONDS,
@@ -75,6 +80,8 @@ async def prometheus_http_middleware(request: Request, call_next):
         endpoint = "/health"
     elif path.startswith("/metrics"):
         endpoint = "/metrics"
+    elif path.startswith("/drift"):
+        endpoint = "/drift"
     elif path.startswith("/docs") or path.startswith("/redoc") or path.startswith("/openapi"):
         endpoint = "/docs"
     elif path.startswith("/static"):
@@ -314,6 +321,23 @@ def query_campus(req: QueryRequest):
             is_grounded=is_grounded,
         )
 
+        # 3. Privacy-Preserving River Online Drift Monitoring (Phase 3 MLOps)
+        try:
+            drift_monitor = get_drift_monitor()
+            obs_features = extract_query_features(
+                query=req.query,
+                retrieved_contexts=retrieved_chunks,
+                timings={
+                    "retrieval_latency_seconds": float(gen_meta.get("retrieval_latency_seconds", 0.0)),
+                    "context_assembly_latency_seconds": float(gen_meta.get("context_latency_seconds", 0.0)),
+                    "llm_generation_latency_seconds": float(gen_meta.get("generation_latency_seconds", 0.0)),
+                    "total_query_latency_seconds": float(total_latency),
+                },
+            )
+            drift_monitor.observe(obs_features, is_simulated=False)
+        except Exception as drift_err:
+            logger.warning("River drift observation warning: %s", drift_err)
+
         return QueryResponse(
             query=req.query,
             answer=gen_result.get("answer", ""),
@@ -332,3 +356,89 @@ def query_campus(req: QueryRequest):
     finally:
         RAG_INFERENCES_IN_PROGRESS.dec()
         _INFERENCE_SEMAPHORE.release()
+
+
+# ==============================================================================
+# River Online Drift Detection API Endpoints (Phase 3 MLOps)
+# ==============================================================================
+
+class DriftSimulationRequest(BaseModel):
+    scenario: str = Field(
+        default="query_length_drift",
+        description="Drift scenario: query_length_drift, latency_spike_drift, retrieval_chunks_drift, entity_count_drift, no_drift_normal"
+    )
+    warmup_steps: int = Field(default=30, ge=5, le=200, description="Baseline warmup observation count")
+    drift_steps: int = Field(default=40, ge=5, le=200, description="Shift observation count")
+    experiment_id: Optional[str] = Field(default=None, description="Custom identifier for evaluation tracking")
+
+
+class DriftResetRequest(BaseModel):
+    confirm: bool = Field(..., description="Confirmation flag to prevent accidental reset")
+
+
+@app.get("/drift/status")
+def drift_status():
+    """Returns current operational status of all River online drift detectors (ADWIN & KSWIN)."""
+    monitor = get_drift_monitor()
+    return monitor.get_status()
+
+
+@app.get("/drift/events")
+def drift_events(limit: int = 50):
+    """Returns recent statistical drift events flagged across monitored RAG features."""
+    monitor = get_drift_monitor()
+    return {"events": monitor.get_recent_events(limit=limit)}
+
+
+@app.get("/drift/metrics")
+def drift_metrics_summary():
+    """Returns aggregated drift telemetry and feature statistics."""
+    monitor = get_drift_monitor()
+    status_data = monitor.get_status()
+    return {
+        "timestamp": status_data["timestamp"],
+        "total_monitored_features": status_data["total_monitored_features"],
+        "total_drift_events": status_data["total_drift_events"],
+        "features": {
+            feat: {
+                "detector": data["detector"],
+                "status": data["status"],
+                "observations": data["observations"],
+                "drift_count": data["drift_count"],
+                "last_value": data["last_value"],
+                "last_drift_timestamp": data["last_drift_timestamp"],
+            }
+            for feat, data in status_data["features"].items()
+        },
+    }
+
+
+@app.post("/drift/reset")
+def drift_reset(req: DriftResetRequest):
+    """Resets River drift detectors and clears state files (requires confirm=true)."""
+    if not req.confirm:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Must provide confirm=true to reset drift detectors"
+        )
+    monitor = get_drift_monitor()
+    monitor.reset()
+    return {"message": "River drift detectors reset successfully"}
+
+
+@app.post("/drift/simulation")
+def drift_simulation(req: DriftSimulationRequest):
+    """Executes a controlled online stream simulation to validate ADWIN/KSWIN detection."""
+    monitor = get_drift_monitor()
+    try:
+        result = run_drift_simulation(
+            monitor=monitor,
+            scenario=req.scenario,
+            warmup_steps=req.warmup_steps,
+            drift_steps=req.drift_steps,
+            experiment_id=req.experiment_id,
+        )
+        return result
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
