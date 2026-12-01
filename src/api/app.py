@@ -41,8 +41,12 @@ from src.monitoring.metrics import (
     RAG_RETRIEVED_CHUNKS_TOTAL,
     RAG_CHUNKS_PER_QUERY,
     LLM_RESPONSE_CHARS,
+    RAG_QUALITY_GROUNDED_RESPONSES_TOTAL,
+    RAG_QUALITY_CITATION_PRECISION_LAST,
+    DPDP_GOVERNANCE_API_FAILURES_TOTAL,
     get_metrics_payload,
 )
+from src.governance import governance_router, init_governance_db
 
 logger = logging.getLogger("rvce_api")
 logging.basicConfig(level=logging.INFO)
@@ -82,6 +86,8 @@ async def prometheus_http_middleware(request: Request, call_next):
         endpoint = "/metrics"
     elif path.startswith("/drift"):
         endpoint = "/drift"
+    elif path.startswith("/governance"):
+        endpoint = "/governance"
     elif path.startswith("/docs") or path.startswith("/redoc") or path.startswith("/openapi"):
         endpoint = "/docs"
     elif path.startswith("/static"):
@@ -98,14 +104,22 @@ async def prometheus_http_middleware(request: Request, call_next):
         status_code = str(response.status_code)
         HTTP_REQUESTS_TOTAL.labels(method=method, endpoint=endpoint, status=status_code).inc()
         HTTP_REQUEST_DURATION_SECONDS.labels(method=method, endpoint=endpoint).observe(elapsed)
+        if endpoint == "/governance" and response.status_code >= 400:
+            DPDP_GOVERNANCE_API_FAILURES_TOTAL.labels(status_code=status_code).inc()
         return response
     except Exception as exc:
         elapsed = time.time() - t0
         HTTP_REQUESTS_TOTAL.labels(method=method, endpoint=endpoint, status="500").inc()
         HTTP_REQUEST_DURATION_SECONDS.labels(method=method, endpoint=endpoint).observe(elapsed)
+        if endpoint == "/governance":
+            DPDP_GOVERNANCE_API_FAILURES_TOTAL.labels(status_code="500").inc()
         raise exc
     finally:
         HTTP_REQUESTS_IN_PROGRESS.labels(method=method, endpoint=endpoint).dec()
+
+
+# Register DPDP Privacy & Governance Router
+app.include_router(governance_router)
 
 
 @app.get("/metrics", include_in_schema=False)
@@ -193,7 +207,12 @@ class HealthResponse(BaseModel):
 
 @app.on_event("startup")
 def startup_event():
-    """Pre-warm retriever and model on startup."""
+    """Pre-warm retriever, model, and DPDP governance database on startup."""
+    try:
+        init_governance_db()
+        logger.info("DPDP Governance SQLite database initialized.")
+    except Exception as e:
+        logger.warning("DPDP Governance DB init warning: %s", e)
     try:
         retriever = get_retriever()
         generator = get_generator()
@@ -314,6 +333,16 @@ def query_campus(req: QueryRequest):
         precision_val = val_meta.get("precision")
         citation_precision = round(precision_val, 3) if precision_val is not None else None
         is_grounded = gen_result.get("is_grounded", False)
+
+        # Update live quality feedback metrics (Section K)
+        try:
+            RAG_QUALITY_GROUNDED_RESPONSES_TOTAL.labels(
+                grounded="true" if is_grounded else "false"
+            ).inc()
+            if citation_precision is not None:
+                RAG_QUALITY_CITATION_PRECISION_LAST.set(float(citation_precision))
+        except Exception:
+            pass
 
         tracer.end_root(
             status_code=200,

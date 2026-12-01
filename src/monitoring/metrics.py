@@ -199,7 +199,270 @@ RAG_DRIFT_DETECTOR_ERRORS_TOTAL = Counter(
     registry=METRICS_REGISTRY,
 )
 
+# ==============================================================================
+# 7. DeepEval Evaluation Metrics (Section G)
+# ==============================================================================
+
+RAG_DEEPEVAL_OVERALL_SCORE = Gauge(
+    "rag_deepeval_overall_score",
+    "Overall mean evaluation score from the latest DeepEval run (0.0 to 1.0)",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DEEPEVAL_METRIC_SCORE = Gauge(
+    "rag_deepeval_metric_score",
+    "Mean evaluation score per DeepEval metric (0.0 to 1.0)",
+    ["metric"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DEEPEVAL_METRIC_PASS_RATE = Gauge(
+    "rag_deepeval_metric_pass_rate",
+    "Pass rate per DeepEval metric in the latest run (0.0 to 1.0)",
+    ["metric"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DEEPEVAL_CASES_EVALUATED = Gauge(
+    "rag_deepeval_cases_evaluated",
+    "Number of test cases evaluated in the latest DeepEval run",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DEEPEVAL_RUNS_TOTAL = Gauge(
+    "rag_deepeval_runs_total",
+    "Total archived DeepEval evaluation runs available",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DEEPEVAL_LAST_DURATION_SECONDS = Gauge(
+    "rag_deepeval_last_duration_seconds",
+    "Execution duration of the latest DeepEval run in seconds",
+    registry=METRICS_REGISTRY,
+)
+
+# ==============================================================================
+# 8. Data Ingestion, Processing & Model Versioning Metrics (Section H)
+# ==============================================================================
+
+RAG_DATA_QDRANT_POINTS = Gauge(
+    "rag_data_qdrant_points",
+    "Total indexed vector points in the Qdrant collection",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DATA_CANONICAL_DOCUMENTS = Gauge(
+    "rag_data_canonical_documents",
+    "Total canonical normalized documents in the knowledge base",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DATA_CHUNKS_TOTAL = Gauge(
+    "rag_data_chunks_total",
+    "Total structure-aware knowledge chunks produced",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DATA_EMBEDDING_CACHE_VECTORS = Gauge(
+    "rag_data_embedding_cache_vectors",
+    "Total precomputed dense vectors persisted in SQLite embedding cache",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DATA_SCHEMA_VALIDATION_RATE = Gauge(
+    "rag_data_schema_validation_rate",
+    "Fraction of canonical records passing schema validation (0.0 to 1.0)",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DATA_CHUNKS_BY_SOURCE = Gauge(
+    "rag_data_chunks_by_source",
+    "Distribution of knowledge chunks across ingestion sources",
+    ["source"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_MODEL_ARTIFACT_SIZE_BYTES = Gauge(
+    "rag_model_artifact_size_bytes",
+    "On-disk artifact size in bytes of the local GGUF LLM model",
+    ["model"],
+    registry=METRICS_REGISTRY,
+)
+
+# ==============================================================================
+# 9. Experiment Tracking & Model Versioning Metrics - MLflow (Section I)
+# ==============================================================================
+
+RAG_MLFLOW_EXPERIMENTS_TOTAL = Gauge(
+    "rag_mlflow_experiments_total",
+    "Total active MLflow experiments tracked in mlruns",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_MLFLOW_RUNS_TOTAL = Gauge(
+    "rag_mlflow_runs_total",
+    "Total tracked MLflow runs grouped by lifecycle status",
+    ["status"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_MLFLOW_RUNS_BY_EXPERIMENT = Gauge(
+    "rag_mlflow_runs_by_experiment",
+    "Total tracked MLflow runs per experiment",
+    ["experiment"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_MLFLOW_BEST_METRIC = Gauge(
+    "rag_mlflow_best_metric",
+    "Best recorded quality metric value across tracked MLflow runs",
+    ["metric"],
+    registry=METRICS_REGISTRY,
+)
+
+# ==============================================================================
+# 10. Model Governance & Pipeline Lineage Metrics (Section J)
+# ==============================================================================
+
+RAG_GOVERNANCE_VERIFIED_PROVENANCE_RATIO = Gauge(
+    "rag_governance_verified_provenance_ratio",
+    "Ratio of audited MLflow runs with verified genuine provenance and git lineage",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_GOVERNANCE_PRIVACY_SANITIZATION = Gauge(
+    "rag_governance_privacy_sanitization",
+    "Privacy and PII trace sanitization guardrail status (1.0 = enforced, 0.0 = disabled)",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_GOVERNANCE_DVC_HIT_RATE = Gauge(
+    "rag_governance_dvc_hit_rate",
+    "Reproducible DVC retrieval benchmark Hit@K score (0.0 to 1.0)",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_GOVERNANCE_CONFLICTS_FLAGGED = Gauge(
+    "rag_governance_conflicts_flagged",
+    "Total cross-source data conflicts flagged during ingestion audit",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_GOVERNANCE_DUPLICATES_DETECTED = Gauge(
+    "rag_governance_duplicates_detected",
+    "Duplicate records identified during canonical lineage deduplication",
+    ["type"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_GOVERNANCE_LINEAGE_INFO = Gauge(
+    "rag_governance_lineage_info",
+    "Active production model and data lineage metadata (always 1)",
+    ["model", "quantization", "embedding_model", "collection"],
+    registry=METRICS_REGISTRY,
+)
+
+# ==============================================================================
+# 11. Continuous Integration, Feedback & Improvement Metrics (Section K)
+# ==============================================================================
+
+RAG_QUALITY_GROUNDED_RESPONSES_TOTAL = Counter(
+    "rag_quality_grounded_responses_total",
+    "Live count of RAG answers by grounding verification status",
+    ["grounded"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_QUALITY_CITATION_PRECISION_LAST = Gauge(
+    "rag_quality_citation_precision_last",
+    "Most recent live citation precision ratio observed on /query (0.0 to 1.0)",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_CI_TEST_SUITES_TOTAL = Gauge(
+    "rag_ci_test_suites_total",
+    "Total automated pytest verification test suites present in repository",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_CI_BENCHMARK_LATENCY_SECONDS = Gauge(
+    "rag_ci_benchmark_latency_seconds",
+    "DVC reproducible retrieval benchmark average latency in seconds",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_IMPROVEMENT_RETRAIN_SIGNAL = Gauge(
+    "rag_improvement_retrain_signal",
+    "Continuous improvement review trigger (0 = stable, 1 = drift or quality review recommended)",
+    registry=METRICS_REGISTRY,
+)
+
+# ==============================================================================
+# 12. DPDP Privacy & Governance Aggregate Metrics (Zero PII Labels)
+# ==============================================================================
+
+DPDP_RIGHTS_REQUESTS_TOTAL = Gauge(
+    "dpdp_rights_requests_total",
+    "Aggregate count of DPDP Data Principal rights requests by type and status",
+    ["request_type", "status"],
+    registry=METRICS_REGISTRY,
+)
+
+DPDP_CONSENT_RECORDS_TOTAL = Gauge(
+    "dpdp_consent_records_total",
+    "Aggregate count of DPDP consent records by status (granted/withdrawn)",
+    ["status"],
+    registry=METRICS_REGISTRY,
+)
+
+DPDP_ERASURE_WORKFLOWS_TOTAL = Gauge(
+    "dpdp_erasure_workflows_total",
+    "Aggregate count of DPDP scoped erasure workflows by status",
+    ["status"],
+    registry=METRICS_REGISTRY,
+)
+
+DPDP_GRIEVANCES_TOTAL = Gauge(
+    "dpdp_grievances_total",
+    "Aggregate count of DPDP grievances by status",
+    ["status"],
+    registry=METRICS_REGISTRY,
+)
+
+DPDP_SECURITY_INCIDENTS_TOTAL = Gauge(
+    "dpdp_security_incidents_total",
+    "Aggregate count of DPDP security incidents (simulated drills) by severity",
+    ["severity"],
+    registry=METRICS_REGISTRY,
+)
+
+DPDP_AUDIT_EVENTS_TOTAL = Gauge(
+    "dpdp_audit_events_total",
+    "Aggregate count of immutable DPDP governance audit events by outcome",
+    ["result"],
+    registry=METRICS_REGISTRY,
+)
+
+DPDP_AUDIT_CHAIN_INTACT = Gauge(
+    "dpdp_audit_chain_intact",
+    "Cryptographic SHA-256 hash-chain verification state of audit_logs (1 = intact, 0 = broken)",
+    registry=METRICS_REGISTRY,
+)
+
+DPDP_GOVERNANCE_API_FAILURES_TOTAL = Counter(
+    "dpdp_governance_api_failures_total",
+    "Total HTTP 4xx/5xx failures on /governance endpoints by status code",
+    ["status_code"],
+    registry=METRICS_REGISTRY,
+)
+
 
 def get_metrics_payload() -> tuple[bytes, str]:
     """Generates the latest Prometheus metrics payload and content type."""
+    try:
+        from src.monitoring.mlops_telemetry import refresh_mlops_telemetry
+
+        refresh_mlops_telemetry()
+    except Exception:
+        pass
     return generate_latest(METRICS_REGISTRY), CONTENT_TYPE_LATEST

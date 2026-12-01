@@ -41,6 +41,8 @@ data/extracted/attachments*
 # Derived local index data & vector caches
 data/cleaned/
 data/monitoring/
+data/governance/
+data/embeddings/cache/embedding_cache.db-*
 data/canonical/campus_knowledge.jsonl
 data/canonical/backups/
 data/chunks/campus_chunks.jsonl
