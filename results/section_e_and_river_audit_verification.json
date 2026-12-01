@@ -1,0 +1,2314 @@
+{
+  "verified_at_unix": 1796116095.7921739,
+  "dashboard_uid": "rvce-mlops-rag-monitor",
+  "dashboard_version": 11,
+  "prometheus_datasource_uid": "PBFA97CFB590B2093",
+  "stack_health": {
+    "backend": {
+      "status": "healthy",
+      "model_loaded": true,
+      "model_path": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "qdrant_points": 10009,
+      "collection_name": "rvce_campus_knowledge"
+    },
+    "prometheus_healthy": true,
+    "grafana_healthy": true
+  },
+  "pii_label_violations": [],
+  "prometheus_targets": [
+    {
+      "job": "cadvisor",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "node-exporter",
+      "health": "up",
+      "lastError": ""
+    },
+    {
+      "job": "rvce-backend",
+      "health": "up",
+      "lastError": ""
+    }
+  ],
+  "prometheus_alert_rules": [
+    "BackendServiceUnavailable",
+    "HighHttpServerErrorRate",
+    "HighP95Latency",
+    "HighBackendMemoryUsage",
+    "RAGGenerationFailuresDetected",
+    "RiverStatisticalDriftDetected"
+  ],
+  "backend_drift_status_summary": {
+    "total_monitored_features": 10,
+    "total_drift_events": 5,
+    "features": {
+      "query_char_len": {
+        "detector": "ADWIN",
+        "status": "nominal",
+        "observations": 120,
+        "drift_count": 1,
+        "last_value": 389.0,
+        "last_drift_timestamp": 1796115568.1012673,
+        "last_drift_observation": 96,
+        "config": {
+          "delta": 0.002
+        },
+        "window_size": 24.0
+      },
+      "query_word_len": {
+        "detector": "ADWIN",
+        "status": "nominal",
+        "observations": 120,
+        "drift_count": 1,
+        "last_value": 50.0,
+        "last_drift_timestamp": 1796115568.1012673,
+        "last_drift_observation": 96,
+        "config": {
+          "delta": 0.002
+        },
+        "window_size": 24.0
+      },
+      "retrieval_latency_seconds": {
+        "detector": "ADWIN",
+        "status": "nominal",
+        "observations": 120,
+        "drift_count": 0,
+        "last_value": 1.2836730480194092,
+        "last_drift_timestamp": null,
+        "last_drift_observation": null,
+        "config": {
+          "delta": 0.005
+        },
+        "window_size": 120.0
+      },
+      "context_assembly_latency_seconds": {
+        "detector": "ADWIN",
+        "status": "nominal",
+        "observations": 120,
+        "drift_count": 0,
+        "last_value": 0.0,
+        "last_drift_timestamp": null,
+        "last_drift_observation": null,
+        "config": {
+          "delta": 0.005
+        },
+        "window_size": 120.0
+      },
+      "llm_generation_latency_seconds": {
+        "detector": "ADWIN",
+        "status": "nominal",
+        "observations": 120,
+        "drift_count": 0,
+        "last_value": 0.0,
+        "last_drift_timestamp": null,
+        "last_drift_observation": null,
+        "config": {
+          "delta": 0.005
+        },
+        "window_size": 120.0
+      },
+      "total_query_latency_seconds": {
+        "detector": "ADWIN",
+        "status": "nominal",
+        "observations": 120,
+        "drift_count": 0,
+        "last_value": 1.2836730480194092,
+        "last_drift_timestamp": null,
+        "last_drift_observation": null,
+        "config": {
+          "delta": 0.005
+        },
+        "window_size": 120.0
+      },
+      "retrieved_chunks_count": {
+        "detector": "KSWIN",
+        "status": "nominal",
+        "observations": 120,
+        "drift_count": 0,
+        "last_value": 5.0,
+        "last_drift_timestamp": null,
+        "last_drift_observation": null,
+        "config": {
+          "window_size": 50,
+          "stat_size": 20,
+          "alpha": 0.005
+        },
+        "window_size": 50
+      },
+      "entity_count": {
+        "detector": "KSWIN",
+        "status": "nominal",
+        "observations": 120,
+        "drift_count": 1,
+        "last_value": 2.0,
+        "last_drift_timestamp": 1796115589.288195,
+        "last_drift_observation": 111,
+        "config": {
+          "window_size": 50,
+          "stat_size": 20,
+          "alpha": 0.005
+        },
+        "window_size": 50
+      },
+      "keyword_count": {
+        "detector": "KSWIN",
+        "status": "nominal",
+        "observations": 120,
+        "drift_count": 1,
+        "last_value": 51.0,
+        "last_drift_timestamp": 1796115563.136484,
+        "last_drift_observation": 88,
+        "config": {
+          "window_size": 50,
+          "stat_size": 20,
+          "alpha": 0.005
+        },
+        "window_size": 50
+      },
+      "category_index": {
+        "detector": "KSWIN",
+        "status": "nominal",
+        "observations": 120,
+        "drift_count": 1,
+        "last_value": 0.0,
+        "last_drift_timestamp": 1796115586.19922,
+        "last_drift_observation": 108,
+        "config": {
+          "window_size": 50,
+          "stat_size": 20,
+          "alpha": 0.005
+        },
+        "window_size": 50
+      }
+    }
+  },
+  "backend_recent_drift_events_count": 5,
+  "backend_recent_drift_events": [
+    {
+      "timestamp": 1796115589.288195,
+      "detector": "KSWIN",
+      "feature": "entity_count",
+      "value": 0.0,
+      "observation_number": 111,
+      "is_simulated": true,
+      "experiment_id": "exp_audit_20261201_v3",
+      "phase": "drift_simulation",
+      "config": {
+        "window_size": 50,
+        "stat_size": 20,
+        "alpha": 0.005
+      }
+    },
+    {
+      "timestamp": 1796115586.19922,
+      "detector": "KSWIN",
+      "feature": "category_index",
+      "value": 2.0,
+      "observation_number": 108,
+      "is_simulated": true,
+      "experiment_id": "exp_audit_20261201_v3",
+      "phase": "drift_simulation",
+      "config": {
+        "window_size": 50,
+        "stat_size": 20,
+        "alpha": 0.005
+      }
+    },
+    {
+      "timestamp": 1796115568.1012673,
+      "detector": "ADWIN",
+      "feature": "query_word_len",
+      "value": 52.0,
+      "observation_number": 96,
+      "is_simulated": true,
+      "experiment_id": "exp_audit_20261201_v3",
+      "phase": "drift_simulation",
+      "config": {
+        "delta": 0.002
+      }
+    },
+    {
+      "timestamp": 1796115568.1012673,
+      "detector": "ADWIN",
+      "feature": "query_char_len",
+      "value": 395.0,
+      "observation_number": 96,
+      "is_simulated": true,
+      "experiment_id": "exp_audit_20261201_v3",
+      "phase": "drift_simulation",
+      "config": {
+        "delta": 0.002
+      }
+    },
+    {
+      "timestamp": 1796115563.136484,
+      "detector": "KSWIN",
+      "feature": "keyword_count",
+      "value": 60.0,
+      "observation_number": 88,
+      "is_simulated": true,
+      "experiment_id": "exp_audit_20261201_v3",
+      "phase": "drift_simulation",
+      "config": {
+        "window_size": 50,
+        "stat_size": 20,
+        "alpha": 0.005
+      }
+    }
+  ],
+  "prometheus_queries": {
+    "http_client_errors_by_status": [
+      {
+        "metric": {
+          "status": "400"
+        },
+        "value": [
+          1796116093.622,
+          "2"
+        ]
+      },
+      {
+        "metric": {
+          "status": "401"
+        },
+        "value": [
+          1796116093.622,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "status": "403"
+        },
+        "value": [
+          1796116093.622,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "status": "404"
+        },
+        "value": [
+          1796116093.622,
+          "3"
+        ]
+      },
+      {
+        "metric": {
+          "status": "422"
+        },
+        "value": [
+          1796116093.622,
+          "2"
+        ]
+      },
+      {
+        "metric": {
+          "status": "429"
+        },
+        "value": [
+          1796116093.622,
+          "0"
+        ]
+      }
+    ],
+    "http_server_errors_by_status": [
+      {
+        "metric": {
+          "status": "500"
+        },
+        "value": [
+          1796116093.633,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "status": "502"
+        },
+        "value": [
+          1796116093.633,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "status": "503"
+        },
+        "value": [
+          1796116093.633,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "status": "504"
+        },
+        "value": [
+          1796116093.633,
+          "0"
+        ]
+      }
+    ],
+    "rag_pipeline_errors": [
+      {
+        "metric": {
+          "error_type": "qdrant_error",
+          "stage": "retrieval"
+        },
+        "value": [
+          1796116093.652,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "error_type": "embedding_error",
+          "stage": "retrieval"
+        },
+        "value": [
+          1796116093.652,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "error_type": "bm25_error",
+          "stage": "retrieval"
+        },
+        "value": [
+          1796116093.652,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "error_type": "rrf_error",
+          "stage": "retrieval"
+        },
+        "value": [
+          1796116093.652,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "error_type": "retrieval_failed",
+          "stage": "retrieval"
+        },
+        "value": [
+          1796116093.652,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "error_type": "context_assembly_error",
+          "stage": "context"
+        },
+        "value": [
+          1796116093.652,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "error_type": "generation_failed",
+          "stage": "generation"
+        },
+        "value": [
+          1796116093.652,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "error_type": "llm_timeout",
+          "stage": "generation"
+        },
+        "value": [
+          1796116093.652,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "error_type": "rejected_busy",
+          "stage": "concurrency"
+        },
+        "value": [
+          1796116093.652,
+          "0"
+        ]
+      }
+    ],
+    "rag_generation_errors": [
+      {
+        "metric": {
+          "error_type": "retrieval_failed"
+        },
+        "value": [
+          1796116093.663,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "error_type": "generation_failed"
+        },
+        "value": [
+          1796116093.663,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "error_type": "llm_timeout"
+        },
+        "value": [
+          1796116093.663,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "error_type": "llm_inference_error"
+        },
+        "value": [
+          1796116093.663,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "error_type": "rejected_busy"
+        },
+        "value": [
+          1796116093.663,
+          "0"
+        ]
+      }
+    ],
+    "rag_retrieval_errors": [
+      {
+        "metric": {
+          "stage": "embedding"
+        },
+        "value": [
+          1796116093.671,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "stage": "qdrant_dense"
+        },
+        "value": [
+          1796116093.671,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "stage": "bm25"
+        },
+        "value": [
+          1796116093.671,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "stage": "exact_entity"
+        },
+        "value": [
+          1796116093.671,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "stage": "rrf"
+        },
+        "value": [
+          1796116093.671,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "stage": "context_assembly"
+        },
+        "value": [
+          1796116093.671,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "stage": "retrieval"
+        },
+        "value": [
+          1796116093.671,
+          "0"
+        ]
+      }
+    ],
+    "llm_timeout_errors": [
+      {
+        "metric": {
+          "provider": "llama_cpp"
+        },
+        "value": [
+          1796116093.697,
+          "0"
+        ]
+      }
+    ],
+    "rag_drift_queries_observed_total": [
+      {
+        "metric": {},
+        "value": [
+          1796116093.713,
+          "120"
+        ]
+      }
+    ],
+    "rag_drift_detected_total_sum": [
+      {
+        "metric": {},
+        "value": [
+          1796116093.725,
+          "5"
+        ]
+      }
+    ],
+    "rag_drift_detected_by_detector": [
+      {
+        "metric": {
+          "detector": "ADWIN"
+        },
+        "value": [
+          1796116093.735,
+          "2"
+        ]
+      },
+      {
+        "metric": {
+          "detector": "KSWIN"
+        },
+        "value": [
+          1796116093.735,
+          "3"
+        ]
+      }
+    ],
+    "rag_drift_detected_by_feature": [
+      {
+        "metric": {
+          "feature": "query_char_len"
+        },
+        "value": [
+          1796116093.745,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "query_word_len"
+        },
+        "value": [
+          1796116093.745,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "retrieval_latency_seconds"
+        },
+        "value": [
+          1796116093.745,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "context_assembly_latency_seconds"
+        },
+        "value": [
+          1796116093.745,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "llm_generation_latency_seconds"
+        },
+        "value": [
+          1796116093.745,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "total_query_latency_seconds"
+        },
+        "value": [
+          1796116093.745,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "retrieved_chunks_count"
+        },
+        "value": [
+          1796116093.745,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "entity_count"
+        },
+        "value": [
+          1796116093.745,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "keyword_count"
+        },
+        "value": [
+          1796116093.745,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "category_index"
+        },
+        "value": [
+          1796116093.745,
+          "1"
+        ]
+      }
+    ],
+    "rag_drift_detector_status_nominal": [
+      {
+        "metric": {},
+        "value": [
+          1796116093.757,
+          "10"
+        ]
+      }
+    ],
+    "rag_drift_detector_status_drifting": [
+      {
+        "metric": {},
+        "value": [
+          1796116094.601,
+          "0"
+        ]
+      }
+    ],
+    "rag_drift_last_detection_observation": [
+      {
+        "metric": {
+          "__name__": "rag_drift_last_detection_observation",
+          "application": "rvce-campus-assistant",
+          "detector": "KSWIN",
+          "environment": "production",
+          "feature": "keyword_count",
+          "instance": "rvce-backend:8000",
+          "job": "rvce-backend"
+        },
+        "value": [
+          1796116094.611,
+          "88"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "rag_drift_last_detection_observation",
+          "application": "rvce-campus-assistant",
+          "detector": "ADWIN",
+          "environment": "production",
+          "feature": "query_char_len",
+          "instance": "rvce-backend:8000",
+          "job": "rvce-backend"
+        },
+        "value": [
+          1796116094.611,
+          "96"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "rag_drift_last_detection_observation",
+          "application": "rvce-campus-assistant",
+          "detector": "ADWIN",
+          "environment": "production",
+          "feature": "query_word_len",
+          "instance": "rvce-backend:8000",
+          "job": "rvce-backend"
+        },
+        "value": [
+          1796116094.611,
+          "96"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "rag_drift_last_detection_observation",
+          "application": "rvce-campus-assistant",
+          "detector": "KSWIN",
+          "environment": "production",
+          "feature": "category_index",
+          "instance": "rvce-backend:8000",
+          "job": "rvce-backend"
+        },
+        "value": [
+          1796116094.611,
+          "108"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "rag_drift_last_detection_observation",
+          "application": "rvce-campus-assistant",
+          "detector": "KSWIN",
+          "environment": "production",
+          "feature": "entity_count",
+          "instance": "rvce-backend:8000",
+          "job": "rvce-backend"
+        },
+        "value": [
+          1796116094.611,
+          "111"
+        ]
+      }
+    ],
+    "rag_improvement_retrain_signal": [
+      {
+        "metric": {
+          "__name__": "rag_improvement_retrain_signal",
+          "application": "rvce-campus-assistant",
+          "environment": "production",
+          "instance": "rvce-backend:8000",
+          "job": "rvce-backend"
+        },
+        "value": [
+          1796116094.621,
+          "1"
+        ]
+      }
+    ]
+  },
+  "grafana_panel_results": [
+    {
+      "panel_id": 24,
+      "title": "HTTP 4xx Client Errors",
+      "type": "timeseries",
+      "non_empty_series": 16,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "status": "400"
+          },
+          "points": 44,
+          "last_value": 2
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "status": "401"
+          },
+          "points": 44,
+          "last_value": 1
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "status": "403"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "status": "404"
+          },
+          "points": 44,
+          "last_value": 3
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "status": "422"
+          },
+          "points": 44,
+          "last_value": 2
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "status": "429"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "endpoint": "/drift",
+            "status": "400"
+          },
+          "points": 42,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "endpoint": "/governance",
+            "status": "401"
+          },
+          "points": 34,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "endpoint": "/governance",
+            "status": "404"
+          },
+          "points": 42,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "endpoint": "/query",
+            "status": "400"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "endpoint": "/query",
+            "status": "401"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "endpoint": "/query",
+            "status": "403"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "endpoint": "/query",
+            "status": "404"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "endpoint": "/query",
+            "status": "422"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "endpoint": "/query",
+            "status": "429"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "endpoint": "other",
+            "status": "404"
+          },
+          "points": 42,
+          "last_value": 0
+        }
+      ]
+    },
+    {
+      "panel_id": 25,
+      "title": "HTTP 5xx Server Errors",
+      "type": "timeseries",
+      "non_empty_series": 13,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "status": "500"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "status": "502"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "status": "503"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "status": "504"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "endpoint": "/query",
+            "status": "500"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "endpoint": "/query",
+            "status": "502"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "endpoint": "/query",
+            "status": "503"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "endpoint": "/query",
+            "status": "504"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "C",
+          "labels": {
+            "exception_type": "http_exception"
+          },
+          "points": 44,
+          "last_value": 6
+        },
+        {
+          "refId": "C",
+          "labels": {
+            "exception_type": "runtime_error"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "C",
+          "labels": {
+            "exception_type": "timeout_error"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "C",
+          "labels": {
+            "exception_type": "unhandled_exception"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "C",
+          "labels": {
+            "exception_type": "validation_error"
+          },
+          "points": 44,
+          "last_value": 2
+        }
+      ]
+    },
+    {
+      "panel_id": 26,
+      "title": "RAG Generation & Retrieval Errors",
+      "type": "timeseries",
+      "non_empty_series": 22,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "error_type": "bm25_error",
+            "stage": "retrieval"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "error_type": "context_assembly_error",
+            "stage": "context"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "error_type": "embedding_error",
+            "stage": "retrieval"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "error_type": "generation_failed",
+            "stage": "generation"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "error_type": "llm_timeout",
+            "stage": "generation"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "error_type": "qdrant_error",
+            "stage": "retrieval"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "error_type": "rejected_busy",
+            "stage": "concurrency"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "error_type": "retrieval_failed",
+            "stage": "retrieval"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "error_type": "rrf_error",
+            "stage": "retrieval"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "error_type": "generation_failed"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "error_type": "llm_inference_error"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "error_type": "llm_timeout"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "error_type": "rejected_busy"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "error_type": "retrieval_failed"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "C",
+          "labels": {
+            "stage": "bm25"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "C",
+          "labels": {
+            "stage": "context_assembly"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "C",
+          "labels": {
+            "stage": "embedding"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "C",
+          "labels": {
+            "stage": "exact_entity"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "C",
+          "labels": {
+            "stage": "qdrant_dense"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "C",
+          "labels": {
+            "stage": "retrieval"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "C",
+          "labels": {
+            "stage": "rrf"
+          },
+          "points": 44,
+          "last_value": 0
+        },
+        {
+          "refId": "D",
+          "labels": {
+            "provider": "llama_cpp"
+          },
+          "points": 44,
+          "last_value": 0
+        }
+      ]
+    },
+    {
+      "panel_id": 27,
+      "title": "Total Drift Observations",
+      "type": "stat",
+      "non_empty_series": 1,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {},
+          "points": 181,
+          "last_value": 120
+        }
+      ]
+    },
+    {
+      "panel_id": 28,
+      "title": "Total Drift Events Declared",
+      "type": "stat",
+      "non_empty_series": 1,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {},
+          "points": 181,
+          "last_value": 5
+        }
+      ]
+    },
+    {
+      "panel_id": 29,
+      "title": "Active Detectors (Nominal)",
+      "type": "stat",
+      "non_empty_series": 1,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {},
+          "points": 1,
+          "last_value": 10
+        }
+      ]
+    },
+    {
+      "panel_id": 30,
+      "title": "Detectors in Drift State",
+      "type": "stat",
+      "non_empty_series": 1,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {},
+          "points": 1,
+          "last_value": 0
+        }
+      ]
+    },
+    {
+      "panel_id": 31,
+      "title": "Time Since Last Drift",
+      "type": "stat",
+      "non_empty_series": 1,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {},
+          "points": 1,
+          "last_value": 505.6718051433563
+        }
+      ]
+    },
+    {
+      "panel_id": 32,
+      "title": "Detector Errors",
+      "type": "stat",
+      "non_empty_series": 1,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {},
+          "points": 1,
+          "last_value": 0
+        }
+      ]
+    },
+    {
+      "panel_id": 33,
+      "title": "Drift Events by Detector (ADWIN vs KSWIN)",
+      "type": "timeseries",
+      "non_empty_series": 2,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "detector": "ADWIN"
+          },
+          "points": 160,
+          "last_value": 2
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "detector": "KSWIN"
+          },
+          "points": 160,
+          "last_value": 3
+        }
+      ]
+    },
+    {
+      "panel_id": 34,
+      "title": "Drift Events by Monitored Feature",
+      "type": "timeseries",
+      "non_empty_series": 10,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "feature": "category_index"
+          },
+          "points": 160,
+          "last_value": 1
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "feature": "context_assembly_latency_seconds"
+          },
+          "points": 160,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "feature": "entity_count"
+          },
+          "points": 160,
+          "last_value": 1
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "feature": "keyword_count"
+          },
+          "points": 160,
+          "last_value": 1
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "feature": "llm_generation_latency_seconds"
+          },
+          "points": 160,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "feature": "query_char_len"
+          },
+          "points": 160,
+          "last_value": 1
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "feature": "query_word_len"
+          },
+          "points": 160,
+          "last_value": 1
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "feature": "retrieval_latency_seconds"
+          },
+          "points": 160,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "feature": "retrieved_chunks_count"
+          },
+          "points": 160,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "feature": "total_query_latency_seconds"
+          },
+          "points": 160,
+          "last_value": 0
+        }
+      ]
+    },
+    {
+      "panel_id": 35,
+      "title": "Observed Feature Values (Query Length & Latencies)",
+      "type": "timeseries",
+      "non_empty_series": 5,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "rag_drift_feature_value",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "feature": "llm_generation_latency_seconds",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "points": 160,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "rag_drift_feature_value",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "feature": "query_char_len",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "points": 160,
+          "last_value": 389
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "rag_drift_feature_value",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "feature": "query_word_len",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "points": 160,
+          "last_value": 50
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "rag_drift_feature_value",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "feature": "retrieval_latency_seconds",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "points": 160,
+          "last_value": 1.2836730480194092
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "rag_drift_feature_value",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "feature": "total_query_latency_seconds",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "points": 160,
+          "last_value": 1.2836730480194092
+        }
+      ]
+    },
+    {
+      "panel_id": 36,
+      "title": "Observed Feature Values (Chunks, Entity Counts, Topic Index)",
+      "type": "timeseries",
+      "non_empty_series": 4,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "rag_drift_feature_value",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "feature": "category_index",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "points": 160,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "rag_drift_feature_value",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "feature": "entity_count",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "points": 160,
+          "last_value": 2
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "rag_drift_feature_value",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "feature": "keyword_count",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "points": 160,
+          "last_value": 51
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "rag_drift_feature_value",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "feature": "retrieved_chunks_count",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "points": 160,
+          "last_value": 5
+        }
+      ]
+    },
+    {
+      "panel_id": 79,
+      "title": "Controlled Drift Queries Processed (3 Phases)",
+      "type": "stat",
+      "non_empty_series": 1,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {},
+          "points": 1,
+          "last_value": 120
+        }
+      ]
+    },
+    {
+      "panel_id": 80,
+      "title": "Controlled Drift Events Detected (Total)",
+      "type": "stat",
+      "non_empty_series": 1,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {},
+          "points": 1,
+          "last_value": 5
+        }
+      ]
+    },
+    {
+      "panel_id": 81,
+      "title": "Drift Detector Observations (ADWIN + KSWIN)",
+      "type": "stat",
+      "non_empty_series": 1,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {},
+          "points": 1,
+          "last_value": 1200
+        }
+      ]
+    },
+    {
+      "panel_id": 82,
+      "title": "Completed Drift Evaluation Batches",
+      "type": "stat",
+      "non_empty_series": 1,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {},
+          "points": 1,
+          "last_value": 4
+        }
+      ]
+    },
+    {
+      "panel_id": 83,
+      "title": "Baseline vs Normal Replay vs Shifted Query Mean Word Length",
+      "type": "bargauge",
+      "non_empty_series": 3,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "drift_phase_mean_query_words",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "phase": "baseline"
+          },
+          "points": 1,
+          "last_value": 21.3
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "drift_phase_mean_query_words",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "phase": "normal_replay"
+          },
+          "points": 1,
+          "last_value": 21.3
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "drift_phase_mean_query_words",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "phase": "drift_simulation"
+          },
+          "points": 1,
+          "last_value": 53.55
+        }
+      ]
+    },
+    {
+      "panel_id": 84,
+      "title": "Drift Events Flagged by Controlled Phase",
+      "type": "bargauge",
+      "non_empty_series": 3,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "drift_events_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "phase": "baseline"
+          },
+          "points": 1,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "drift_events_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "phase": "normal_replay"
+          },
+          "points": 1,
+          "last_value": 0
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "drift_events_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "phase": "drift_simulation"
+          },
+          "points": 1,
+          "last_value": 5
+        }
+      ]
+    },
+    {
+      "panel_id": 66,
+      "title": "Retraining / Tuning Signal",
+      "type": "stat",
+      "non_empty_series": 1,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {},
+          "points": 1,
+          "last_value": 1
+        }
+      ]
+    },
+    {
+      "panel_id": 68,
+      "title": "Continuous Feedback: Live Citation Precision & Drift Signals",
+      "type": "timeseries",
+      "non_empty_series": 2,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "rag_quality_citation_precision_last",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "points": 160,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {},
+          "points": 181,
+          "last_value": 5
+        }
+      ]
+    },
+    {
+      "panel_id": 1,
+      "title": "Backend Status",
+      "type": "stat",
+      "non_empty_series": 1,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "up",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "points": 1,
+          "last_value": 1
+        }
+      ]
+    },
+    {
+      "panel_id": 4,
+      "title": "Request Success Rate",
+      "type": "stat",
+      "non_empty_series": 1,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {},
+          "points": 1,
+          "last_value": 97.01492537313433
+        }
+      ]
+    },
+    {
+      "panel_id": 21,
+      "title": "Docker Container CPU (cAdvisor)",
+      "type": "timeseries",
+      "non_empty_series": 12,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "name": "rvce-backend"
+          },
+          "points": 181,
+          "last_value": 1.3498428610406372
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "name": "rvce-cadvisor"
+          },
+          "points": 181,
+          "last_value": 3.7514920963980485
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "name": "rvce-grafana"
+          },
+          "points": 181,
+          "last_value": 6.114137171330327
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "name": "rvce-mlflow"
+          },
+          "points": 181,
+          "last_value": 2.794436679523138
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "name": "rvce-node-exporter"
+          },
+          "points": 181,
+          "last_value": 0.29201178138751505
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "name": "rvce-prometheus"
+          },
+          "points": 181,
+          "last_value": 0.36980800058962965
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "name": "rvce-backend"
+          },
+          "points": 181,
+          "last_value": 0.11248690508671977
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "name": "rvce-cadvisor"
+          },
+          "points": 181,
+          "last_value": 0.3126243413665041
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "name": "rvce-grafana"
+          },
+          "points": 181,
+          "last_value": 0.5095114309441939
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "name": "rvce-mlflow"
+          },
+          "points": 181,
+          "last_value": 0.23286972329359482
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "name": "rvce-node-exporter"
+          },
+          "points": 181,
+          "last_value": 0.024334315115626257
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "name": "rvce-prometheus"
+          },
+          "points": 181,
+          "last_value": 0.03081733338246914
+        }
+      ]
+    },
+    {
+      "panel_id": 22,
+      "title": "Docker Container Memory (cAdvisor)",
+      "type": "timeseries",
+      "non_empty_series": 13,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "container_memory_working_set_bytes",
+            "collector": "cadvisor",
+            "id": "/docker/3acc71cfb8cf696c9d643df63cb6562a19ce8f3829140d1bdef21716847252a5",
+            "image": "ghcr.io/google/cadvisor:latest",
+            "instance": "cadvisor:8080",
+            "job": "cadvisor",
+            "name": "rvce-cadvisor"
+          },
+          "points": 181,
+          "last_value": 221413376
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "container_memory_working_set_bytes",
+            "collector": "cadvisor",
+            "id": "/docker/6b9efa0e12a5c799dc763783ddd79a15229d8838e1c982aa5e80615beea66860",
+            "image": "prom/node-exporter:v1.8.1",
+            "instance": "cadvisor:8080",
+            "job": "cadvisor",
+            "name": "rvce-node-exporter"
+          },
+          "points": 181,
+          "last_value": 13541376
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "container_memory_working_set_bytes",
+            "collector": "cadvisor",
+            "id": "/docker/7797625255faf43d41d55b6c3dc38b98b41f782e0ae733e6cb243ec2e3ba5557",
+            "image": "grafana/grafana:11.0.0",
+            "instance": "cadvisor:8080",
+            "job": "cadvisor",
+            "name": "rvce-grafana"
+          },
+          "points": 181,
+          "last_value": 53612544
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "container_memory_working_set_bytes",
+            "collector": "cadvisor",
+            "id": "/docker/9a3af76164dfd68b108be2414fbb50ac43a8c573b4629c7da4b84794e5ae6a2f",
+            "image": "rvce-assistant:latest",
+            "instance": "cadvisor:8080",
+            "job": "cadvisor",
+            "name": "rvce-mlflow"
+          },
+          "points": 181,
+          "last_value": 1051471872
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "container_memory_working_set_bytes",
+            "collector": "cadvisor",
+            "id": "/docker/c35ca707b75ff93d3b483a0b7b2b95887f0be10ce61cf44b9e8d13e84ad88b2e",
+            "image": "prom/prometheus:v2.53.0",
+            "instance": "cadvisor:8080",
+            "job": "cadvisor",
+            "name": "rvce-prometheus"
+          },
+          "points": 181,
+          "last_value": 47693824
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "container_memory_working_set_bytes",
+            "collector": "cadvisor",
+            "id": "/docker/e8aa7a57430e06b9797a7cc143687adfefbce3abf3393b5f53115e6afeb36037",
+            "image": "rvce-assistant:latest",
+            "instance": "cadvisor:8080",
+            "job": "cadvisor",
+            "name": "rvce-backend"
+          },
+          "points": 181,
+          "last_value": 1306480640
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "__name__": "container_memory_rss",
+            "collector": "cadvisor",
+            "id": "/docker/3acc71cfb8cf696c9d643df63cb6562a19ce8f3829140d1bdef21716847252a5",
+            "image": "ghcr.io/google/cadvisor:latest",
+            "instance": "cadvisor:8080",
+            "job": "cadvisor",
+            "name": "rvce-cadvisor"
+          },
+          "points": 181,
+          "last_value": 20975616
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "__name__": "container_memory_rss",
+            "collector": "cadvisor",
+            "id": "/docker/6b9efa0e12a5c799dc763783ddd79a15229d8838e1c982aa5e80615beea66860",
+            "image": "prom/node-exporter:v1.8.1",
+            "instance": "cadvisor:8080",
+            "job": "cadvisor",
+            "name": "rvce-node-exporter"
+          },
+          "points": 181,
+          "last_value": 9302016
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "__name__": "container_memory_rss",
+            "collector": "cadvisor",
+            "id": "/docker/7797625255faf43d41d55b6c3dc38b98b41f782e0ae733e6cb243ec2e3ba5557",
+            "image": "grafana/grafana:11.0.0",
+            "instance": "cadvisor:8080",
+            "job": "cadvisor",
+            "name": "rvce-grafana"
+          },
+          "points": 181,
+          "last_value": 51269632
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "__name__": "container_memory_rss",
+            "collector": "cadvisor",
+            "id": "/docker/9a3af76164dfd68b108be2414fbb50ac43a8c573b4629c7da4b84794e5ae6a2f",
+            "image": "rvce-assistant:latest",
+            "instance": "cadvisor:8080",
+            "job": "cadvisor",
+            "name": "rvce-mlflow"
+          },
+          "points": 181,
+          "last_value": 1016860672
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "__name__": "container_memory_rss",
+            "collector": "cadvisor",
+            "id": "/docker/c35ca707b75ff93d3b483a0b7b2b95887f0be10ce61cf44b9e8d13e84ad88b2e",
+            "image": "prom/prometheus:v2.53.0",
+            "instance": "cadvisor:8080",
+            "job": "cadvisor",
+            "name": "rvce-prometheus"
+          },
+          "points": 181,
+          "last_value": 45125632
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "__name__": "container_memory_rss",
+            "collector": "cadvisor",
+            "id": "/docker/e8aa7a57430e06b9797a7cc143687adfefbce3abf3393b5f53115e6afeb36037",
+            "image": "rvce-assistant:latest",
+            "instance": "cadvisor:8080",
+            "job": "cadvisor",
+            "name": "rvce-backend"
+          },
+          "points": 181,
+          "last_value": 1279074304
+        },
+        {
+          "refId": "C",
+          "labels": {
+            "__name__": "container_spec_memory_limit_bytes",
+            "collector": "cadvisor",
+            "id": "/docker/e8aa7a57430e06b9797a7cc143687adfefbce3abf3393b5f53115e6afeb36037",
+            "image": "rvce-assistant:latest",
+            "instance": "cadvisor:8080",
+            "job": "cadvisor",
+            "name": "rvce-backend"
+          },
+          "points": 181,
+          "last_value": 6442450944
+        }
+      ]
+    },
+    {
+      "panel_id": 23,
+      "title": "Container Network Activity",
+      "type": "timeseries",
+      "non_empty_series": 12,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "interface": "eth0",
+            "name": "rvce-backend"
+          },
+          "points": 181,
+          "last_value": 95.76886930687067
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "interface": "eth0",
+            "name": "rvce-cadvisor"
+          },
+          "points": 181,
+          "last_value": 44.34309406582016
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "interface": "eth0",
+            "name": "rvce-grafana"
+          },
+          "points": 181,
+          "last_value": 170.3728869396916
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "interface": "eth0",
+            "name": "rvce-mlflow"
+          },
+          "points": 181,
+          "last_value": 1.4861469870139061
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "interface": "eth0",
+            "name": "rvce-node-exporter"
+          },
+          "points": 181,
+          "last_value": 38.7434318734262
+        },
+        {
+          "refId": "A",
+          "labels": {
+            "interface": "eth0",
+            "name": "rvce-prometheus"
+          },
+          "points": 181,
+          "last_value": 7464.124486373938
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "interface": "eth0",
+            "name": "rvce-backend"
+          },
+          "points": 181,
+          "last_value": 5403.7005972291
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "interface": "eth0",
+            "name": "rvce-cadvisor"
+          },
+          "points": 181,
+          "last_value": 1162.7053640839597
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "interface": "eth0",
+            "name": "rvce-grafana"
+          },
+          "points": 181,
+          "last_value": 42.39504190087921
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "interface": "eth0",
+            "name": "rvce-mlflow"
+          },
+          "points": 181,
+          "last_value": 0
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "interface": "eth0",
+            "name": "rvce-node-exporter"
+          },
+          "points": 181,
+          "last_value": 880.9178881077489
+        },
+        {
+          "refId": "B",
+          "labels": {
+            "interface": "eth0",
+            "name": "rvce-prometheus"
+          },
+          "points": 181,
+          "last_value": 173.33382469458826
+        }
+      ]
+    },
+    {
+      "panel_id": 45,
+      "title": "Total Knowledge Chunks",
+      "type": "stat",
+      "non_empty_series": 2,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "rag_data_chunks_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "points": 1,
+          "last_value": 21196
+        },
+        {
+          "refId": "A",
+          "labels": {},
+          "points": 1,
+          "last_value": 0
+        }
+      ]
+    },
+    {
+      "panel_id": 73,
+      "title": "Audit Chain Integrity",
+      "type": "stat",
+      "non_empty_series": 2,
+      "status": "OK",
+      "series": [
+        {
+          "refId": "A",
+          "labels": {
+            "__name__": "dpdp_audit_chain_intact",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "points": 1,
+          "last_value": 1
+        },
+        {
+          "refId": "A",
+          "labels": {},
+          "points": 1,
+          "last_value": 0
+        }
+      ]
+    }
+  ],
+  "no_data_panel_count": 0,
+  "no_data_panels": []
+}

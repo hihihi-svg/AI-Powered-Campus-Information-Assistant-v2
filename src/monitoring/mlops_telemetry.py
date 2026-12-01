@@ -327,16 +327,23 @@ def _collect_governance_and_ci_metrics(root: Path) -> None:
         test_files = list(tests_dir.glob("test_*.py"))
         RAG_CI_TEST_SUITES_TOTAL.set(float(len(test_files)))
 
-    # Retraining / tuning signal derived from River drift state
+    # Retraining / tuning signal derived from River drift state (active drift or recent drift within 1h)
     retrain_needed = 0.0
     try:
         from src.monitoring.drift import get_drift_monitor
 
         drift_status = get_drift_monitor().get_status()
         if drift_status.get("total_drift_events", 0) > 0:
-            # Check if any detector is currently in drift state
+            now_ts = time.time()
             features = drift_status.get("features", {})
-            if any(f.get("status") != "nominal" for f in features.values()):
+            if any(
+                f.get("status") != "nominal"
+                or (
+                    f.get("last_drift_timestamp") is not None
+                    and (now_ts - float(f["last_drift_timestamp"])) < 3600.0
+                )
+                for f in features.values()
+            ):
                 retrain_needed = 1.0
     except Exception:
         pass

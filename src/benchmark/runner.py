@@ -132,9 +132,11 @@ def _http_post_json(
     payload: dict[str, Any],
     timeout: float = 360.0,
     max_429_retries: int = 20,
-    retry_wait_seconds: float = 10.0,
+    retry_wait_seconds: float = 5.0,
+    max_timeout_retries: int = 1,
 ) -> dict[str, Any]:
     body = json.dumps(payload).encode("utf-8")
+    timeout_attempts = 0
     for attempt in range(max_429_retries + 1):
         req = urllib_request.Request(
             url,
@@ -148,10 +150,21 @@ def _http_post_json(
         except urllib_error.HTTPError as exc:
             err_body = exc.read().decode("utf-8", errors="replace")
             if exc.code == 429 and attempt < max_429_retries:
-                time.sleep(retry_wait_seconds)
+                backoff = min(60.0, retry_wait_seconds * (1.5 ** attempt))
+                time.sleep(backoff)
                 continue
             raise RuntimeError(f"HTTP {exc.code} from {url}: {err_body}") from exc
+        except TimeoutError as exc:
+            if timeout_attempts < max_timeout_retries:
+                timeout_attempts += 1
+                time.sleep(5.0)
+                continue
+            raise RuntimeError(f"Request timeout after {timeout}s to {url}: {exc}") from exc
         except urllib_error.URLError as exc:
+            if isinstance(getattr(exc, "reason", None), TimeoutError) and timeout_attempts < max_timeout_retries:
+                timeout_attempts += 1
+                time.sleep(5.0)
+                continue
             raise RuntimeError(f"Connection failed to {url}: {exc}") from exc
     raise RuntimeError(f"Exceeded max HTTP 429 retries for {url}")
 
@@ -207,6 +220,11 @@ def _try_deepeval_judge(
 
 
 def _build_benchmark_report_md(summary: dict[str, Any], rows: list[dict[str, Any]]) -> str:
+    relevancy_display = (
+        f"{summary['average_answer_relevancy']:.2%}"
+        if summary.get("average_answer_relevancy") is not None
+        else "unavailable"
+    )
     lines = [
         "# RVCE 40-Question Unified RAG Benchmark Report",
         "",
@@ -225,12 +243,14 @@ def _build_benchmark_report_md(summary: dict[str, Any], rows: list[dict[str, Any
         "|---|---:|",
         f"| Questions Total | {summary['total_questions']} |",
         f"| Questions Completed | {summary['completed_questions']} |",
+        f"| Completion Percentage | {summary.get('completion_percentage', 0.0):.2f}% |",
         f"| Evaluation / Inference Failures | {summary['failed_questions']} |",
         f"| Retrieval Hit Rate (Doc or Chunk) | {summary['retrieval_hit_rate']:.2%} |",
         f"| Exact Chunk Hit Rate | {summary['chunk_hit_rate']:.2%} |",
         f"| Average Keyword Recall | {summary['average_keyword_recall']:.2%} |",
         f"| Average Answer Correctness | {summary['average_correctness']:.2%} |",
         f"| Average Faithfulness / Grounding | {summary['average_faithfulness']:.2%} |",
+        f"| Average Answer Relevancy | {relevancy_display} |",
         f"| Grounded Answer Rate (`is_grounded`) | {summary['grounded_answer_rate']:.2%} |",
         f"| Average Citation Precision | {summary['average_citation_precision']:.2%} |",
         f"| Avg Retrieval Latency (s) | {summary['average_retrieval_latency_seconds']:.4f}s |",
@@ -352,6 +372,7 @@ def run_benchmark(
     log_mlflow: bool = True,
     mlflow_tracking_uri: str | None = None,
     git_commit_override: str | None = None,
+    resume_from: Path | None = None,
 ) -> dict[str, Any]:
     """Runs the 40-question RAG benchmark through live FastAPI POST /query."""
     questions = load_benchmark_questions(dataset_path)
@@ -366,6 +387,17 @@ def run_benchmark(
 
     git_commit = (git_commit_override or "").strip() or _get_git_commit()
     dataset_version = questions[0].get("dataset_version", "1.0.0") if questions else "1.0.0"
+
+    resumed_by_qid: dict[str, dict[str, Any]] = {}
+    if resume_from and Path(resume_from).exists():
+        with Path(resume_from).open("r", encoding="utf-8", newline="") as fh:
+            for prev in csv.DictReader(fh):
+                if prev.get("status") == "completed" and (prev.get("generated_answer") or "").strip():
+                    resumed_by_qid[prev["question_id"]] = dict(prev)
+        print(
+            f"[RESUME] Loaded {len(resumed_by_qid)} valid completed rows from {resume_from}",
+            flush=True,
+        )
 
     csv_fields = [
         "benchmark_run_id",
@@ -383,6 +415,7 @@ def run_benchmark(
         "token_f1",
         "correctness_score",
         "faithfulness_score",
+        "answer_relevancy",
         "faithfulness_method",
         "deepeval_judge_status",
         "is_grounded",
@@ -394,6 +427,7 @@ def run_benchmark(
         "retrieved_chunk_ids",
         "matched_keywords",
         "missed_keywords",
+        "reference_answer",
         "generated_answer",
         "error_message",
     ]
@@ -436,6 +470,13 @@ def run_benchmark(
                 "average_total_latency_seconds": _mean("total_latency_seconds", c_rows),
             }
 
+        relevancy_vals = [
+            float(x["answer_relevancy"])
+            for x in completed
+            if x.get("answer_relevancy") not in ("", None, "unavailable")
+        ]
+        avg_relevancy = round(statistics.fmean(relevancy_vals), 4) if relevancy_vals else None
+
         now_dt = datetime.now(timezone.utc)
         summary_obj = {
             "benchmark_run_id": run_id,
@@ -452,12 +493,14 @@ def run_benchmark(
             "total_questions": len(questions),
             "completed_questions": n_comp,
             "failed_questions": len(failed),
+            "completion_percentage": round((n_comp / len(questions)) * 100.0, 2) if questions else 0.0,
             "retrieval_hit_rate": round(ret_hits / n_comp, 4) if n_comp else 0.0,
             "chunk_hit_rate": round(chk_hits / n_comp, 4) if n_comp else 0.0,
             "doc_hit_rate": round(doc_hits / n_comp, 4) if n_comp else 0.0,
             "average_keyword_recall": _mean("keyword_recall", completed),
             "average_correctness": _mean("correctness_score", completed),
             "average_faithfulness": _mean("faithfulness_score", completed),
+            "average_answer_relevancy": avg_relevancy,
             "grounded_answer_rate": round(grounded / n_comp, 4) if n_comp else 0.0,
             "average_citation_precision": _mean("citation_precision", completed),
             "average_retrieval_latency_seconds": _mean("retrieval_latency_seconds", completed),
@@ -478,6 +521,30 @@ def run_benchmark(
         expected_chunks = set(q["source_chunk_ids_list"])
         expected_docs = {_derive_doc_id(c) for c in expected_chunks}
 
+        if qid in resumed_by_qid:
+            prev_row = resumed_by_qid[qid]
+            row_out = {k: prev_row.get(k, "") for k in csv_fields}
+            row_out["benchmark_run_id"] = run_id
+            row_out["dataset_version"] = dataset_version
+            if not row_out.get("answer_relevancy"):
+                row_out["answer_relevancy"] = "unavailable"
+            if not row_out.get("reference_answer"):
+                row_out["reference_answer"] = (q.get("reference_answer") or "").replace("\n", " ")
+            result_rows.append(row_out)
+            with run_csv_path.open("a", encoding="utf-8", newline="") as fh:
+                csv.DictWriter(fh, fieldnames=csv_fields).writerow(row_out)
+            shutil.copy2(run_csv_path, results_dir / "benchmark_results.csv")
+            _compute_and_write_summary(is_final=False)
+            print(
+                f"[{idx:02d}/{len(questions):02d}] {qid} ({q['category']}) | RESUMED | "
+                f"ret={'HIT' if row_out['retrieval_success'] == 'true' else 'MISS'} | "
+                f"corr={float(row_out['correctness_score']):.2f} | "
+                f"faith={float(row_out['faithfulness_score']):.2f} | "
+                f"lat={float(row_out['total_latency_seconds']):.1f}s",
+                flush=True,
+            )
+            continue
+
         row_out: dict[str, Any] = {
             "benchmark_run_id": run_id,
             "dataset_version": dataset_version,
@@ -494,6 +561,7 @@ def run_benchmark(
             "token_f1": 0.0,
             "correctness_score": 0.0,
             "faithfulness_score": 0.0,
+            "answer_relevancy": "unavailable",
             "faithfulness_method": "unavailable",
             "deepeval_judge_status": "skipped",
             "is_grounded": "false",
@@ -505,6 +573,7 @@ def run_benchmark(
             "retrieved_chunk_ids": "",
             "matched_keywords": "",
             "missed_keywords": "",
+            "reference_answer": (q.get("reference_answer") or "").replace("\n", " "),
             "generated_answer": "",
             "error_message": "",
         }
@@ -551,12 +620,15 @@ def run_benchmark(
             correctness = round(min(1.0, 0.70 * kw_rec + 0.30 * tf1), 4)
 
             ctx_overlap = _context_grounding_overlap(answer, ret_contexts)
+            ans_relevancy: Any = "unavailable"
             if enable_deepeval_judge:
                 judge_res = _try_deepeval_judge(
                     q["question"], answer, q["reference_answer"], ret_contexts
                 )
                 row_out["deepeval_judge_status"] = judge_res["status"]
                 judge_status_summary = judge_res["status"]
+                if judge_res.get("answer_relevancy") is not None:
+                    ans_relevancy = judge_res["answer_relevancy"]
                 if judge_res["faithfulness"] is not None:
                     faithfulness = judge_res["faithfulness"]
                     faith_method = "deepeval_llm_judge"
@@ -585,6 +657,7 @@ def run_benchmark(
                     "token_f1": round(tf1, 4),
                     "correctness_score": correctness,
                     "faithfulness_score": faithfulness,
+                    "answer_relevancy": ans_relevancy,
                     "faithfulness_method": faith_method,
                     "is_grounded": "true" if is_grounded else "false",
                     "citation_precision": round(cit_prec_val, 4),
@@ -611,6 +684,7 @@ def run_benchmark(
         result_rows.append(row_out)
         with run_csv_path.open("a", encoding="utf-8", newline="") as fh:
             csv.DictWriter(fh, fieldnames=csv_fields).writerow(row_out)
+        shutil.copy2(run_csv_path, results_dir / "benchmark_results.csv")
 
         _compute_and_write_summary(is_final=False)
 

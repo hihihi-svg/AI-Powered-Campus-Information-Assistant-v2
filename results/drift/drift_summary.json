@@ -1,17 +1,17 @@
 {
-  "drift_batch_id": "batch_20261201_045940",
+  "drift_batch_id": "exp_audit_20261201_v3",
   "dataset_version": "1.0.0",
   "api_url": "http://127.0.0.1:8000",
-  "completed_at_utc": "2026-12-01T05:01:21.316290+00:00",
-  "completed_timestamp_unix": 1796101281.32,
+  "completed_at_utc": "2026-12-01T08:59:57.107408+00:00",
+  "completed_timestamp_unix": 1796115597.11,
   "phases_executed": [
     "baseline",
     "normal_replay",
     "drift_simulation"
   ],
   "total_queries_processed": 120,
-  "total_drift_events": 4,
-  "total_batches_completed": 2,
+  "total_drift_events": 5,
+  "total_batches_completed": 4,
   "detector_observations": {
     "ADWIN": 720,
     "KSWIN": 480
@@ -28,7 +28,7 @@
       "mean_entity_count": 1.0,
       "mean_keyword_count": 21.38,
       "mean_retrieved_chunks": 5.0,
-      "mean_retrieval_latency_seconds": 0.7192,
+      "mean_retrieval_latency_seconds": 0.7139,
       "feature_stats": {
         "query_char_len": {
           "mean": 137.15,
@@ -55,10 +55,10 @@
           "max": 31.0
         },
         "retrieval_latency_seconds": {
-          "mean": 0.7192,
-          "std": 0.4065,
-          "min": 0.2263,
-          "max": 2.3566
+          "mean": 0.7139,
+          "std": 0.3994,
+          "min": 0.3156,
+          "max": 1.8572
         }
       }
     },
@@ -73,7 +73,7 @@
       "mean_entity_count": 1.0,
       "mean_keyword_count": 21.38,
       "mean_retrieved_chunks": 5.0,
-      "mean_retrieval_latency_seconds": 0.3843,
+      "mean_retrieval_latency_seconds": 0.6872,
       "feature_stats": {
         "query_char_len": {
           "mean": 137.15,
@@ -100,10 +100,10 @@
           "max": 31.0
         },
         "retrieval_latency_seconds": {
-          "mean": 0.3843,
-          "std": 0.151,
-          "min": 0.2123,
-          "max": 0.7746
+          "mean": 0.6872,
+          "std": 0.5492,
+          "min": 0.3099,
+          "max": 3.5692
         }
       }
     },
@@ -112,13 +112,13 @@
       "is_synthetic": true,
       "queries_processed": 40,
       "errors": 0,
-      "drift_events_detected": 4,
+      "drift_events_detected": 5,
       "mean_query_char_len": 397.1,
       "mean_query_word_len": 53.55,
       "mean_entity_count": 2.0,
       "mean_keyword_count": 56.0,
       "mean_retrieved_chunks": 5.0,
-      "mean_retrieval_latency_seconds": 1.1781,
+      "mean_retrieval_latency_seconds": 0.8295,
       "feature_stats": {
         "query_char_len": {
           "mean": 397.1,
@@ -145,10 +145,10 @@
           "max": 67.0
         },
         "retrieval_latency_seconds": {
-          "mean": 1.1781,
-          "std": 1.3191,
-          "min": 0.4768,
-          "max": 8.9326
+          "mean": 0.8295,
+          "std": 0.5282,
+          "min": 0.306,
+          "max": 2.9703
         }
       }
     }
@@ -158,49 +158,61 @@
       "phase": "drift_simulation",
       "traffic_type": "drift_simulation",
       "is_synthetic": true,
-      "query_id": "SQ007",
-      "drift_batch_id": "batch_20261201_045940",
+      "query_id": "SQ008",
+      "drift_batch_id": "exp_audit_20261201_v3",
       "feature": "keyword_count",
       "detector": "KSWIN",
-      "value": 56.0,
-      "observation_number": 87,
-      "timestamp": 1796101240.6538663
+      "value": 60.0,
+      "observation_number": 88,
+      "timestamp": 1796115563.136484
     },
     {
       "phase": "drift_simulation",
       "traffic_type": "drift_simulation",
       "is_synthetic": true,
       "query_id": "SQ016",
-      "drift_batch_id": "batch_20261201_045940",
+      "drift_batch_id": "exp_audit_20261201_v3",
       "feature": "query_char_len",
       "detector": "ADWIN",
       "value": 395.0,
       "observation_number": 96,
-      "timestamp": 1796101249.9828806
+      "timestamp": 1796115568.1012673
     },
     {
       "phase": "drift_simulation",
       "traffic_type": "drift_simulation",
       "is_synthetic": true,
       "query_id": "SQ016",
-      "drift_batch_id": "batch_20261201_045940",
+      "drift_batch_id": "exp_audit_20261201_v3",
       "feature": "query_word_len",
       "detector": "ADWIN",
       "value": 52.0,
       "observation_number": 96,
-      "timestamp": 1796101249.9828806
+      "timestamp": 1796115568.1012673
     },
     {
       "phase": "drift_simulation",
       "traffic_type": "drift_simulation",
       "is_synthetic": true,
-      "query_id": "SQ023",
-      "drift_batch_id": "batch_20261201_045940",
+      "query_id": "SQ028",
+      "drift_batch_id": "exp_audit_20261201_v3",
       "feature": "category_index",
       "detector": "KSWIN",
-      "value": 1.0,
-      "observation_number": 103,
-      "timestamp": 1796101257.3414395
+      "value": 2.0,
+      "observation_number": 108,
+      "timestamp": 1796115586.19922
+    },
+    {
+      "phase": "drift_simulation",
+      "traffic_type": "drift_simulation",
+      "is_synthetic": true,
+      "query_id": "SQ031",
+      "drift_batch_id": "exp_audit_20261201_v3",
+      "feature": "entity_count",
+      "detector": "KSWIN",
+      "value": 0.0,
+      "observation_number": 111,
+      "timestamp": 1796115589.288195
     }
   ],
   "final_detector_state": {
@@ -210,7 +222,8 @@
       "observations": 120,
       "drift_count": 1,
       "last_value": 389.0,
-      "last_drift_timestamp": 1796101249.9828806,
+      "last_drift_timestamp": 1796115568.1012673,
+      "last_drift_observation": 96,
       "config": {
         "delta": 0.002
       },
@@ -222,7 +235,8 @@
       "observations": 120,
       "drift_count": 1,
       "last_value": 50.0,
-      "last_drift_timestamp": 1796101249.9828806,
+      "last_drift_timestamp": 1796115568.1012673,
+      "last_drift_observation": 96,
       "config": {
         "delta": 0.002
       },
@@ -233,8 +247,9 @@
       "status": "nominal",
       "observations": 120,
       "drift_count": 0,
-      "last_value": 0.577,
+      "last_value": 1.2836730480194092,
       "last_drift_timestamp": null,
+      "last_drift_observation": null,
       "config": {
         "delta": 0.005
       },
@@ -247,6 +262,7 @@
       "drift_count": 0,
       "last_value": 0.0,
       "last_drift_timestamp": null,
+      "last_drift_observation": null,
       "config": {
         "delta": 0.005
       },
@@ -259,6 +275,7 @@
       "drift_count": 0,
       "last_value": 0.0,
       "last_drift_timestamp": null,
+      "last_drift_observation": null,
       "config": {
         "delta": 0.005
       },
@@ -269,8 +286,9 @@
       "status": "nominal",
       "observations": 120,
       "drift_count": 0,
-      "last_value": 0.577,
+      "last_value": 1.2836730480194092,
       "last_drift_timestamp": null,
+      "last_drift_observation": null,
       "config": {
         "delta": 0.005
       },
@@ -283,6 +301,7 @@
       "drift_count": 0,
       "last_value": 5.0,
       "last_drift_timestamp": null,
+      "last_drift_observation": null,
       "config": {
         "window_size": 50,
         "stat_size": 20,
@@ -294,9 +313,10 @@
       "detector": "KSWIN",
       "status": "nominal",
       "observations": 120,
-      "drift_count": 0,
+      "drift_count": 1,
       "last_value": 2.0,
-      "last_drift_timestamp": null,
+      "last_drift_timestamp": 1796115589.288195,
+      "last_drift_observation": 111,
       "config": {
         "window_size": 50,
         "stat_size": 20,
@@ -310,7 +330,8 @@
       "observations": 120,
       "drift_count": 1,
       "last_value": 51.0,
-      "last_drift_timestamp": 1796101240.6538663,
+      "last_drift_timestamp": 1796115563.136484,
+      "last_drift_observation": 88,
       "config": {
         "window_size": 50,
         "stat_size": 20,
@@ -324,7 +345,8 @@
       "observations": 120,
       "drift_count": 1,
       "last_value": 0.0,
-      "last_drift_timestamp": 1796101257.3414395,
+      "last_drift_timestamp": 1796115586.19922,
+      "last_drift_observation": 108,
       "config": {
         "window_size": 50,
         "stat_size": 20,

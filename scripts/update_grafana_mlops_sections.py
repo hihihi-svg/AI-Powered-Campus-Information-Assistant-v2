@@ -174,7 +174,7 @@ def build_sections_g_to_k(start_y: int) -> list[dict]:
             _stat_panel(
                 79,
                 "Controlled Drift Queries Processed (3 Phases)",
-                "drift_queries_processed_total{phase=\"all\"} or vector(0)",
+                "max(drift_queries_processed_total{phase=\"all\"}) or vector(0)",
                 x=0,
                 y=y,
                 w=6,
@@ -183,7 +183,7 @@ def build_sections_g_to_k(start_y: int) -> list[dict]:
             _stat_panel(
                 80,
                 "Controlled Drift Events Detected (Total)",
-                "drift_events_total{phase=\"all\"} or vector(0)",
+                "max(drift_events_total{phase=\"all\"}) or vector(0)",
                 x=6,
                 y=y,
                 w=6,
@@ -197,7 +197,7 @@ def build_sections_g_to_k(start_y: int) -> list[dict]:
             _stat_panel(
                 81,
                 "Drift Detector Observations (ADWIN + KSWIN)",
-                "drift_detector_observations_total{detector=\"all\"} or vector(0)",
+                "max(drift_detector_observations_total{detector=\"all\"}) or vector(0)",
                 x=12,
                 y=y,
                 w=6,
@@ -206,7 +206,7 @@ def build_sections_g_to_k(start_y: int) -> list[dict]:
             _stat_panel(
                 82,
                 "Completed Drift Evaluation Batches",
-                "drift_simulation_batches_total or vector(0)",
+                "max(drift_simulation_batches_total) or vector(0)",
                 x=18,
                 y=y,
                 w=6,
@@ -855,7 +855,7 @@ def build_sections_g_to_k(start_y: int) -> list[dict]:
             _stat_panel(
                 66,
                 "Retraining / Tuning Signal",
-                "rag_improvement_retrain_signal or vector(0)",
+                "max(rag_improvement_retrain_signal) or vector(0)",
                 x=18,
                 y=y,
                 w=6,
@@ -1078,7 +1078,117 @@ def update_dashboard() -> None:
     with open(primary, "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    # Preserve all existing panels A-F untouched except row titles 100-600
+    # Preserve all existing panels A-F untouched except row titles 100-600 and Section D & F PromQL fixes
+    section_d_panel_updates = {
+        21: [
+            {
+                "expr": 'sum by (name) (rate(container_cpu_usage_seconds_total{name=~"rvce.*"}[2m])) * 100',
+                "legendFormat": "{{name}} (% of 1 CPU core)",
+                "refId": "A",
+            },
+            {
+                "expr": '(sum by (name) (rate(container_cpu_usage_seconds_total{name=~"rvce.*"}[2m])) / scalar(machine_cpu_cores)) * 100',
+                "legendFormat": "{{name}} (% of total host cores)",
+                "refId": "B",
+            },
+        ],
+        22: [
+            {
+                "expr": 'container_memory_working_set_bytes{name=~"rvce.*"}',
+                "legendFormat": "{{name}} Working Set",
+                "refId": "A",
+            },
+            {
+                "expr": 'container_memory_rss{name=~"rvce.*"}',
+                "legendFormat": "{{name}} RSS",
+                "refId": "B",
+            },
+            {
+                "expr": 'container_spec_memory_limit_bytes{name=~"rvce.*"} > 0',
+                "legendFormat": "{{name}} Memory Limit",
+                "refId": "C",
+            },
+        ],
+        23: [
+            {
+                "expr": 'sum by (name, interface) (rate(container_network_receive_bytes_total{name=~"rvce.*",interface!="lo",interface!=""}[2m]))',
+                "legendFormat": "Rx: {{name}} ({{interface}})",
+                "refId": "A",
+            },
+            {
+                "expr": 'sum by (name, interface) (rate(container_network_transmit_bytes_total{name=~"rvce.*",interface!="lo",interface!=""}[2m]))',
+                "legendFormat": "Tx: {{name}} ({{interface}})",
+                "refId": "B",
+            },
+        ],
+    }
+    section_e_panel_updates = {
+        24: [
+            {
+                "expr": "sum by (status) (http_client_errors_total)",
+                "legendFormat": "4xx Total: HTTP {{status}}",
+                "refId": "A",
+            },
+            {
+                "expr": "sum by (endpoint, status) (rate(http_client_errors_total[5m]))",
+                "legendFormat": "4xx Rate/s: {{endpoint}} ({{status}})",
+                "refId": "B",
+            },
+        ],
+        25: [
+            {
+                "expr": "sum by (status) (http_server_errors_total)",
+                "legendFormat": "5xx Total: HTTP {{status}}",
+                "refId": "A",
+            },
+            {
+                "expr": "sum by (endpoint, status) (rate(http_server_errors_total[5m]))",
+                "legendFormat": "5xx Rate/s: {{endpoint}} ({{status}})",
+                "refId": "B",
+            },
+            {
+                "expr": "sum by (exception_type) (backend_exceptions_total)",
+                "legendFormat": "Exception: {{exception_type}}",
+                "refId": "C",
+            },
+        ],
+        26: [
+            {
+                "expr": "sum by (stage, error_type) (rag_pipeline_errors_total)",
+                "legendFormat": "Pipeline: {{stage}} / {{error_type}}",
+                "refId": "A",
+            },
+            {
+                "expr": "sum by (error_type) (rag_generation_errors_total)",
+                "legendFormat": "Error Total: {{error_type}}",
+                "refId": "B",
+            },
+            {
+                "expr": "sum by (stage) (rag_retrieval_errors_total)",
+                "legendFormat": "Retrieval Stage: {{stage}}",
+                "refId": "C",
+            },
+            {
+                "expr": "sum by (provider) (llm_timeout_errors_total)",
+                "legendFormat": "LLM Timeout: {{provider}}",
+                "refId": "D",
+            },
+        ],
+    }
+    section_f_expr_updates = {
+        27: ("sum(rag_drift_queries_observed_total) or vector(0)", False),
+        28: ("sum(rag_drift_detected_total) or vector(0)", False),
+        29: ("count(rag_drift_detector_status == 1) or vector(0)", True),
+        30: ("count(rag_drift_detector_status == 0) or vector(0)", True),
+        31: ("(time() - max(rag_drift_last_detection_timestamp > 0)) or vector(0)", True),
+        32: ("sum(rag_drift_detector_errors_total) or vector(0)", True),
+        33: ("sum(rag_drift_detected_total) by (detector)", False),
+        34: ("sum(rag_drift_detected_total) by (feature)", False),
+        35: (
+            'rag_drift_feature_value{feature=~"query_char_len|query_word_len|total_query_latency_seconds|retrieval_latency_seconds|llm_generation_latency_seconds"}',
+            False,
+        ),
+    }
     preserved_panels = []
     for p in data.get("panels", []):
         pid = p.get("id")
@@ -1086,6 +1196,17 @@ def update_dashboard() -> None:
             continue
         if pid in SECTION_TITLE_RENAMES:
             p["title"] = SECTION_TITLE_RENAMES[pid]
+        if pid in section_d_panel_updates:
+            p["targets"] = section_d_panel_updates[pid]
+            if pid == 22:
+                p.setdefault("fieldConfig", {}).setdefault("defaults", {})["unit"] = "bytes"
+        if pid in section_e_panel_updates:
+            p["targets"] = section_e_panel_updates[pid]
+            p.setdefault("fieldConfig", {}).setdefault("defaults", {})["unit"] = "short"
+        if pid in section_f_expr_updates and p.get("targets"):
+            expr_val, instant_val = section_f_expr_updates[pid]
+            p["targets"][0]["expr"] = expr_val
+            p["targets"][0]["instant"] = instant_val
         preserved_panels.append(p)
 
     # Compute exact start_y right after Section F

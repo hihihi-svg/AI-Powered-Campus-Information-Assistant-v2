@@ -50,3 +50,13 @@ groups:
         annotations:
           summary: "RAG generation errors increasing"
           description: "LLM generation errors are occurring at rate of {{ $value }} errors/sec."
+
+      # 6. River Statistical Drift Detected
+      - alert: RiverStatisticalDriftDetected
+        expr: increase(rag_drift_detected_total[15m]) > 0
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "River online drift detected ({{ $labels.detector }} on {{ $labels.feature }})"
+          description: "River {{ $labels.detector }} flagged statistical drift on feature {{ $labels.feature }} in {{ $labels.environment }} traffic."

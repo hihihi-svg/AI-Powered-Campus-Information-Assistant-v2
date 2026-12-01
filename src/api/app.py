@@ -34,9 +34,15 @@ from src.monitoring.metrics import (
     HTTP_REQUESTS_TOTAL,
     HTTP_REQUEST_DURATION_SECONDS,
     HTTP_REQUESTS_IN_PROGRESS,
+    HTTP_CLIENT_ERRORS_TOTAL,
+    HTTP_SERVER_ERRORS_TOTAL,
+    BACKEND_EXCEPTIONS_TOTAL,
     RAG_QUERIES_TOTAL,
     RAG_RETRIEVAL_EMPTY_TOTAL,
     RAG_GENERATION_ERRORS_TOTAL,
+    RAG_RETRIEVAL_ERRORS_TOTAL,
+    RAG_PIPELINE_ERRORS_TOTAL,
+    LLM_TIMEOUT_ERRORS_TOTAL,
     RAG_INFERENCES_IN_PROGRESS,
     RAG_RETRIEVED_CHUNKS_TOTAL,
     RAG_CHUNKS_PER_QUERY,
@@ -44,6 +50,7 @@ from src.monitoring.metrics import (
     RAG_QUALITY_GROUNDED_RESPONSES_TOTAL,
     RAG_QUALITY_CITATION_PRECISION_LAST,
     DPDP_GOVERNANCE_API_FAILURES_TOTAL,
+    prime_error_metrics,
     get_metrics_payload,
 )
 from src.governance import governance_router, init_governance_db
@@ -106,6 +113,15 @@ async def prometheus_http_middleware(request: Request, call_next):
         status_code = str(response.status_code)
         HTTP_REQUESTS_TOTAL.labels(method=method, endpoint=endpoint, status=status_code).inc()
         HTTP_REQUEST_DURATION_SECONDS.labels(method=method, endpoint=endpoint).observe(elapsed)
+        if 400 <= response.status_code < 500:
+            HTTP_CLIENT_ERRORS_TOTAL.labels(endpoint=endpoint, status=status_code).inc()
+            if response.status_code == 422:
+                BACKEND_EXCEPTIONS_TOTAL.labels(endpoint=endpoint, exception_type="validation_error").inc()
+            else:
+                BACKEND_EXCEPTIONS_TOTAL.labels(endpoint=endpoint, exception_type="http_exception").inc()
+        elif response.status_code >= 500:
+            HTTP_SERVER_ERRORS_TOTAL.labels(endpoint=endpoint, status=status_code).inc()
+            BACKEND_EXCEPTIONS_TOTAL.labels(endpoint=endpoint, exception_type="runtime_error").inc()
         if endpoint == "/governance" and response.status_code >= 400:
             DPDP_GOVERNANCE_API_FAILURES_TOTAL.labels(status_code=status_code).inc()
         return response
@@ -113,6 +129,8 @@ async def prometheus_http_middleware(request: Request, call_next):
         elapsed = time.time() - t0
         HTTP_REQUESTS_TOTAL.labels(method=method, endpoint=endpoint, status="500").inc()
         HTTP_REQUEST_DURATION_SECONDS.labels(method=method, endpoint=endpoint).observe(elapsed)
+        HTTP_SERVER_ERRORS_TOTAL.labels(endpoint=endpoint, status="500").inc()
+        BACKEND_EXCEPTIONS_TOTAL.labels(endpoint=endpoint, exception_type="unhandled_exception").inc()
         if endpoint == "/governance":
             DPDP_GOVERNANCE_API_FAILURES_TOTAL.labels(status_code="500").inc()
         raise exc
@@ -237,14 +255,27 @@ class HealthResponse(BaseModel):
     collection_name: str
 
 
+# Prime bounded error metrics at import so Prometheus / TestClient never miss zero-series
+prime_error_metrics()
+
+
 @app.on_event("startup")
 def startup_event():
-    """Pre-warm retriever, model, and DPDP governance database on startup."""
+    """Pre-warm retriever, model, drift monitor, and DPDP governance database on startup."""
+    prime_error_metrics()
     try:
         init_governance_db()
         logger.info("DPDP Governance SQLite database initialized.")
     except Exception as e:
         logger.warning("DPDP Governance DB init warning: %s", e)
+    try:
+        monitor = get_drift_monitor()
+        logger.info(
+            "River drift monitor initialized (%d features monitored).",
+            monitor.get_status().get("total_monitored_features", 0),
+        )
+    except Exception as e:
+        logger.warning("River drift monitor init warning: %s", e)
     try:
         retriever = get_retriever()
         generator = get_generator()
@@ -282,7 +313,7 @@ def health():
 
 
 @app.post("/query", response_model=QueryResponse)
-def query_campus(req: QueryRequest):
+def query_campus(req: QueryRequest, request: Request, response: Response):
     """End-to-end RAG execution: hybrid retrieval -> context assembly -> local GGUF generation -> citation validation."""
     start_time = time.time()
     try:
@@ -294,24 +325,32 @@ def query_campus(req: QueryRequest):
             detail=f"Pipeline initialization failed: {e}",
         )
 
-    # Initialize LangSmith RAG Tracer (privacy-safe, no-op if disabled)
-    tracer = RAGTracer(
-        retrieval_config={
-            "top_k": req.top_k,
-            "alpha": req.alpha,
-        }
-    )
-
-    # Acquire inference semaphore with bounded queue timeout to prevent CPU thrashing
+    # Acquire inference semaphore BEFORE starting LangSmith root trace so rejected_busy (429)
+    # requests do not create orphan pending traces or double-count rag_queries_total{status="error"}.
     acquired = _INFERENCE_SEMAPHORE.acquire(timeout=_SEMAPHORE_TIMEOUT_SECONDS)
     if not acquired:
-        logger.warning("Inference capacity busy; rejecting concurrent query: %r", req.query)
+        logger.warning("Inference capacity busy; rejecting concurrent query")
         RAG_QUERIES_TOTAL.labels(status="rejected_busy").inc()
-        tracer.end_root(status_code=429, error="Inference capacity busy; concurrency limit reached.")
+        RAG_GENERATION_ERRORS_TOTAL.labels(error_type="rejected_busy").inc()
+        RAG_PIPELINE_ERRORS_TOTAL.labels(stage="concurrency", error_type="rejected_busy").inc()
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail="The campus assistant is currently processing another query. Please wait a few seconds and try again.",
         )
+
+    # Initialize LangSmith RAG Tracer for accepted query (DPDP privacy-safe, no raw query text)
+    incoming_req_id = (request.headers.get("X-Request-ID") or "").strip() or None
+    tracer = RAGTracer(
+        query_id=incoming_req_id,
+        query_category=req.traffic_type,
+        retrieval_config={
+            "top_k": req.top_k,
+            "alpha": req.alpha,
+        },
+    )
+    response.headers["X-Request-ID"] = tracer.query_id
+    if tracer.trace_id:
+        response.headers["X-Trace-ID"] = tracer.trace_id
 
     RAG_INFERENCES_IN_PROGRESS.inc()
     try:
@@ -326,6 +365,8 @@ def query_campus(req: QueryRequest):
                 RAG_RETRIEVAL_EMPTY_TOTAL.inc()
         except Exception as e:
             RAG_GENERATION_ERRORS_TOTAL.labels(error_type="retrieval_failed").inc()
+            RAG_RETRIEVAL_ERRORS_TOTAL.labels(stage="retrieval").inc()
+            RAG_PIPELINE_ERRORS_TOTAL.labels(stage="retrieval", error_type="retrieval_failed").inc()
             tracer.end_root(status_code=500, error=f"Retrieval failed: {e}")
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -344,7 +385,12 @@ def query_campus(req: QueryRequest):
             answer_text = gen_result.get("answer", "")
             LLM_RESPONSE_CHARS.observe(len(answer_text))
         except Exception as e:
-            RAG_GENERATION_ERRORS_TOTAL.labels(error_type="generation_failed").inc()
+            is_timeout = isinstance(e, TimeoutError) or "timeout" in str(e).lower()
+            err_kind = "llm_timeout" if is_timeout else "generation_failed"
+            if is_timeout:
+                LLM_TIMEOUT_ERRORS_TOTAL.labels(provider="llama_cpp").inc()
+            RAG_GENERATION_ERRORS_TOTAL.labels(error_type=err_kind).inc()
+            RAG_PIPELINE_ERRORS_TOTAL.labels(stage="generation", error_type=err_kind).inc()
             tracer.end_root(status_code=500, error=f"LLM Generation failed: {e}")
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -421,7 +467,7 @@ def query_campus(req: QueryRequest):
             retrieved_doc_ids=doc_ids,
             retrieved_chunk_ids=chunk_ids,
             retrieval_context=retrieval_contexts,
-            model=str(gen_meta.get("model", "")),
+            model=str(gen_meta.get("model_name") or gen_meta.get("model") or ""),
             provider=str(gen_meta.get("provider", "")),
             latency_seconds=round(total_latency, 3),
             retrieval_latency_seconds=round(retrieval_latency, 4),
@@ -440,6 +486,9 @@ def retrieve_campus_chunks(req: RetrieveRequest):
     try:
         retriever = get_retriever()
     except Exception as e:
+        RAG_GENERATION_ERRORS_TOTAL.labels(error_type="retrieval_error").inc()
+        RAG_RETRIEVAL_ERRORS_TOTAL.labels(stage="hybrid_init").inc()
+        RAG_PIPELINE_ERRORS_TOTAL.labels(stage="retrieval", error_type="retriever_init_error").inc()
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail=f"Retriever initialization failed: {e}",
@@ -449,6 +498,9 @@ def retrieve_campus_chunks(req: RetrieveRequest):
         retrieved_chunks = retriever.retrieve(query=req.query, top_k=req.top_k)
         elapsed = time.time() - t0
     except Exception as e:
+        RAG_GENERATION_ERRORS_TOTAL.labels(error_type="retrieval_error").inc()
+        RAG_RETRIEVAL_ERRORS_TOTAL.labels(stage="hybrid").inc()
+        RAG_PIPELINE_ERRORS_TOTAL.labels(stage="retrieval", error_type="retrieval_error").inc()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Retrieval failed: {e}",
@@ -510,6 +562,14 @@ class DriftResetRequest(BaseModel):
     confirm: bool = Field(..., description="Confirmation flag to prevent accidental reset")
 
 
+class DriftObserveRequest(BaseModel):
+    query: str = Field(..., min_length=2, max_length=2000, description="Campus query evaluated through live hybrid retrieval and River detectors.")
+    top_k: int = Field(default=5, ge=1, le=20, description="Number of hybrid retrieval chunks.")
+    is_simulated: bool = Field(default=False, description="True for synthetic shifted queries; False for verified baseline/replay queries.")
+    experiment_id: Optional[str] = Field(default=None, description="Unique experiment run ID for traceability.")
+    phase: Optional[str] = Field(default=None, description="Experiment phase: baseline, normal_replay, drift_simulation.")
+
+
 @app.get("/drift/status")
 def drift_status():
     """Returns current operational status of all River online drift detectors (ADWIN & KSWIN)."""
@@ -541,6 +601,7 @@ def drift_metrics_summary():
                 "drift_count": data["drift_count"],
                 "last_value": data["last_value"],
                 "last_drift_timestamp": data["last_drift_timestamp"],
+                "last_drift_observation": data.get("last_drift_observation"),
             }
             for feat, data in status_data["features"].items()
         },
@@ -558,6 +619,51 @@ def drift_reset(req: DriftResetRequest):
     monitor = get_drift_monitor()
     monitor.reset()
     return {"message": "River drift detectors reset successfully"}
+
+
+@app.post("/drift/observe")
+def drift_observe(req: DriftObserveRequest):
+    """Runs live hybrid retrieval and updates the in-process River ADWIN/KSWIN detectors and Prometheus metrics."""
+    t0 = time.time()
+    try:
+        retriever = get_retriever()
+        retrieved_chunks = retriever.retrieve(query=req.query, top_k=req.top_k)
+        ret_latency = time.time() - t0
+    except Exception as e:
+        RAG_GENERATION_ERRORS_TOTAL.labels(error_type="retrieval_error").inc()
+        RAG_RETRIEVAL_ERRORS_TOTAL.labels(stage="hybrid").inc()
+        RAG_PIPELINE_ERRORS_TOTAL.labels(stage="retrieval", error_type="retrieval_error").inc()
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Hybrid retrieval failed during drift observation: {e}",
+        )
+
+    features = extract_query_features(
+        query=req.query,
+        retrieved_contexts=retrieved_chunks,
+        timings={
+            "retrieval_latency_seconds": ret_latency,
+            "context_assembly_latency_seconds": 0.0,
+            "llm_generation_latency_seconds": 0.0,
+            "total_query_latency_seconds": ret_latency,
+        },
+    )
+    monitor = get_drift_monitor()
+    triggered_events = monitor.observe(
+        features=features,
+        is_simulated=req.is_simulated,
+        experiment_id=req.experiment_id,
+        phase=req.phase,
+    )
+    return {
+        "experiment_id": req.experiment_id,
+        "phase": req.phase,
+        "is_simulated": req.is_simulated,
+        "retrieved_chunk_count": len(retrieved_chunks),
+        "retrieval_latency_seconds": round(ret_latency, 4),
+        "features": features,
+        "drift_events": triggered_events,
+    }
 
 
 @app.post("/drift/simulation")

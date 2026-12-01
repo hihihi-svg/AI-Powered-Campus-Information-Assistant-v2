@@ -1,7 +1,7 @@
 {
-  "drift_batch_id": "batch_20261201_045940",
+  "drift_batch_id": "exp_audit_20261201_v3",
   "dataset_version": "1.0.0",
-  "created_at_utc": "2026-12-01T05:00:11.989549+00:00",
+  "created_at_utc": "2026-12-01T08:58:43.517829+00:00",
   "queries_processed": 40,
   "feature_distributions": {
     "query_char_len": {
@@ -35,10 +35,10 @@
       "max": 5.0
     },
     "retrieval_latency_seconds": {
-      "mean": 0.7192,
-      "std": 0.4065,
-      "min": 0.2263,
-      "max": 2.3566
+      "mean": 0.7139,
+      "std": 0.3994,
+      "min": 0.3156,
+      "max": 1.8572
     },
     "category_index": {
       "mean": 1.2,
@@ -55,6 +55,7 @@
       "drift_count": 0,
       "last_value": 191.0,
       "last_drift_timestamp": null,
+      "last_drift_observation": null,
       "config": {
         "delta": 0.002
       },
@@ -67,6 +68,7 @@
       "drift_count": 0,
       "last_value": 28.0,
       "last_drift_timestamp": null,
+      "last_drift_observation": null,
       "config": {
         "delta": 0.002
       },
@@ -77,8 +79,9 @@
       "status": "nominal",
       "observations": 40,
       "drift_count": 0,
-      "last_value": 0.6045,
+      "last_value": 0.4087705612182617,
       "last_drift_timestamp": null,
+      "last_drift_observation": null,
       "config": {
         "delta": 0.005
       },
@@ -91,6 +94,7 @@
       "drift_count": 0,
       "last_value": 0.0,
       "last_drift_timestamp": null,
+      "last_drift_observation": null,
       "config": {
         "delta": 0.005
       },
@@ -103,6 +107,7 @@
       "drift_count": 0,
       "last_value": 0.0,
       "last_drift_timestamp": null,
+      "last_drift_observation": null,
       "config": {
         "delta": 0.005
       },
@@ -113,8 +118,9 @@
       "status": "nominal",
       "observations": 40,
       "drift_count": 0,
-      "last_value": 0.6045,
+      "last_value": 0.4087705612182617,
       "last_drift_timestamp": null,
+      "last_drift_observation": null,
       "config": {
         "delta": 0.005
       },
@@ -127,6 +133,7 @@
       "drift_count": 0,
       "last_value": 5.0,
       "last_drift_timestamp": null,
+      "last_drift_observation": null,
       "config": {
         "window_size": 50,
         "stat_size": 20,
@@ -141,6 +148,7 @@
       "drift_count": 0,
       "last_value": 1.0,
       "last_drift_timestamp": null,
+      "last_drift_observation": null,
       "config": {
         "window_size": 50,
         "stat_size": 20,
@@ -155,6 +163,7 @@
       "drift_count": 0,
       "last_value": 31.0,
       "last_drift_timestamp": null,
+      "last_drift_observation": null,
       "config": {
         "window_size": 50,
         "stat_size": 20,
@@ -169,6 +178,7 @@
       "drift_count": 0,
       "last_value": 2.0,
       "last_drift_timestamp": null,
+      "last_drift_observation": null,
       "config": {
         "window_size": 50,
         "stat_size": 20,

@@ -937,9 +937,14 @@
       "id": 21,
       "targets": [
         {
-          "expr": "sum(rate(container_cpu_usage_seconds_total{name=~\"rvce.*\"}[1m])) by (name) * 100",
-          "legendFormat": "{{name}}",
+          "expr": "sum by (name) (rate(container_cpu_usage_seconds_total{name=~\"rvce.*\"}[2m])) * 100",
+          "legendFormat": "{{name}} (% of 1 CPU core)",
           "refId": "A"
+        },
+        {
+          "expr": "(sum by (name) (rate(container_cpu_usage_seconds_total{name=~\"rvce.*\"}[2m])) / scalar(machine_cpu_cores)) * 100",
+          "legendFormat": "{{name}} (% of total host cores)",
+          "refId": "B"
         }
       ],
       "title": "Docker Container CPU (cAdvisor)",
@@ -970,9 +975,19 @@
       "id": 22,
       "targets": [
         {
-          "expr": "container_memory_usage_bytes{name=~\"rvce.*\"}",
-          "legendFormat": "Container: {{name}}",
+          "expr": "container_memory_working_set_bytes{name=~\"rvce.*\"}",
+          "legendFormat": "{{name}} Working Set",
           "refId": "A"
+        },
+        {
+          "expr": "container_memory_rss{name=~\"rvce.*\"}",
+          "legendFormat": "{{name}} RSS",
+          "refId": "B"
+        },
+        {
+          "expr": "container_spec_memory_limit_bytes{name=~\"rvce.*\"} > 0",
+          "legendFormat": "{{name}} Memory Limit",
+          "refId": "C"
         }
       ],
       "title": "Docker Container Memory (cAdvisor)",
@@ -1003,13 +1018,13 @@
       "id": 23,
       "targets": [
         {
-          "expr": "sum(rate(container_network_receive_bytes_total{name=~\"rvce.*\"}[1m])) by (name)",
-          "legendFormat": "Rx: {{name}}",
+          "expr": "sum by (name, interface) (rate(container_network_receive_bytes_total{name=~\"rvce.*\",interface!=\"lo\",interface!=\"\"}[2m]))",
+          "legendFormat": "Rx: {{name}} ({{interface}})",
           "refId": "A"
         },
         {
-          "expr": "sum(rate(container_network_transmit_bytes_total{name=~\"rvce.*\"}[1m])) by (name)",
-          "legendFormat": "Tx: {{name}}",
+          "expr": "sum by (name, interface) (rate(container_network_transmit_bytes_total{name=~\"rvce.*\",interface!=\"lo\",interface!=\"\"}[2m]))",
+          "legendFormat": "Tx: {{name}} ({{interface}})",
           "refId": "B"
         }
       ],
@@ -1041,7 +1056,7 @@
           "custom": {
             "fillOpacity": 20
           },
-          "unit": "ops"
+          "unit": "short"
         }
       },
       "gridPos": {
@@ -1053,9 +1068,14 @@
       "id": 24,
       "targets": [
         {
-          "expr": "sum(rate(http_requests_total{status=~\"4..\"}[2m])) by (endpoint, status)",
-          "legendFormat": "4xx: {{endpoint}} ({{status}})",
+          "expr": "sum by (status) (http_client_errors_total)",
+          "legendFormat": "4xx Total: HTTP {{status}}",
           "refId": "A"
+        },
+        {
+          "expr": "sum by (endpoint, status) (rate(http_client_errors_total[5m]))",
+          "legendFormat": "4xx Rate/s: {{endpoint}} ({{status}})",
+          "refId": "B"
         }
       ],
       "title": "HTTP 4xx Client Errors",
@@ -1074,7 +1094,7 @@
           "custom": {
             "fillOpacity": 20
           },
-          "unit": "ops"
+          "unit": "short"
         }
       },
       "gridPos": {
@@ -1086,9 +1106,19 @@
       "id": 25,
       "targets": [
         {
-          "expr": "sum(rate(http_requests_total{status=~\"5..\"}[2m])) by (endpoint, status)",
-          "legendFormat": "5xx: {{endpoint}} ({{status}})",
+          "expr": "sum by (status) (http_server_errors_total)",
+          "legendFormat": "5xx Total: HTTP {{status}}",
           "refId": "A"
+        },
+        {
+          "expr": "sum by (endpoint, status) (rate(http_server_errors_total[5m]))",
+          "legendFormat": "5xx Rate/s: {{endpoint}} ({{status}})",
+          "refId": "B"
+        },
+        {
+          "expr": "sum by (exception_type) (backend_exceptions_total)",
+          "legendFormat": "Exception: {{exception_type}}",
+          "refId": "C"
         }
       ],
       "title": "HTTP 5xx Server Errors",
@@ -1107,7 +1137,7 @@
           "custom": {
             "fillOpacity": 20
           },
-          "unit": "ops"
+          "unit": "short"
         }
       },
       "gridPos": {
@@ -1119,9 +1149,24 @@
       "id": 26,
       "targets": [
         {
-          "expr": "sum(rate(rag_generation_errors_total[2m])) by (error_type)",
-          "legendFormat": "Error: {{error_type}}",
+          "expr": "sum by (stage, error_type) (rag_pipeline_errors_total)",
+          "legendFormat": "Pipeline: {{stage}} / {{error_type}}",
           "refId": "A"
+        },
+        {
+          "expr": "sum by (error_type) (rag_generation_errors_total)",
+          "legendFormat": "Error Total: {{error_type}}",
+          "refId": "B"
+        },
+        {
+          "expr": "sum by (stage) (rag_retrieval_errors_total)",
+          "legendFormat": "Retrieval Stage: {{stage}}",
+          "refId": "C"
+        },
+        {
+          "expr": "sum by (provider) (llm_timeout_errors_total)",
+          "legendFormat": "LLM Timeout: {{provider}}",
+          "refId": "D"
         }
       ],
       "title": "RAG Generation & Retrieval Errors",
@@ -1172,7 +1217,7 @@
       },
       "targets": [
         {
-          "expr": "sum(rag_drift_observations_total) or vector(0)",
+          "expr": "sum(rag_drift_queries_observed_total) or vector(0)",
           "instant": false,
           "refId": "A"
         }
@@ -1284,7 +1329,7 @@
       },
       "targets": [
         {
-          "expr": "count(rag_drift_detector_status == 1) or vector(10)",
+          "expr": "count(rag_drift_detector_status == 1) or vector(0)",
           "instant": true,
           "refId": "A"
         }
@@ -1379,7 +1424,7 @@
       },
       "targets": [
         {
-          "expr": "time() - max(rag_drift_last_detection_timestamp) or vector(0)",
+          "expr": "(time() - max(rag_drift_last_detection_timestamp > 0)) or vector(0)",
           "instant": true,
           "refId": "A"
         }
@@ -1468,7 +1513,8 @@
         {
           "expr": "sum(rag_drift_detected_total) by (detector)",
           "legendFormat": "Detector: {{detector}}",
-          "refId": "A"
+          "refId": "A",
+          "instant": false
         }
       ],
       "title": "Drift Events by Detector (ADWIN vs KSWIN)",
@@ -1501,7 +1547,8 @@
         {
           "expr": "sum(rag_drift_detected_total) by (feature)",
           "legendFormat": "Feature: {{feature}}",
-          "refId": "A"
+          "refId": "A",
+          "instant": false
         }
       ],
       "title": "Drift Events by Monitored Feature",
@@ -1532,9 +1579,10 @@
       "id": 35,
       "targets": [
         {
-          "expr": "rag_drift_feature_value{feature=~\"query_char_len|total_query_latency_seconds|retrieval_latency_seconds\"}",
+          "expr": "rag_drift_feature_value{feature=~\"query_char_len|query_word_len|total_query_latency_seconds|retrieval_latency_seconds|llm_generation_latency_seconds\"}",
           "legendFormat": "{{feature}}",
-          "refId": "A"
+          "refId": "A",
+          "instant": false
         }
       ],
       "title": "Observed Feature Values (Query Length & Latencies)",
@@ -1606,7 +1654,7 @@
       },
       "targets": [
         {
-          "expr": "drift_queries_processed_total{phase=\"all\"} or vector(0)",
+          "expr": "max(drift_queries_processed_total{phase=\"all\"}) or vector(0)",
           "instant": true,
           "refId": "A"
         }
@@ -1664,7 +1712,7 @@
       },
       "targets": [
         {
-          "expr": "drift_events_total{phase=\"all\"} or vector(0)",
+          "expr": "max(drift_events_total{phase=\"all\"}) or vector(0)",
           "instant": true,
           "refId": "A"
         }
@@ -1705,7 +1753,7 @@
       },
       "targets": [
         {
-          "expr": "drift_detector_observations_total{detector=\"all\"} or vector(0)",
+          "expr": "max(drift_detector_observations_total{detector=\"all\"}) or vector(0)",
           "instant": true,
           "refId": "A"
         }
@@ -1746,7 +1794,7 @@
       },
       "targets": [
         {
-          "expr": "drift_simulation_batches_total or vector(0)",
+          "expr": "max(drift_simulation_batches_total) or vector(0)",
           "instant": true,
           "refId": "A"
         }
@@ -3910,7 +3958,7 @@
       },
       "targets": [
         {
-          "expr": "rag_improvement_retrain_signal or vector(0)",
+          "expr": "max(rag_improvement_retrain_signal) or vector(0)",
           "instant": true,
           "refId": "A"
         }
@@ -4498,5 +4546,5 @@
   "timezone": "browser",
   "title": "RVCE Campus Assistant — MLOps Monitoring",
   "uid": "rvce-mlops-rag-monitor",
-  "version": 5
+  "version": 9
 }

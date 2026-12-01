@@ -66,6 +66,11 @@ def main() -> None:
         default=None,
         help="Override MLFLOW_TRACKING_URI (default: env MLFLOW_TRACKING_URI or http://localhost:5000)",
     )
+    parser.add_argument(
+        "--resume-from",
+        default=None,
+        help="Optional path to an existing benchmark_results.csv to preserve completed rows and resume remaining questions",
+    )
     args = parser.parse_args()
 
     summary = run_benchmark(
@@ -78,6 +83,7 @@ def main() -> None:
         log_mlflow=not args.skip_mlflow,
         mlflow_tracking_uri=args.mlflow_uri,
         git_commit_override=args.git_commit,
+        resume_from=Path(args.resume_from) if args.resume_from else None,
     )
 
     print("\n" + "=" * 72)

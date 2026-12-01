@@ -1,29 +1,23 @@
 """Controlled 3-Phase River Online Drift Detection Pipeline.
 
-Processes campus queries through the real live FastAPI hybrid RAG retrieval
-endpoint (`POST /retrieve`) and feeds extracted privacy-preserving numerical
-features into the existing River ADWIN & KSWIN detectors (`RiverDriftMonitor`).
+Processes campus queries through the live FastAPI backend's in-process
+`POST /drift/observe` endpoint, ensuring that:
+  1. Real live hybrid retrieval (Qdrant dense + BM25 + Exact Entity + RRF) runs on every query.
+  2. Real River ADWIN & KSWIN detectors run INSIDE the Uvicorn backend process
+     (eliminating process-boundary isolation so Prometheus scrapes exact live counters/gauges).
+  3. Every genuine drift signal is persisted to `data/monitoring/drift/drift_events.jsonl`
+     and reflected immediately in `/metrics`, Prometheus, and Grafana Section F.
 
 Phases:
   1. Phase A — Baseline (`data/drift/baseline_queries.csv`, 40 verified questions)
   2. Phase B — Normal Replay (`data/drift/normal_replay_queries.csv`, 40 verified questions)
   3. Phase C — Controlled Drift Simulation (`data/drift/shifted_queries.csv`, 40 synthetic shifted queries)
-
-Design guarantees:
-  - Uses an isolated RiverDriftMonitor state directory (`results/drift/river_state`)
-    so evaluation batches never contaminate live production drift telemetry.
-  - Reports honest statistical outcomes from River ADWIN & KSWIN without forcing
-    or fabricating drift detections.
-  - Preserves historical batch outputs under `results/drift/batch_<timestamp>/`
-    while updating top-level `results/drift/drift_observations.csv`,
-    `results/drift/drift_summary.json`, and `results/drift/drift_report.md`.
 """
 
 from __future__ import annotations
 
 import csv
 import json
-import os
 import shutil
 import statistics
 import time
@@ -32,10 +26,6 @@ from pathlib import Path
 from typing import Any
 from urllib import error as urllib_error
 from urllib import request as urllib_request
-
-from src.monitoring.drift.detector import RiverDriftMonitor
-from src.monitoring.drift.features import extract_query_features
-from src.monitoring.drift.persistence import DriftPersistenceManager
 
 DRIFT_DATA_DIR = Path("data/drift")
 DRIFT_RESULTS_DIR = Path("results/drift")
@@ -47,14 +37,15 @@ PHASE_FILES = {
 }
 
 
-def _http_post_json(url: str, payload: dict[str, Any], timeout: float = 60.0) -> dict[str, Any]:
-    body = json.dumps(payload).encode("utf-8")
-    req = urllib_request.Request(
-        url,
-        data=body,
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
+def _http_request_json(
+    url: str,
+    payload: dict[str, Any] | None = None,
+    method: str = "POST",
+    timeout: float = 60.0,
+) -> dict[str, Any]:
+    data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    headers = {"Content-Type": "application/json"} if payload is not None else {}
+    req = urllib_request.Request(url, data=data, headers=headers, method=method)
     try:
         with urllib_request.urlopen(req, timeout=timeout) as resp:
             return json.loads(resp.read().decode("utf-8"))
@@ -89,10 +80,10 @@ def _build_drift_report_markdown(summary: dict[str, Any]) -> str:
     lines = [
         "# Controlled 3-Phase River Drift Detection Report",
         "",
-        f"- **Batch ID:** `{summary['drift_batch_id']}`",
+        f"- **Experiment / Batch ID:** `{summary['drift_batch_id']}`",
         f"- **Timestamp (UTC):** `{summary['completed_at_utc']}`",
         f"- **Dataset Version:** `{summary['dataset_version']}`",
-        f"- **API Endpoint Used:** `{summary['api_url']}/retrieve` (Live Qdrant + BM25 + Exact Entity + RRF)",
+        f"- **Backend Endpoint Used:** `{summary['api_url']}/drift/observe` (In-Process Live Hybrid Retrieval + River ADWIN/KSWIN + Prometheus)",
         f"- **Total Queries Processed:** `{summary['total_queries_processed']}`",
         f"- **Total Drift Events Flagged (Honest River Output):** `{summary['total_drift_events']}`",
         f"- **Detector Observations:** ADWIN=`{summary['detector_observations']['ADWIN']}`, KSWIN=`{summary['detector_observations']['KSWIN']}`",
@@ -113,7 +104,7 @@ def _build_drift_report_markdown(summary: dict[str, Any]) -> str:
             f"{p['mean_entity_count']:.2f} | {p['mean_retrieval_latency_seconds']:.4f} |"
         )
 
-    lines.extend(["", "## Detected Drift Events (Unmodified River ADWIN / KSWIN)", ""])
+    lines.extend(["", "## Detected Drift Events (Unmodified In-Process River ADWIN / KSWIN)", ""])
     events = summary.get("drift_events", [])
     if not events:
         lines.append(
@@ -136,7 +127,7 @@ def _build_drift_report_markdown(summary: dict[str, Any]) -> str:
     lines.extend(
         [
             "",
-            "## Detector Final State",
+            "## Detector Final State (Live Backend `/drift/status`)",
             "",
             "| Feature | Detector | Total Observations | Drift Count | Status | Last Value |",
             "|---|---|---:|---:|---|---:|",
@@ -153,11 +144,11 @@ def _build_drift_report_markdown(summary: dict[str, Any]) -> str:
             "",
             "## Methodology & Honesty Notes",
             "",
-            "- **Baseline (Phase A)** established initial statistical distributions using the 40 verified campus benchmark questions.",
-            "- **Normal Replay (Phase B)** replayed the exact same 40 verified questions to check stability under repeated normal traffic.",
-            "- **Controlled Drift Simulation (Phase C)** submitted 40 clearly labelled synthetic multi-part campus queries (`is_synthetic=true`) within the RVCE domain.",
-            "- River ADWIN and KSWIN detectors ran unmodified on live retrieval features; no drift alerts were artificially forced or suppressed.",
-            "- Isolated detector state prevented benchmark/simulation batches from contaminating live production drift telemetry.",
+            "- Every observation ran inside the live FastAPI Uvicorn process via `POST /drift/observe`, updating the exact River ADWIN/KSWIN detectors and Prometheus registry scraped by Grafana.",
+            "- **Baseline (Phase A)** established initial statistical distributions using 40 verified campus benchmark questions.",
+            "- **Normal Replay (Phase B)** replayed the same 40 verified questions to verify stationary behavior without false drift.",
+            "- **Controlled Drift Simulation (Phase C)** submitted 40 clearly labelled synthetic shifted campus queries (`is_synthetic=true`).",
+            "- River ADWIN and KSWIN ran unmodified; zero drift events or Prometheus counters were fabricated or hardcoded.",
             "",
         ]
     )
@@ -170,29 +161,25 @@ def run_drift_pipeline(
     top_k: int = 5,
     results_dir: Path = DRIFT_RESULTS_DIR,
     reset_isolated_state: bool = True,
+    experiment_id: str | None = None,
 ) -> dict[str, Any]:
-    """Executes the controlled River drift pipeline across requested phases."""
+    """Executes the controlled River drift pipeline through the live Uvicorn backend."""
     selected_phases = phases or ["baseline", "normal_replay", "drift_simulation"]
     for ph in selected_phases:
         if ph not in PHASE_FILES:
             raise ValueError(f"Unknown phase {ph!r}. Choose from {list(PHASE_FILES.keys())}")
 
+    base_url = api_url.rstrip("/")
     ts_slug = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S")
-    drift_batch_id = f"batch_{ts_slug}"
+    drift_batch_id = (experiment_id or "").strip() or f"batch_{ts_slug}"
     batch_dir = results_dir / drift_batch_id
-    state_dir = results_dir / "river_state"
     batch_dir.mkdir(parents=True, exist_ok=True)
-    state_dir.mkdir(parents=True, exist_ok=True)
+    results_dir.mkdir(parents=True, exist_ok=True)
 
-    # Fresh isolated monitor for full 3-phase run; reuse state if running incremental single phases
+    # Reset backend River detectors cleanly when starting a full/baseline experiment so
+    # old window buffers do not skew baseline statistics.
     if reset_isolated_state and "baseline" in selected_phases:
-        for fname in ("drift_state.json", "drift_events.jsonl"):
-            fpath = state_dir / fname
-            if fpath.exists():
-                fpath.unlink()
-
-    persistence = DriftPersistenceManager(storage_dir=state_dir)
-    monitor = RiverDriftMonitor(persistence_manager=persistence, environment="simulated")
+        _http_request_json(f"{base_url}/drift/reset", {"confirm": True}, method="POST", timeout=30.0)
 
     all_observations: list[dict[str, Any]] = []
     all_drift_events: list[dict[str, Any]] = []
@@ -221,37 +208,25 @@ def run_drift_pipeline(
 
             t0 = time.time()
             try:
-                ret_resp = _http_post_json(
-                    f"{api_url.rstrip('/')}/retrieve",
+                obs_resp = _http_request_json(
+                    f"{base_url}/drift/observe",
                     {
                         "query": query_text,
                         "top_k": top_k,
-                        "include_context": True,
-                        "traffic_type": traffic_type,
-                        "is_synthetic": is_synthetic,
+                        "is_simulated": is_synthetic,
+                        "experiment_id": drift_batch_id,
+                        "phase": phase_name,
                     },
+                    method="POST",
                     timeout=60.0,
                 )
-                ret_latency = float(ret_resp.get("retrieval_latency_seconds", time.time() - t0))
-                chunks = ret_resp.get("chunks", [])
             except Exception as exc:
                 errors += 1
-                raise RuntimeError(f"Live retrieval failed at {phase_name}/{query_id}: {exc}") from exc
+                raise RuntimeError(f"Live /drift/observe failed at {phase_name}/{query_id}: {exc}") from exc
 
-            # Extract exact privacy-preserving numerical features using production extractor
-            features = extract_query_features(
-                query=query_text,
-                retrieved_contexts=chunks,
-                timings={
-                    "retrieval_latency_seconds": ret_latency,
-                    "context_assembly_latency_seconds": 0.0,
-                    "llm_generation_latency_seconds": 0.0,
-                    "total_query_latency_seconds": ret_latency,
-                },
-            )
-
-            # Observe in isolated River monitor (is_simulated=True marks Prometheus environment='simulated' cleanly)
-            triggered = monitor.observe(features, is_simulated=True)
+            features = obs_resp.get("features", {})
+            ret_latency = float(obs_resp.get("retrieval_latency_seconds", time.time() - t0))
+            triggered = obs_resp.get("drift_events", [])
 
             triggered_feats = [ev["feature"] for ev in triggered]
             triggered_dets = [ev["detector"] for ev in triggered]
@@ -271,14 +246,19 @@ def run_drift_pipeline(
                         "timestamp": ev["timestamp"],
                     }
                 )
+                print(
+                    f"  [DRIFT] {phase_name}/{query_id}: {ev['detector']} on '{ev['feature']}' "
+                    f"(val={ev['value']}, obs={ev['observation_number']})",
+                    flush=True,
+                )
 
-            char_lens.append(float(features["query_char_len"]))
-            word_lens.append(float(features["query_word_len"]))
-            entity_counts.append(float(features["entity_count"]))
-            keyword_counts.append(float(features["keyword_count"]))
-            chunk_counts.append(float(features["retrieved_chunks_count"]))
+            char_lens.append(float(features.get("query_char_len", 0.0)))
+            word_lens.append(float(features.get("query_word_len", 0.0)))
+            entity_counts.append(float(features.get("entity_count", 0.0)))
+            keyword_counts.append(float(features.get("keyword_count", 0.0)))
+            chunk_counts.append(float(features.get("retrieved_chunks_count", 0.0)))
             latencies.append(float(ret_latency))
-            category_indices.append(float(features["category_index"]))
+            category_indices.append(float(features.get("category_index", 0.0)))
 
             all_observations.append(
                 {
@@ -291,12 +271,12 @@ def run_drift_pipeline(
                     "query_id": query_id,
                     "category": row.get("category", ""),
                     "shift_type": row.get("shift_type", "none"),
-                    "query_char_len": features["query_char_len"],
-                    "query_word_len": features["query_word_len"],
-                    "retrieved_chunks_count": features["retrieved_chunks_count"],
-                    "entity_count": features["entity_count"],
-                    "keyword_count": features["keyword_count"],
-                    "category_index": features["category_index"],
+                    "query_char_len": features.get("query_char_len", 0.0),
+                    "query_word_len": features.get("query_word_len", 0.0),
+                    "retrieved_chunks_count": features.get("retrieved_chunks_count", 0.0),
+                    "entity_count": features.get("entity_count", 0.0),
+                    "keyword_count": features.get("keyword_count", 0.0),
+                    "category_index": features.get("category_index", 0.0),
                     "retrieval_latency_seconds": round(ret_latency, 4),
                     "drift_triggered": "true" if triggered else "false",
                     "triggered_features": "; ".join(triggered_feats),
@@ -304,8 +284,8 @@ def run_drift_pipeline(
                 }
             )
 
-        # Save baseline snapshot right after Phase A finishes
         if phase_name == "baseline":
+            bl_status = _http_request_json(f"{base_url}/drift/status", method="GET", timeout=30.0)
             baseline_snapshot = {
                 "drift_batch_id": drift_batch_id,
                 "dataset_version": dataset_version,
@@ -320,7 +300,7 @@ def run_drift_pipeline(
                     "retrieval_latency_seconds": _summarize_numeric(latencies),
                     "category_index": _summarize_numeric(category_indices),
                 },
-                "detector_state_after_baseline": monitor.get_status()["features"],
+                "detector_state_after_baseline": bl_status.get("features", {}),
             }
             with (results_dir / "baseline_snapshot.json").open("w", encoding="utf-8") as fh:
                 json.dump(baseline_snapshot, fh, indent=2)
@@ -346,15 +326,16 @@ def run_drift_pipeline(
             },
         }
 
-    final_status = monitor.get_status()
+    final_status = _http_request_json(f"{base_url}/drift/status", method="GET", timeout=30.0)
+    final_features = final_status.get("features", {})
     adwin_obs = sum(
-        int(f["observations"]) for f in final_status["features"].values() if f["detector"] == "ADWIN"
+        int(f["observations"]) for f in final_features.values() if f.get("detector") == "ADWIN"
     )
     kswin_obs = sum(
-        int(f["observations"]) for f in final_status["features"].values() if f["detector"] == "KSWIN"
+        int(f["observations"]) for f in final_features.values() if f.get("detector") == "KSWIN"
     )
 
-    existing_batches = [p for p in results_dir.glob("batch_*") if p.is_dir()]
+    existing_batches = [p for p in results_dir.glob("*") if p.is_dir() and p.name != "river_state"]
     now_dt = datetime.now(timezone.utc)
 
     summary = {
@@ -373,10 +354,9 @@ def run_drift_pipeline(
         },
         "phases": phase_summaries,
         "drift_events": all_drift_events,
-        "final_detector_state": final_status["features"],
+        "final_detector_state": final_features,
     }
 
-    # Write CSV, JSON, Markdown to timestamped archive AND top-level results/drift/
     obs_fields = list(all_observations[0].keys()) if all_observations else []
     batch_csv = batch_dir / "drift_observations.csv"
     with batch_csv.open("w", encoding="utf-8", newline="") as fh:
@@ -392,7 +372,6 @@ def run_drift_pipeline(
     batch_md = batch_dir / "drift_report.md"
     batch_md.write_text(report_md, encoding="utf-8")
 
-    # Copy to top-level latest pointers (preserving all batch_* archives)
     shutil.copy2(batch_csv, results_dir / "drift_observations.csv")
     shutil.copy2(batch_json, results_dir / "drift_summary.json")
     shutil.copy2(batch_md, results_dir / "drift_report.md")

@@ -27,8 +27,10 @@ from __future__ import annotations
 import logging
 import os
 import re
+import threading
 import time
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -101,29 +103,73 @@ class LangSmithConfig:
         return env_val in ("true", "1", "yes", "on")
 
 
+# Shared thread-safe LangSmith Client cache (avoids leaking batch worker threads per request)
+_CLIENT_CACHE: Dict[tuple[str, str], Any] = {}
+_CLIENT_LOCK = threading.Lock()
+
+
+def _get_shared_client() -> Optional[Any]:
+    if not _LANGSMITH_AVAILABLE or Client is None:
+        return None
+    api_key = LangSmithConfig.get_api_key()
+    endpoint = LangSmithConfig.get_endpoint()
+    if not api_key:
+        return None
+    cache_key = (endpoint, api_key)
+    with _CLIENT_LOCK:
+        client = _CLIENT_CACHE.get(cache_key)
+        if client is None:
+            client = Client(
+                api_key=api_key,
+                api_url=endpoint,
+                auto_batch_tracing=True,
+            )
+            _CLIENT_CACHE[cache_key] = client
+        return client
+
+
+def _utc_dt(ts: Optional[float] = None) -> datetime:
+    return datetime.fromtimestamp(ts if ts is not None else time.time(), tz=timezone.utc)
+
+
 class SpanContext:
     """Active execution span wrapper for a child trace."""
 
-    def __init__(self, run_tree: Optional[Any], name: str, parent: Optional[SpanContext] = None):
+    def __init__(
+        self,
+        run_tree: Optional[Any],
+        name: str,
+        parent: Optional[SpanContext] = None,
+        start_ts: Optional[float] = None,
+    ):
         self.run_tree = run_tree
         self.name = name
         self.parent = parent
-        self.start_time = time.time()
+        self.start_time = start_ts if start_ts is not None else time.time()
         self.duration_seconds: float = 0.0
 
-    def end(self, outputs: Optional[Dict[str, Any]] = None, error: Optional[str] = None) -> None:
-        self.duration_seconds = round(time.time() - self.start_time, 4)
+    def end(
+        self,
+        outputs: Optional[Dict[str, Any]] = None,
+        error: Optional[str] = None,
+        end_ts: Optional[float] = None,
+    ) -> None:
+        actual_end_ts = end_ts if end_ts is not None else time.time()
+        self.duration_seconds = round(max(0.0, actual_end_ts - self.start_time), 4)
         if self.run_tree:
             try:
                 safe_outputs = redact_sensitive_text(outputs or {})
-                safe_outputs["duration_seconds"] = self.duration_seconds
+                if "duration_seconds" not in safe_outputs:
+                    safe_outputs["duration_seconds"] = self.duration_seconds
                 self.run_tree.end(
                     outputs=safe_outputs,
                     error=error,
+                    end_time=_utc_dt(actual_end_ts),
                 )
-                self.run_tree.post()
+                # CRITICAL: patch() updates an already-posted RunTree (post() would fail with 409 Conflict)
+                self.run_tree.patch()
             except Exception as e:
-                logger.debug("Failed to post span %s to LangSmith: %s", self.name, e)
+                logger.warning("Failed to patch child span '%s' to LangSmith: %s", self.name, e)
 
 
 class RAGTracer:
@@ -142,22 +188,21 @@ class RAGTracer:
         self.retrieval_config = retrieval_config or {}
         self.mlflow_run_id = mlflow_run_id
         self.start_time = time.time()
+        self.client: Optional[Any] = None
         self.root_run: Optional[Any] = None
+        self.trace_id: Optional[str] = None
         self.active_spans: Dict[str, SpanContext] = {}
 
         if self.enabled and _LANGSMITH_AVAILABLE:
             try:
-                self.client = Client(
-                    api_key=LangSmithConfig.get_api_key(),
-                    api_url=LangSmithConfig.get_endpoint(),
-                    auto_batch_tracing=True,
-                )
-                # Build root trace without raw query text (privacy by default)
+                self.client = _get_shared_client()
+                # Build root trace without raw query text (DPDP privacy by default)
                 self.root_run = RunTree(
                     name="RAG Query",
                     run_type="chain",
                     project_name=LangSmithConfig.get_project_name(),
                     client=self.client,
+                    start_time=_utc_dt(self.start_time),
                     inputs={
                         "query_id": self.query_id,
                         "query_category": self.query_category,
@@ -167,17 +212,25 @@ class RAGTracer:
                         "metadata": {
                             "system": "rvce_campus_assistant",
                             "mlflow_run_id": self.mlflow_run_id,
-                            "timestamp": time.time(),
+                            "timestamp": self.start_time,
                         }
                     },
                 )
+                self.trace_id = str(self.root_run.id)
                 self.root_run.post()
             except Exception as e:
                 logger.warning("Failed to initialize LangSmith root trace: %s", e)
                 self.root_run = None
 
-    def start_span(self, name: str, run_type: str = "tool", inputs: Optional[Dict[str, Any]] = None) -> SpanContext:
+    def start_span(
+        self,
+        name: str,
+        run_type: str = "tool",
+        inputs: Optional[Dict[str, Any]] = None,
+        start_ts: Optional[float] = None,
+    ) -> SpanContext:
         """Starts a privacy-safe child span under the root trace."""
+        actual_start_ts = start_ts if start_ts is not None else time.time()
         safe_inputs = redact_sensitive_text(inputs or {})
         child_tree = None
         if self.root_run:
@@ -186,15 +239,26 @@ class RAGTracer:
                     name=name,
                     run_type=run_type,
                     inputs=safe_inputs,
+                    start_time=_utc_dt(actual_start_ts),
                 )
                 child_tree.post()
             except Exception as e:
-                logger.debug("Failed to create child span %s: %s", name, e)
+                logger.warning("Failed to create child span '%s' in LangSmith: %s", name, e)
                 child_tree = None
 
-        span = SpanContext(run_tree=child_tree, name=name)
+        span = SpanContext(run_tree=child_tree, name=name, start_ts=actual_start_ts)
         self.active_spans[name] = span
         return span
+
+    def _compute_window(self, duration: float, start_time: Optional[float] = None) -> tuple[float, float]:
+        """Computes accurate (start_ts, end_ts) so LangSmith displays real stage latency."""
+        now = time.time()
+        dur = max(0.0, float(duration or 0.0))
+        if start_time is not None:
+            s_ts = float(start_time)
+            e_ts = max(s_ts + dur, s_ts)
+            return s_ts, min(e_ts, now) if e_ts > now + 0.05 else e_ts
+        return now - dur, now
 
     def trace_embedding(
         self,
@@ -204,9 +268,11 @@ class RAGTracer:
         cache_hit: bool,
         success: bool,
         error: Optional[str] = None,
+        start_time: Optional[float] = None,
     ) -> None:
         """Child Trace 1: Embedding metadata."""
-        span = self.start_span("Embedding", run_type="embedding", inputs={"model_name": model_name})
+        s_ts, e_ts = self._compute_window(duration, start_time)
+        span = self.start_span("Embedding", run_type="embedding", inputs={"model_name": model_name}, start_ts=s_ts)
         span.end(
             outputs={
                 "model_name": model_name,
@@ -216,6 +282,7 @@ class RAGTracer:
                 "success": success,
             },
             error=error,
+            end_ts=e_ts,
         )
 
     def trace_dense_retrieval(
@@ -228,12 +295,15 @@ class RAGTracer:
         max_score: Optional[float] = None,
         success: bool = True,
         error: Optional[str] = None,
+        start_time: Optional[float] = None,
     ) -> None:
         """Child Trace 2: Dense Retrieval metadata (no raw passage text)."""
+        s_ts, e_ts = self._compute_window(duration, start_time)
         span = self.start_span(
             "Dense Retrieval",
             run_type="retriever",
             inputs={"collection_name": collection_name, "top_k": top_k},
+            start_ts=s_ts,
         )
         span.end(
             outputs={
@@ -245,6 +315,7 @@ class RAGTracer:
                 "success": success,
             },
             error=error,
+            end_ts=e_ts,
         )
         try:
             RAG_RETRIEVAL_DURATION_SECONDS.labels(stage="dense").observe(duration)
@@ -258,9 +329,11 @@ class RAGTracer:
         candidate_count: int,
         success: bool = True,
         error: Optional[str] = None,
+        start_time: Optional[float] = None,
     ) -> None:
         """Child Trace 3: BM25 Sparse Retrieval metadata."""
-        span = self.start_span("BM25 Retrieval", run_type="retriever", inputs={"top_k": top_k})
+        s_ts, e_ts = self._compute_window(duration, start_time)
+        span = self.start_span("BM25 Retrieval", run_type="retriever", inputs={"top_k": top_k}, start_ts=s_ts)
         span.end(
             outputs={
                 "top_k": top_k,
@@ -269,6 +342,7 @@ class RAGTracer:
                 "success": success,
             },
             error=error,
+            end_ts=e_ts,
         )
         try:
             RAG_RETRIEVAL_DURATION_SECONDS.labels(stage="bm25").observe(duration)
@@ -282,12 +356,15 @@ class RAGTracer:
         detected_types: Optional[List[str]] = None,
         success: bool = True,
         error: Optional[str] = None,
+        start_time: Optional[float] = None,
     ) -> None:
         """Child Trace 4: Exact Entity Matching metadata."""
+        s_ts, e_ts = self._compute_window(duration, start_time)
         span = self.start_span(
             "Exact Entity Matching",
             run_type="tool",
             inputs={"detected_types": detected_types or []},
+            start_ts=s_ts,
         )
         span.end(
             outputs={
@@ -297,6 +374,7 @@ class RAGTracer:
                 "success": success,
             },
             error=error,
+            end_ts=e_ts,
         )
         try:
             RAG_RETRIEVAL_DURATION_SECONDS.labels(stage="exact_entity").observe(duration)
@@ -312,9 +390,11 @@ class RAGTracer:
         weights: Optional[List[float]] = None,
         success: bool = True,
         error: Optional[str] = None,
+        start_time: Optional[float] = None,
     ) -> None:
         """Child Trace 5: Reciprocal Rank Fusion metadata."""
-        span = self.start_span("RRF Fusion", run_type="tool", inputs={"k_const": k_const, "weights": weights})
+        s_ts, e_ts = self._compute_window(duration, start_time)
+        span = self.start_span("RRF Fusion", run_type="tool", inputs={"k_const": k_const, "weights": weights}, start_ts=s_ts)
         span.end(
             outputs={
                 "duration_seconds": round(duration, 4),
@@ -325,6 +405,7 @@ class RAGTracer:
                 "success": success,
             },
             error=error,
+            end_ts=e_ts,
         )
         try:
             RAG_RETRIEVAL_DURATION_SECONDS.labels(stage="rrf").observe(duration)
@@ -340,9 +421,11 @@ class RAGTracer:
         duration: float,
         success: bool = True,
         error: Optional[str] = None,
+        start_time: Optional[float] = None,
     ) -> None:
         """Child Trace 6: Context Assembly metadata (no raw context text)."""
-        span = self.start_span("Context Assembly", run_type="tool", inputs={"doc_count": doc_count})
+        s_ts, e_ts = self._compute_window(duration, start_time)
+        span = self.start_span("Context Assembly", run_type="tool", inputs={"doc_count": doc_count}, start_ts=s_ts)
         span.end(
             outputs={
                 "documents_selected": doc_count,
@@ -353,6 +436,7 @@ class RAGTracer:
                 "success": success,
             },
             error=error,
+            end_ts=e_ts,
         )
         try:
             RAG_RETRIEVAL_DURATION_SECONDS.labels(stage="context_assembly").observe(duration)
@@ -367,12 +451,15 @@ class RAGTracer:
         max_tokens: int,
         duration: float,
         token_count: Optional[int] = None,
+        prompt_tokens: Optional[int] = None,
         stop_reason: Optional[str] = None,
         fallback_used: bool = False,
         success: bool = True,
         error: Optional[str] = None,
+        start_time: Optional[float] = None,
     ) -> None:
         """Child Trace 7: LLM Generation metadata (no raw generated answer)."""
+        s_ts, e_ts = self._compute_window(duration, start_time)
         span = self.start_span(
             "LLM Generation",
             run_type="llm",
@@ -382,18 +469,21 @@ class RAGTracer:
                 "temperature": temperature,
                 "max_tokens": max_tokens,
             },
+            start_ts=s_ts,
         )
         span.end(
             outputs={
                 "model_id": model_id,
                 "provider": provider,
                 "duration_seconds": round(duration, 4),
+                "prompt_token_count": prompt_tokens,
                 "generated_token_count": token_count,
                 "stop_reason": stop_reason,
                 "fallback_used": fallback_used,
                 "success": success,
             },
             error=error,
+            end_ts=e_ts,
         )
         try:
             m_name = Path(model_id).name if model_id else "qwen2.5-1.5b"
@@ -413,9 +503,16 @@ class RAGTracer:
         precision: Optional[float] = None,
         success: bool = True,
         error: Optional[str] = None,
+        start_time: Optional[float] = None,
     ) -> None:
         """Child Trace 8: Citation Verification metadata."""
-        span = self.start_span("Citation Verification", run_type="tool", inputs={"total_citations": total_citations})
+        s_ts, e_ts = self._compute_window(duration, start_time)
+        span = self.start_span(
+            "Citation Verification",
+            run_type="tool",
+            inputs={"total_citations": total_citations},
+            start_ts=s_ts,
+        )
         span.end(
             outputs={
                 "total_citations": total_citations,
@@ -427,6 +524,7 @@ class RAGTracer:
                 "success": success,
             },
             error=error,
+            end_ts=e_ts,
         )
 
     def end_root(
@@ -436,8 +534,9 @@ class RAGTracer:
         is_grounded: bool = False,
         error: Optional[str] = None,
     ) -> None:
-        """Finalizes the root RAG Query trace."""
-        total_duration = round(time.time() - self.start_time, 4)
+        """Finalizes and flushes the root RAG Query trace."""
+        end_ts = time.time()
+        total_duration = round(max(0.0, end_ts - self.start_time), 4)
         try:
             st = "success" if status_code == 200 and not error else "error"
             RAG_QUERIES_TOTAL.labels(status=st).inc()
@@ -457,7 +556,11 @@ class RAGTracer:
                         "status": "success" if status_code == 200 and not error else "error",
                     },
                     error=error,
+                    end_time=_utc_dt(end_ts),
                 )
-                self.root_run.post()
+                # CRITICAL: patch() updates the already-posted root run so it transitions pending -> success/error
+                self.root_run.patch()
+                if self.client is not None:
+                    self.client.flush()
             except Exception as e:
-                logger.debug("Failed to finalize LangSmith root trace: %s", e)
+                logger.warning("Failed to finalize/flush LangSmith root trace: %s", e)

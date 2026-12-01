@@ -295,6 +295,7 @@ class HybridRetriever:
         t0_dense = time.time()
         dense_success = True
         dense_err = None
+        emb_done = False
         try:
             # Trace embedding step
             t0_emb = time.time()
@@ -303,6 +304,7 @@ class HybridRetriever:
             cached_vec = self.embedder.cache.get(c_hash)
             cache_hit = cached_vec is not None and len(cached_vec) == self.embedder.expected_dim
             q_vec = self.embedder.embed_text(query)
+            emb_done = True
             t_emb = time.time() - t0_emb
             if tracer:
                 tracer.trace_embedding(
@@ -311,8 +313,10 @@ class HybridRetriever:
                     duration=t_emb,
                     cache_hit=cache_hit,
                     success=True,
+                    start_time=t0_emb,
                 )
 
+            t0_qdrant = time.time()
             q_hits = self.vector_store.search(
                 query_vector=q_vec,
                 limit=top_k * 2,
@@ -331,6 +335,14 @@ class HybridRetriever:
         except Exception as e:
             dense_success = False
             dense_err = str(e)
+            try:
+                from src.monitoring.metrics import RAG_PIPELINE_ERRORS_TOTAL, RAG_RETRIEVAL_ERRORS_TOTAL
+                stage_label = "qdrant_dense" if emb_done else "embedding"
+                err_label = "qdrant_error" if emb_done else "embedding_error"
+                RAG_RETRIEVAL_ERRORS_TOTAL.labels(stage=stage_label).inc()
+                RAG_PIPELINE_ERRORS_TOTAL.labels(stage="retrieval", error_type=err_label).inc()
+            except Exception:
+                pass
             print(f"[Warning] Dense retrieval failed: {e}")
         finally:
             t_dense = time.time() - t0_dense
@@ -345,11 +357,21 @@ class HybridRetriever:
                     max_score=max(scores) if scores else None,
                     success=dense_success,
                     error=dense_err,
+                    start_time=t0_dense,
                 )
 
         # 2. Sparse Lexical BM25 Retrieval
         t0_bm25 = time.time()
-        bm25_results = self.bm25.query(query, top_k=top_k * 2, filters=filters)
+        try:
+            bm25_results = self.bm25.query(query, top_k=top_k * 2, filters=filters)
+        except Exception:
+            try:
+                from src.monitoring.metrics import RAG_PIPELINE_ERRORS_TOTAL, RAG_RETRIEVAL_ERRORS_TOTAL
+                RAG_RETRIEVAL_ERRORS_TOTAL.labels(stage="bm25").inc()
+                RAG_PIPELINE_ERRORS_TOTAL.labels(stage="retrieval", error_type="bm25_error").inc()
+            except Exception:
+                pass
+            raise
         t_bm25 = time.time() - t0_bm25
         if tracer:
             tracer.trace_bm25_retrieval(
@@ -357,6 +379,7 @@ class HybridRetriever:
                 duration=t_bm25,
                 candidate_count=len(bm25_results),
                 success=True,
+                start_time=t0_bm25,
             )
 
         # 3. Exact Entity Matching
@@ -364,21 +387,37 @@ class HybridRetriever:
         entity_results = self.exact_matcher.match(query, top_k=top_k, filters=filters)
         t_ent = time.time() - t0_ent
         if tracer:
+            q_upper = query.upper()
+            actual_types = []
+            if any(re.search(r"\b" + re.escape(d) + r"\b", q_upper) for d in self.exact_matcher.KNOWN_DEPARTMENTS):
+                actual_types.append("department")
+            if re.search(r"\b202[0-9]\b", query):
+                actual_types.append("year")
             tracer.trace_exact_matching(
                 duration=t_ent,
                 matched_entity_count=len(entity_results),
-                detected_types=["department", "year", "company", "course"],
+                detected_types=actual_types,
                 success=True,
+                start_time=t0_ent,
             )
 
         # 4. Multi-signal Reciprocal Rank Fusion (RRF)
         t0_rrf = time.time()
         total_candidates_before = len(dense_results) + len(bm25_results) + len(entity_results)
-        fused = reciprocal_rank_fusion(
-            ranked_lists=[dense_results, bm25_results, entity_results],
-            weights=[dense_weight, bm25_weight, entity_weight],
-            k_const=60,
-        )
+        try:
+            fused = reciprocal_rank_fusion(
+                ranked_lists=[dense_results, bm25_results, entity_results],
+                weights=[dense_weight, bm25_weight, entity_weight],
+                k_const=60,
+            )
+        except Exception:
+            try:
+                from src.monitoring.metrics import RAG_PIPELINE_ERRORS_TOTAL, RAG_RETRIEVAL_ERRORS_TOTAL
+                RAG_RETRIEVAL_ERRORS_TOTAL.labels(stage="rrf").inc()
+                RAG_PIPELINE_ERRORS_TOTAL.labels(stage="retrieval", error_type="rrf_error").inc()
+            except Exception:
+                pass
+            raise
         t_rrf = time.time() - t0_rrf
         if tracer:
             tracer.trace_rrf_fusion(
@@ -388,6 +427,7 @@ class HybridRetriever:
                 k_const=60,
                 weights=[dense_weight, bm25_weight, entity_weight],
                 success=True,
+                start_time=t0_rrf,
             )
 
         top_candidates = fused[:top_k]

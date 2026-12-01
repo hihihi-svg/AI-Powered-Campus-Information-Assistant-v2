@@ -42,6 +42,11 @@ def main() -> None:
         help="Execute all 3 phases sequentially: baseline -> normal_replay -> drift_simulation",
     )
     parser.add_argument("--top-k", type=int, default=5, help="Hybrid retrieval top_k (default: 5)")
+    parser.add_argument(
+        "--experiment-id",
+        default=None,
+        help="Optional unique experiment run ID (default: auto-generated UTC batch_<timestamp>)",
+    )
     args = parser.parse_args()
 
     phases = (
@@ -55,6 +60,7 @@ def main() -> None:
         phases=phases,
         top_k=args.top_k,
         reset_isolated_state=(args.all_phases or args.phase in ("all", "baseline")),
+        experiment_id=args.experiment_id,
     )
 
     print(f"[OK] Drift pipeline completed: {summary['drift_batch_id']}")

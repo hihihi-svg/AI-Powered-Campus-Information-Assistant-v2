@@ -1,0 +1,793 @@
+{
+  "cadvisor_healthz": "ok",
+  "cadvisor_discovered_docker_containers_count": 6,
+  "prometheus_targets": [
+    {
+      "job": "cadvisor",
+      "instance": "cadvisor:8080",
+      "health": "up",
+      "lastScrape": "2026-12-01T08:07:34.290698029Z",
+      "lastError": ""
+    },
+    {
+      "job": "node-exporter",
+      "instance": "node-exporter:9100",
+      "health": "up",
+      "lastScrape": "2026-12-01T08:07:37.76441618Z",
+      "lastError": ""
+    },
+    {
+      "job": "rvce-backend",
+      "instance": "rvce-backend:8000",
+      "health": "up",
+      "lastScrape": "2026-12-01T08:07:44.864805971Z",
+      "lastError": ""
+    }
+  ],
+  "prometheus_samples": {
+    "machine_cpu_cores": [
+      {
+        "name": "",
+        "interface": "",
+        "value": 12.0
+      }
+    ],
+    "container_cpu_core_percent": [
+      {
+        "name": "rvce-cadvisor",
+        "interface": "",
+        "value": 5.1211
+      },
+      {
+        "name": "rvce-node-exporter",
+        "interface": "",
+        "value": 0.4713
+      },
+      {
+        "name": "rvce-grafana",
+        "interface": "",
+        "value": 0.6904
+      },
+      {
+        "name": "rvce-mlflow",
+        "interface": "",
+        "value": 3.6774
+      },
+      {
+        "name": "rvce-prometheus",
+        "interface": "",
+        "value": 0.4077
+      },
+      {
+        "name": "rvce-backend",
+        "interface": "",
+        "value": 65.5495
+      }
+    ],
+    "container_cpu_host_percent": [
+      {
+        "name": "rvce-cadvisor",
+        "interface": "",
+        "value": 0.4267
+      },
+      {
+        "name": "rvce-node-exporter",
+        "interface": "",
+        "value": 0.0393
+      },
+      {
+        "name": "rvce-grafana",
+        "interface": "",
+        "value": 0.0575
+      },
+      {
+        "name": "rvce-mlflow",
+        "interface": "",
+        "value": 0.3064
+      },
+      {
+        "name": "rvce-prometheus",
+        "interface": "",
+        "value": 0.034
+      },
+      {
+        "name": "rvce-backend",
+        "interface": "",
+        "value": 5.4624
+      }
+    ],
+    "container_memory_working_set_mib": [
+      {
+        "name": "rvce-cadvisor",
+        "interface": "",
+        "value": 208.9531
+      },
+      {
+        "name": "rvce-node-exporter",
+        "interface": "",
+        "value": 13.4102
+      },
+      {
+        "name": "rvce-grafana",
+        "interface": "",
+        "value": 61.1328
+      },
+      {
+        "name": "rvce-mlflow",
+        "interface": "",
+        "value": 1006.6289
+      },
+      {
+        "name": "rvce-prometheus",
+        "interface": "",
+        "value": 63.8984
+      },
+      {
+        "name": "rvce-backend",
+        "interface": "",
+        "value": 2328.5703
+      }
+    ],
+    "container_memory_rss_mib": [
+      {
+        "name": "rvce-cadvisor",
+        "interface": "",
+        "value": 17.8086
+      },
+      {
+        "name": "rvce-node-exporter",
+        "interface": "",
+        "value": 9.5312
+      },
+      {
+        "name": "rvce-grafana",
+        "interface": "",
+        "value": 47.625
+      },
+      {
+        "name": "rvce-mlflow",
+        "interface": "",
+        "value": 973.4219
+      },
+      {
+        "name": "rvce-prometheus",
+        "interface": "",
+        "value": 48.332
+      },
+      {
+        "name": "rvce-backend",
+        "interface": "",
+        "value": 2133.1445
+      }
+    ],
+    "container_memory_limit_mib": [
+      {
+        "name": "rvce-cadvisor",
+        "interface": "",
+        "value": 0.0
+      },
+      {
+        "name": "rvce-node-exporter",
+        "interface": "",
+        "value": 0.0
+      },
+      {
+        "name": "rvce-grafana",
+        "interface": "",
+        "value": 0.0
+      },
+      {
+        "name": "rvce-mlflow",
+        "interface": "",
+        "value": 0.0
+      },
+      {
+        "name": "rvce-prometheus",
+        "interface": "",
+        "value": 0.0
+      },
+      {
+        "name": "rvce-backend",
+        "interface": "",
+        "value": 6144.0
+      }
+    ],
+    "container_network_rx_bps": [
+      {
+        "name": "rvce-cadvisor",
+        "interface": "eth0",
+        "value": 38.1244
+      },
+      {
+        "name": "rvce-node-exporter",
+        "interface": "eth0",
+        "value": 40.7661
+      },
+      {
+        "name": "rvce-grafana",
+        "interface": "eth0",
+        "value": 6.5861
+      },
+      {
+        "name": "rvce-mlflow",
+        "interface": "eth0",
+        "value": 0.0
+      },
+      {
+        "name": "rvce-prometheus",
+        "interface": "eth0",
+        "value": 3417.5866
+      },
+      {
+        "name": "rvce-backend",
+        "interface": "eth0",
+        "value": 72.8102
+      }
+    ],
+    "container_network_tx_bps": [
+      {
+        "name": "rvce-cadvisor",
+        "interface": "eth0",
+        "value": 1051.7122
+      },
+      {
+        "name": "rvce-node-exporter",
+        "interface": "eth0",
+        "value": 968.0426
+      },
+      {
+        "name": "rvce-grafana",
+        "interface": "eth0",
+        "value": 7.1027
+      },
+      {
+        "name": "rvce-mlflow",
+        "interface": "eth0",
+        "value": 0.0
+      },
+      {
+        "name": "rvce-prometheus",
+        "interface": "eth0",
+        "value": 125.6362
+      },
+      {
+        "name": "rvce-backend",
+        "interface": "eth0",
+        "value": 2521.1238
+      }
+    ],
+    "container_start_time_seconds": [
+      {
+        "name": "rvce-cadvisor",
+        "interface": "",
+        "value": 1796112104.0
+      },
+      {
+        "name": "rvce-node-exporter",
+        "interface": "",
+        "value": 1796067900.0
+      },
+      {
+        "name": "rvce-grafana",
+        "interface": "",
+        "value": 1796112321.0
+      },
+      {
+        "name": "rvce-mlflow",
+        "interface": "",
+        "value": 1796073598.0
+      },
+      {
+        "name": "rvce-prometheus",
+        "interface": "",
+        "value": 1796067903.0
+      },
+      {
+        "name": "rvce-backend",
+        "interface": "",
+        "value": 1796109453.0
+      }
+    ]
+  },
+  "grafana_section_d_verification": {
+    "panel_19_backend_process_cpu": [
+      {
+        "labels": {
+          "application": "rvce-campus-assistant",
+          "environment": "production",
+          "instance": "rvce-backend:8000",
+          "job": "rvce-backend"
+        },
+        "points": 40,
+        "min": 0.5589,
+        "max": 169.3684,
+        "last": 10.9521
+      }
+    ],
+    "panel_20_backend_process_rss": [
+      {
+        "labels": {
+          "__name__": "process_resident_memory_bytes",
+          "application": "rvce-campus-assistant",
+          "environment": "production",
+          "instance": "rvce-backend:8000",
+          "job": "rvce-backend"
+        },
+        "points": 37,
+        "min": 3387817984,
+        "max": 3419942912,
+        "last": 3419942912
+      }
+    ],
+    "panel_21a_container_cpu_core_pct": [
+      {
+        "labels": {
+          "name": "rvce-backend"
+        },
+        "points": 23,
+        "min": 3.0181,
+        "max": 72.536,
+        "last": 72.536
+      },
+      {
+        "labels": {
+          "name": "rvce-cadvisor"
+        },
+        "points": 23,
+        "min": 4.6709,
+        "max": 111.8885,
+        "last": 5.6992
+      },
+      {
+        "labels": {
+          "name": "rvce-grafana"
+        },
+        "points": 23,
+        "min": 0.1838,
+        "max": 10.2193,
+        "last": 0.6904
+      },
+      {
+        "labels": {
+          "name": "rvce-mlflow"
+        },
+        "points": 23,
+        "min": 1.476,
+        "max": 4.8422,
+        "last": 4.0528
+      },
+      {
+        "labels": {
+          "name": "rvce-node-exporter"
+        },
+        "points": 23,
+        "min": 0.1655,
+        "max": 0.8959,
+        "last": 0.4057
+      },
+      {
+        "labels": {
+          "name": "rvce-prometheus"
+        },
+        "points": 23,
+        "min": 0.4188,
+        "max": 1.8347,
+        "last": 0.4188
+      }
+    ],
+    "panel_21b_container_cpu_host_pct": [
+      {
+        "labels": {
+          "name": "rvce-backend"
+        },
+        "points": 22,
+        "min": 0.2515,
+        "max": 6.0447,
+        "last": 6.0447
+      },
+      {
+        "labels": {
+          "name": "rvce-cadvisor"
+        },
+        "points": 22,
+        "min": 0.3892,
+        "max": 9.324,
+        "last": 0.4749
+      },
+      {
+        "labels": {
+          "name": "rvce-grafana"
+        },
+        "points": 22,
+        "min": 0.0153,
+        "max": 0.8516,
+        "last": 0.0575
+      },
+      {
+        "labels": {
+          "name": "rvce-mlflow"
+        },
+        "points": 22,
+        "min": 0.123,
+        "max": 0.4035,
+        "last": 0.3377
+      },
+      {
+        "labels": {
+          "name": "rvce-node-exporter"
+        },
+        "points": 22,
+        "min": 0.0138,
+        "max": 0.0747,
+        "last": 0.0338
+      },
+      {
+        "labels": {
+          "name": "rvce-prometheus"
+        },
+        "points": 22,
+        "min": 0.0349,
+        "max": 0.1529,
+        "last": 0.0349
+      }
+    ],
+    "panel_22a_container_mem_ws": [
+      {
+        "labels": {
+          "__name__": "container_memory_working_set_bytes",
+          "collector": "cadvisor",
+          "id": "/docker/3acc71cfb8cf696c9d643df63cb6562a19ce8f3829140d1bdef21716847252a5",
+          "image": "ghcr.io/google/cadvisor:latest",
+          "instance": "cadvisor:8080",
+          "job": "cadvisor",
+          "name": "rvce-cadvisor"
+        },
+        "points": 24,
+        "min": 20045824,
+        "max": 220332032,
+        "last": 219103232
+      },
+      {
+        "labels": {
+          "__name__": "container_memory_working_set_bytes",
+          "collector": "cadvisor",
+          "id": "/docker/6b9efa0e12a5c799dc763783ddd79a15229d8838e1c982aa5e80615beea66860",
+          "image": "prom/node-exporter:v1.8.1",
+          "instance": "cadvisor:8080",
+          "job": "cadvisor",
+          "name": "rvce-node-exporter"
+        },
+        "points": 24,
+        "min": 13123584,
+        "max": 14499840,
+        "last": 14061568
+      },
+      {
+        "labels": {
+          "__name__": "container_memory_working_set_bytes",
+          "collector": "cadvisor",
+          "id": "/docker/7797625255faf43d41d55b6c3dc38b98b41f782e0ae733e6cb243ec2e3ba5557",
+          "image": "grafana/grafana:11.0.0",
+          "instance": "cadvisor:8080",
+          "job": "cadvisor",
+          "name": "rvce-grafana"
+        },
+        "points": 24,
+        "min": 2035712,
+        "max": 71512064,
+        "last": 64102400
+      },
+      {
+        "labels": {
+          "__name__": "container_memory_working_set_bytes",
+          "collector": "cadvisor",
+          "id": "/docker/9a3af76164dfd68b108be2414fbb50ac43a8c573b4629c7da4b84794e5ae6a2f",
+          "image": "rvce-assistant:latest",
+          "instance": "cadvisor:8080",
+          "job": "cadvisor",
+          "name": "rvce-mlflow"
+        },
+        "points": 24,
+        "min": 1055346688,
+        "max": 1080455168,
+        "last": 1055526912
+      },
+      {
+        "labels": {
+          "__name__": "container_memory_working_set_bytes",
+          "collector": "cadvisor",
+          "id": "/docker/c35ca707b75ff93d3b483a0b7b2b95887f0be10ce61cf44b9e8d13e84ad88b2e",
+          "image": "prom/prometheus:v2.53.0",
+          "instance": "cadvisor:8080",
+          "job": "cadvisor",
+          "name": "rvce-prometheus"
+        },
+        "points": 24,
+        "min": 65794048,
+        "max": 75235328,
+        "last": 67002368
+      },
+      {
+        "labels": {
+          "__name__": "container_memory_working_set_bytes",
+          "collector": "cadvisor",
+          "id": "/docker/e8aa7a57430e06b9797a7cc143687adfefbce3abf3393b5f53115e6afeb36037",
+          "image": "rvce-assistant:latest",
+          "instance": "cadvisor:8080",
+          "job": "cadvisor",
+          "name": "rvce-backend"
+        },
+        "points": 24,
+        "min": 2313482240,
+        "max": 2441682944,
+        "last": 2441682944
+      }
+    ],
+    "panel_22b_container_mem_rss": [
+      {
+        "labels": {
+          "__name__": "container_memory_rss",
+          "collector": "cadvisor",
+          "id": "/docker/3acc71cfb8cf696c9d643df63cb6562a19ce8f3829140d1bdef21716847252a5",
+          "image": "ghcr.io/google/cadvisor:latest",
+          "instance": "cadvisor:8080",
+          "job": "cadvisor",
+          "name": "rvce-cadvisor"
+        },
+        "points": 24,
+        "min": 12926976,
+        "max": 19898368,
+        "last": 18673664
+      },
+      {
+        "labels": {
+          "__name__": "container_memory_rss",
+          "collector": "cadvisor",
+          "id": "/docker/6b9efa0e12a5c799dc763783ddd79a15229d8838e1c982aa5e80615beea66860",
+          "image": "prom/node-exporter:v1.8.1",
+          "instance": "cadvisor:8080",
+          "job": "cadvisor",
+          "name": "rvce-node-exporter"
+        },
+        "points": 24,
+        "min": 9072640,
+        "max": 10432512,
+        "last": 9994240
+      },
+      {
+        "labels": {
+          "__name__": "container_memory_rss",
+          "collector": "cadvisor",
+          "id": "/docker/7797625255faf43d41d55b6c3dc38b98b41f782e0ae733e6cb243ec2e3ba5557",
+          "image": "grafana/grafana:11.0.0",
+          "instance": "cadvisor:8080",
+          "job": "cadvisor",
+          "name": "rvce-grafana"
+        },
+        "points": 24,
+        "min": 475136,
+        "max": 59936768,
+        "last": 49938432
+      },
+      {
+        "labels": {
+          "__name__": "container_memory_rss",
+          "collector": "cadvisor",
+          "id": "/docker/9a3af76164dfd68b108be2414fbb50ac43a8c573b4629c7da4b84794e5ae6a2f",
+          "image": "rvce-assistant:latest",
+          "instance": "cadvisor:8080",
+          "job": "cadvisor",
+          "name": "rvce-mlflow"
+        },
+        "points": 24,
+        "min": 1020706816,
+        "max": 1044123648,
+        "last": 1020706816
+      },
+      {
+        "labels": {
+          "__name__": "container_memory_rss",
+          "collector": "cadvisor",
+          "id": "/docker/c35ca707b75ff93d3b483a0b7b2b95887f0be10ce61cf44b9e8d13e84ad88b2e",
+          "image": "prom/prometheus:v2.53.0",
+          "instance": "cadvisor:8080",
+          "job": "cadvisor",
+          "name": "rvce-prometheus"
+        },
+        "points": 24,
+        "min": 49696768,
+        "max": 59142144,
+        "last": 50679808
+      },
+      {
+        "labels": {
+          "__name__": "container_memory_rss",
+          "collector": "cadvisor",
+          "id": "/docker/e8aa7a57430e06b9797a7cc143687adfefbce3abf3393b5f53115e6afeb36037",
+          "image": "rvce-assistant:latest",
+          "instance": "cadvisor:8080",
+          "job": "cadvisor",
+          "name": "rvce-backend"
+        },
+        "points": 24,
+        "min": 2189897728,
+        "max": 2236764160,
+        "last": 2236764160
+      }
+    ],
+    "panel_22c_container_mem_limit": [
+      {
+        "labels": {
+          "__name__": "container_spec_memory_limit_bytes",
+          "collector": "cadvisor",
+          "id": "/docker/e8aa7a57430e06b9797a7cc143687adfefbce3abf3393b5f53115e6afeb36037",
+          "image": "rvce-assistant:latest",
+          "instance": "cadvisor:8080",
+          "job": "cadvisor",
+          "name": "rvce-backend"
+        },
+        "points": 24,
+        "min": 6442450944,
+        "max": 6442450944,
+        "last": 6442450944
+      }
+    ],
+    "panel_23a_container_net_rx": [
+      {
+        "labels": {
+          "interface": "eth0",
+          "name": "rvce-backend"
+        },
+        "points": 23,
+        "min": 47.1439,
+        "max": 4108.7654,
+        "last": 80.5817
+      },
+      {
+        "labels": {
+          "interface": "eth0",
+          "name": "rvce-cadvisor"
+        },
+        "points": 23,
+        "min": 13.6927,
+        "max": 92.688,
+        "last": 42.4341
+      },
+      {
+        "labels": {
+          "interface": "eth0",
+          "name": "rvce-grafana"
+        },
+        "points": 23,
+        "min": 4.8111,
+        "max": 159.8636,
+        "last": 6.5861
+      },
+      {
+        "labels": {
+          "interface": "eth0",
+          "name": "rvce-mlflow"
+        },
+        "points": 23,
+        "min": 0,
+        "max": 1.8157,
+        "last": 0
+      },
+      {
+        "labels": {
+          "interface": "eth0",
+          "name": "rvce-node-exporter"
+        },
+        "points": 23,
+        "min": 10.6106,
+        "max": 41.954,
+        "last": 35.09
+      },
+      {
+        "labels": {
+          "interface": "eth0",
+          "name": "rvce-prometheus"
+        },
+        "points": 23,
+        "min": 1889.982,
+        "max": 7686.9322,
+        "last": 3511.1297
+      }
+    ],
+    "panel_23b_container_net_tx": [
+      {
+        "labels": {
+          "interface": "eth0",
+          "name": "rvce-backend"
+        },
+        "points": 23,
+        "min": 1597.0829,
+        "max": 5142.2763,
+        "last": 2790.2453
+      },
+      {
+        "labels": {
+          "interface": "eth0",
+          "name": "rvce-cadvisor"
+        },
+        "points": 23,
+        "min": 206.7163,
+        "max": 5008.4884,
+        "last": 1170.6141
+      },
+      {
+        "labels": {
+          "interface": "eth0",
+          "name": "rvce-grafana"
+        },
+        "points": 23,
+        "min": 3.3817,
+        "max": 36.0152,
+        "last": 7.1027
+      },
+      {
+        "labels": {
+          "interface": "eth0",
+          "name": "rvce-mlflow"
+        },
+        "points": 23,
+        "min": 0,
+        "max": 0,
+        "last": 0
+      },
+      {
+        "labels": {
+          "interface": "eth0",
+          "name": "rvce-node-exporter"
+        },
+        "points": 23,
+        "min": 236.523,
+        "max": 983.1232,
+        "last": 833.2568
+      },
+      {
+        "labels": {
+          "interface": "eth0",
+          "name": "rvce-prometheus"
+        },
+        "points": 23,
+        "min": 49.7718,
+        "max": 249.7153,
+        "last": 129.0763
+      }
+    ],
+    "sanity_section_F_drift_obs": [
+      {
+        "labels": {},
+        "points": 1,
+        "min": 126,
+        "max": 126,
+        "last": 126
+      }
+    ],
+    "sanity_section_F_drift_events": [
+      {
+        "labels": {},
+        "points": 1,
+        "min": 4,
+        "max": 4,
+        "last": 4
+      }
+    ],
+    "sanity_section_L_dpdp_chain": [
+      {
+        "labels": {
+          "__name__": "dpdp_audit_chain_intact",
+          "application": "rvce-campus-assistant",
+          "environment": "production",
+          "instance": "rvce-backend:8000",
+          "job": "rvce-backend"
+        },
+        "points": 1,
+        "min": 1,
+        "max": 1,
+        "last": 1
+      }
+    ]
+  }
+}

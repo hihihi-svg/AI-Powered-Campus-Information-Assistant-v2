@@ -309,6 +309,24 @@ class LLMAnswerGenerator:
             if lres.get("status") == "success":
                 return lres["text"], lres
 
+            try:
+                from src.monitoring.metrics import (
+                    LLM_TIMEOUT_ERRORS_TOTAL,
+                    RAG_GENERATION_ERRORS_TOTAL,
+                    RAG_PIPELINE_ERRORS_TOTAL,
+                )
+                lstatus = str(lres.get("status", "error")).lower()
+                lerr = str(lres.get("error_message", "")).lower()
+                if "timeout" in lstatus or "timed out" in lerr or "timeout" in lerr:
+                    LLM_TIMEOUT_ERRORS_TOTAL.labels(provider="llama_cpp").inc()
+                    RAG_GENERATION_ERRORS_TOTAL.labels(error_type="llm_timeout").inc()
+                    RAG_PIPELINE_ERRORS_TOTAL.labels(stage="generation", error_type="llm_timeout").inc()
+                else:
+                    RAG_GENERATION_ERRORS_TOTAL.labels(error_type="generation_error").inc()
+                    RAG_PIPELINE_ERRORS_TOTAL.labels(stage="generation", error_type="generation_error").inc()
+            except Exception:
+                pass
+
             if not self.allow_fallback:
                 raise RuntimeError(
                     f"llama.cpp generation failed: {lres.get('error_message', 'Unknown error')} "
@@ -330,6 +348,23 @@ class LLMAnswerGenerator:
             hf_res = self._call_huggingface_router(system_prompt, user_prompt)
             if hf_res.get("status") == "success":
                 return hf_res["text"], hf_res
+
+            try:
+                from src.monitoring.metrics import (
+                    LLM_TIMEOUT_ERRORS_TOTAL,
+                    RAG_GENERATION_ERRORS_TOTAL,
+                    RAG_PIPELINE_ERRORS_TOTAL,
+                )
+                herr = str(hf_res.get("error_message", "")).lower()
+                if "timeout" in herr or "timed out" in herr:
+                    LLM_TIMEOUT_ERRORS_TOTAL.labels(provider="huggingface").inc()
+                    RAG_GENERATION_ERRORS_TOTAL.labels(error_type="llm_timeout").inc()
+                    RAG_PIPELINE_ERRORS_TOTAL.labels(stage="generation", error_type="llm_timeout").inc()
+                else:
+                    RAG_GENERATION_ERRORS_TOTAL.labels(error_type="generation_error").inc()
+                    RAG_PIPELINE_ERRORS_TOTAL.labels(stage="generation", error_type="generation_error").inc()
+            except Exception:
+                pass
 
             if not self.allow_fallback:
                 raise RuntimeError(
@@ -425,6 +460,7 @@ class LLMAnswerGenerator:
                 dropped_duplicates=dropped_count,
                 duration=t_ctx,
                 success=True,
+                start_time=t0_ctx,
             )
 
         if not normalized_chunks or not context_text.strip():
@@ -486,18 +522,22 @@ class LLMAnswerGenerator:
         t0_gen = time.time()
         raw_response, call_meta = self._call_llm(RAG_SYSTEM_PROMPT, user_prompt)
         t_gen = time.time() - t0_gen
-        gen_tokens = len(raw_response.split()) * 4 // 3 if raw_response else 0
+        gen_tokens = call_meta.get("completion_tokens") or (len(raw_response.split()) * 4 // 3 if raw_response else 0)
+        prompt_tokens = call_meta.get("prompt_tokens")
+        actual_model = str(call_meta.get("model_name") or call_meta.get("model") or self.model_name)
         if tracer:
             tracer.trace_llm_generation(
-                model_id=str(call_meta.get("model", self.model_name)),
+                model_id=actual_model,
                 provider=str(call_meta.get("provider", self.effective_provider)),
                 temperature=self.temperature or 0.1,
                 max_tokens=self.max_tokens or 512,
                 duration=t_gen,
                 token_count=gen_tokens,
+                prompt_tokens=prompt_tokens,
                 stop_reason=call_meta.get("stop_reason"),
                 fallback_used=call_meta.get("fallback_used", False),
                 success=call_meta.get("status") in ("success", "fallback"),
+                start_time=t0_gen,
             )
 
         # 3. Citation Verification (Span 8)
@@ -523,6 +563,7 @@ class LLMAnswerGenerator:
                 duration=t_cite,
                 precision=val.get("precision"),
                 success=True,
+                start_time=t0_cite,
             )
 
         return {

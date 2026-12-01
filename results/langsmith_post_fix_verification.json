@@ -1,0 +1,809 @@
+{
+  "started_utc": "2026-12-01T06:31:39.700767+00:00",
+  "completed_utc": "2026-12-01T06:39:25.880749+00:00",
+  "queries": [
+    {
+      "client_request_id": "LS-VERIFY-001",
+      "echoed_request_id": "LS-VERIFY-001",
+      "returned_trace_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+      "query": "What is the official postal address of RV College of Engineering?",
+      "start_utc": "2026-12-01T06:31:39.700955+00:00",
+      "end_utc": "2026-12-01T06:35:42.649066+00:00",
+      "elapsed_seconds": 242.953,
+      "http_status": 200,
+      "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "provider": "llama_cpp",
+      "retrieved_chunk_count": 3,
+      "retrieval_latency_seconds": 0.3677,
+      "generation_latency_seconds": 241.7183,
+      "latency_seconds": 242.102
+    },
+    {
+      "client_request_id": "LS-VERIFY-002",
+      "echoed_request_id": "LS-VERIFY-002",
+      "returned_trace_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+      "query": "When was the Department of Computer Science and Engineering established at RVCE?",
+      "start_utc": "2026-12-01T06:35:42.658369+00:00",
+      "end_utc": "2026-12-01T06:37:54.755852+00:00",
+      "elapsed_seconds": 132.098,
+      "http_status": 200,
+      "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "provider": "llama_cpp",
+      "retrieved_chunk_count": 3,
+      "retrieval_latency_seconds": 38.241,
+      "generation_latency_seconds": 93.3281,
+      "latency_seconds": 131.578
+    },
+    {
+      "client_request_id": "LS-VERIFY-003",
+      "echoed_request_id": "LS-VERIFY-003",
+      "returned_trace_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+      "query": "What is the name of the RVCE campus food court and its seating capacity?",
+      "start_utc": "2026-12-01T06:37:54.756633+00:00",
+      "end_utc": "2026-12-01T06:39:03.528021+00:00",
+      "elapsed_seconds": 68.772,
+      "http_status": 200,
+      "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "provider": "llama_cpp",
+      "retrieved_chunk_count": 3,
+      "retrieval_latency_seconds": 0.8685,
+      "generation_latency_seconds": 67.3837,
+      "latency_seconds": 68.254
+    }
+  ],
+  "metrics_before": {},
+  "metrics_after": {
+    "http_requests_total{endpoint=\"/query\",method=\"POST\",status=\"200\"}": 3.0,
+    "rag_queries_total{status=\"success\"}": 3.0,
+    "rag_retrieval_duration_seconds_count{stage=\"dense\"}": 3.0,
+    "rag_retrieval_duration_seconds_count{stage=\"bm25\"}": 3.0,
+    "rag_retrieval_duration_seconds_count{stage=\"exact_entity\"}": 3.0,
+    "rag_retrieval_duration_seconds_count{stage=\"rrf\"}": 3.0,
+    "rag_retrieval_duration_seconds_count{stage=\"context_assembly\"}": 3.0,
+    "llm_generation_duration_seconds_count{model=\"qwen2.5-1.5b-instruct-q4_k_m.gguf\",provider=\"llama_cpp\"}": 3.0
+  },
+  "langsmith": {
+    "project": "rvce-campus-assistant",
+    "endpoint": "https://api.smith.langchain.com",
+    "expected_trace_ids": [
+      "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+      "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+      "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca"
+    ],
+    "found_root_traces": 3,
+    "traces": [
+      {
+        "trace_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+        "matches_header_trace_id": true,
+        "name": "RAG Query",
+        "run_type": "chain",
+        "status": "success",
+        "start_time": "2026-12-01T06:31:39.724190+00:00",
+        "end_time": "2026-12-01T06:35:41.827735+00:00",
+        "computed_latency_seconds": 242.1035,
+        "inputs": {
+          "query_category": "langsmith_verification",
+          "query_id": "LS-VERIFY-001",
+          "retrieval_config": {
+            "alpha": 0.5,
+            "top_k": 3
+          }
+        },
+        "outputs": {
+          "is_grounded": false,
+          "query_id": "LS-VERIFY-001",
+          "retrieved_chunk_count": 3,
+          "status": "success",
+          "status_code": 200,
+          "total_execution_seconds": 242.1035
+        },
+        "error": null,
+        "child_count": 8,
+        "children": [
+          {
+            "id": "01a2304d-43db-7c1c-8077-730e355b400b",
+            "trace_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_run_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "Dense Retrieval",
+            "run_type": "retriever",
+            "status": "success",
+            "start_time": "2026-12-01T06:31:39.739981+00:00",
+            "end_time": "2026-12-01T06:31:39.917636+00:00",
+            "computed_latency_seconds": 0.1777,
+            "inputs": {
+              "collection_name": "rvce_campus_knowledge",
+              "top_k": 6
+            },
+            "outputs": {
+              "collection_name": "rvce_campus_knowledge",
+              "duration_seconds": 0.1777,
+              "retrieved_chunk_count": 6,
+              "score_range": {
+                "max": 0.8151194202032773,
+                "min": 0.7590036226782758
+              },
+              "success": true,
+              "top_k": 6
+            },
+            "error": null
+          },
+          {
+            "id": "01a2304d-43db-7dc2-87ec-a3c628782344",
+            "trace_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_run_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "Embedding",
+            "run_type": "embedding",
+            "status": "success",
+            "start_time": "2026-12-01T06:31:39.739982+00:00",
+            "end_time": "2026-12-01T06:31:39.860545+00:00",
+            "computed_latency_seconds": 0.1206,
+            "inputs": {
+              "model_name": "BAAI/bge-small-en-v1.5"
+            },
+            "outputs": {
+              "cache_hit": true,
+              "duration_seconds": 0.1206,
+              "embedding_dimensions": 384,
+              "model_name": "BAAI/bge-small-en-v1.5",
+              "success": true
+            },
+            "error": null
+          },
+          {
+            "id": "01a2304d-448e-7b3b-a08c-6cbca73a1a82",
+            "trace_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_run_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "BM25 Retrieval",
+            "run_type": "retriever",
+            "status": "success",
+            "start_time": "2026-12-01T06:31:39.918824+00:00",
+            "end_time": "2026-12-01T06:31:40.104278+00:00",
+            "computed_latency_seconds": 0.1855,
+            "inputs": {
+              "top_k": 6
+            },
+            "outputs": {
+              "candidate_count": 6,
+              "duration_seconds": 0.1855,
+              "success": true,
+              "top_k": 6
+            },
+            "error": null
+          },
+          {
+            "id": "01a2304d-4549-702e-a1eb-599f3e2cecc7",
+            "trace_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_run_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "Exact Entity Matching",
+            "run_type": "tool",
+            "status": "success",
+            "start_time": "2026-12-01T06:31:40.105245+00:00",
+            "end_time": "2026-12-01T06:31:40.106093+00:00",
+            "computed_latency_seconds": 0.0008,
+            "inputs": {
+              "detected_types": []
+            },
+            "outputs": {
+              "detected_types": [],
+              "duration_seconds": 0.0008,
+              "matched_entities_count": 0,
+              "success": true
+            },
+            "error": null
+          },
+          {
+            "id": "01a2304d-454a-7608-9e63-1d038de903f2",
+            "trace_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_run_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "RRF Fusion",
+            "run_type": "tool",
+            "status": "success",
+            "start_time": "2026-12-01T06:31:40.106975+00:00",
+            "end_time": "2026-12-01T06:31:40.107079+00:00",
+            "computed_latency_seconds": 0.0001,
+            "inputs": {
+              "k_const": 60,
+              "weights": [
+                1.0,
+                1.0,
+                0.5
+              ]
+            },
+            "outputs": {
+              "candidates_before_fusion": 12,
+              "duration_seconds": 0.0001,
+              "k_const": 60,
+              "results_after_fusion": 12,
+              "success": true,
+              "weights": [
+                1.0,
+                1.0,
+                0.5
+              ]
+            },
+            "error": null
+          },
+          {
+            "id": "01a2304d-454b-72c8-b452-44cf4a5c2f7c",
+            "trace_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_run_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "Context Assembly",
+            "run_type": "tool",
+            "status": "success",
+            "start_time": "2026-12-01T06:31:40.107650+00:00",
+            "end_time": "2026-12-01T06:31:40.110500+00:00",
+            "computed_latency_seconds": 0.0029,
+            "inputs": {
+              "doc_count": 3
+            },
+            "outputs": {
+              "chunks_selected": 3,
+              "documents_selected": 3,
+              "duplicate_passages_removed": 0,
+              "duration_seconds": 0.0029,
+              "estimated_context_tokens": 541,
+              "success": true
+            },
+            "error": null
+          },
+          {
+            "id": "01a2304d-454f-77e4-a7a1-2c3b71b19a75",
+            "trace_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_run_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "LLM Generation",
+            "run_type": "llm",
+            "status": "success",
+            "start_time": "2026-12-01T06:31:40.111623+00:00",
+            "end_time": "2026-12-01T06:35:41.715845+00:00",
+            "computed_latency_seconds": 241.6042,
+            "inputs": {
+              "max_tokens": 512,
+              "model_id": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+              "provider": "llama_cpp",
+              "temperature": 0.1
+            },
+            "outputs": {
+              "duration_seconds": 241.6042,
+              "fallback_used": false,
+              "generated_token_count": 60,
+              "model_id": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+              "prompt_token_count": 1469,
+              "provider": "llama_cpp",
+              "stop_reason": null,
+              "success": true
+            },
+            "error": null
+          },
+          {
+            "id": "01a23050-f563-794b-a4cc-79bb65da7d6f",
+            "trace_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_run_id": "01a2304d-43cc-7036-b8c5-84b5b4b004ee",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "Citation Verification",
+            "run_type": "tool",
+            "status": "success",
+            "start_time": "2026-12-01T06:35:41.795591+00:00",
+            "end_time": "2026-12-01T06:35:41.821864+00:00",
+            "computed_latency_seconds": 0.0263,
+            "inputs": {
+              "total_citations": 0
+            },
+            "outputs": {
+              "citation_precision": null,
+              "duration_seconds": 0.0263,
+              "invalid_citations": 0,
+              "is_grounded": false,
+              "success": true,
+              "total_citations": 0,
+              "valid_citations": 0
+            },
+            "error": null
+          }
+        ]
+      },
+      {
+        "trace_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+        "matches_header_trace_id": true,
+        "name": "RAG Query",
+        "run_type": "chain",
+        "status": "success",
+        "start_time": "2026-12-01T06:35:42.789559+00:00",
+        "end_time": "2026-12-01T06:37:54.367290+00:00",
+        "computed_latency_seconds": 131.5777,
+        "inputs": {
+          "query_category": "langsmith_verification",
+          "query_id": "LS-VERIFY-002",
+          "retrieval_config": {
+            "alpha": 0.5,
+            "top_k": 3
+          }
+        },
+        "outputs": {
+          "is_grounded": false,
+          "query_id": "LS-VERIFY-002",
+          "retrieved_chunk_count": 3,
+          "status": "success",
+          "status_code": 200,
+          "total_execution_seconds": 131.5777
+        },
+        "error": null,
+        "child_count": 8,
+        "children": [
+          {
+            "id": "01a23050-f94e-7b05-8d94-b82295848810",
+            "trace_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_run_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "Dense Retrieval",
+            "run_type": "retriever",
+            "status": "success",
+            "start_time": "2026-12-01T06:35:42.798627+00:00",
+            "end_time": "2026-12-01T06:35:48.264277+00:00",
+            "computed_latency_seconds": 5.4657,
+            "inputs": {
+              "collection_name": "rvce_campus_knowledge",
+              "top_k": 6
+            },
+            "outputs": {
+              "collection_name": "rvce_campus_knowledge",
+              "duration_seconds": 5.4657,
+              "retrieved_chunk_count": 6,
+              "score_range": {
+                "max": 0.8414713059957756,
+                "min": 0.7657401027978641
+              },
+              "success": true,
+              "top_k": 6
+            },
+            "error": null
+          },
+          {
+            "id": "01a23050-f94e-7e31-a68c-3a448bb029a1",
+            "trace_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_run_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "Embedding",
+            "run_type": "embedding",
+            "status": "success",
+            "start_time": "2026-12-01T06:35:42.798629+00:00",
+            "end_time": "2026-12-01T06:35:47.075066+00:00",
+            "computed_latency_seconds": 4.2764,
+            "inputs": {
+              "model_name": "BAAI/bge-small-en-v1.5"
+            },
+            "outputs": {
+              "cache_hit": false,
+              "duration_seconds": 4.2764,
+              "embedding_dimensions": 384,
+              "model_name": "BAAI/bge-small-en-v1.5",
+              "success": true
+            },
+            "error": null
+          },
+          {
+            "id": "01a23051-0eab-7e2f-beb4-d8a52d2ccf59",
+            "trace_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_run_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "BM25 Retrieval",
+            "run_type": "retriever",
+            "status": "success",
+            "start_time": "2026-12-01T06:35:48.267330+00:00",
+            "end_time": "2026-12-01T06:36:21.009470+00:00",
+            "computed_latency_seconds": 32.7421,
+            "inputs": {
+              "top_k": 6
+            },
+            "outputs": {
+              "candidate_count": 6,
+              "duration_seconds": 32.7421,
+              "success": true,
+              "top_k": 6
+            },
+            "error": null
+          },
+          {
+            "id": "01a23051-8ea4-7b81-8de9-02df84cc0fb0",
+            "trace_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_run_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "Exact Entity Matching",
+            "run_type": "tool",
+            "status": "success",
+            "start_time": "2026-12-01T06:36:21.028970+00:00",
+            "end_time": "2026-12-01T06:36:21.029344+00:00",
+            "computed_latency_seconds": 0.0004,
+            "inputs": {
+              "detected_types": []
+            },
+            "outputs": {
+              "detected_types": [],
+              "duration_seconds": 0.0004,
+              "matched_entities_count": 0,
+              "success": true
+            },
+            "error": null
+          },
+          {
+            "id": "01a23051-8ea8-7b7e-94f3-a59b672fea74",
+            "trace_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_run_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "RRF Fusion",
+            "run_type": "tool",
+            "status": "success",
+            "start_time": "2026-12-01T06:36:21.032440+00:00",
+            "end_time": "2026-12-01T06:36:21.032639+00:00",
+            "computed_latency_seconds": 0.0002,
+            "inputs": {
+              "k_const": 60,
+              "weights": [
+                1.0,
+                1.0,
+                0.5
+              ]
+            },
+            "outputs": {
+              "candidates_before_fusion": 12,
+              "duration_seconds": 0.0002,
+              "k_const": 60,
+              "results_after_fusion": 11,
+              "success": true,
+              "weights": [
+                1.0,
+                1.0,
+                0.5
+              ]
+            },
+            "error": null
+          },
+          {
+            "id": "01a23051-8eaf-7691-a202-b923d78adf80",
+            "trace_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_run_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "Context Assembly",
+            "run_type": "tool",
+            "status": "success",
+            "start_time": "2026-12-01T06:36:21.039081+00:00",
+            "end_time": "2026-12-01T06:36:21.043682+00:00",
+            "computed_latency_seconds": 0.0046,
+            "inputs": {
+              "doc_count": 3
+            },
+            "outputs": {
+              "chunks_selected": 3,
+              "documents_selected": 3,
+              "duplicate_passages_removed": 0,
+              "duration_seconds": 0.0046,
+              "estimated_context_tokens": 718,
+              "success": true
+            },
+            "error": null
+          },
+          {
+            "id": "01a23051-8eb6-74ce-8fa5-a45b91ee1d27",
+            "trace_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_run_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "LLM Generation",
+            "run_type": "llm",
+            "status": "success",
+            "start_time": "2026-12-01T06:36:21.046276+00:00",
+            "end_time": "2026-12-01T06:37:54.355011+00:00",
+            "computed_latency_seconds": 93.3087,
+            "inputs": {
+              "max_tokens": 512,
+              "model_id": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+              "provider": "llama_cpp",
+              "temperature": 0.1
+            },
+            "outputs": {
+              "duration_seconds": 93.3087,
+              "fallback_used": false,
+              "generated_token_count": 51,
+              "model_id": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+              "prompt_token_count": 1428,
+              "provider": "llama_cpp",
+              "stop_reason": null,
+              "success": true
+            },
+            "error": null
+          },
+          {
+            "id": "01a23052-fb36-7b04-9013-298d7eb25214",
+            "trace_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_run_id": "01a23050-f945-7dd5-9cd4-5a323bb4e342",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "Citation Verification",
+            "run_type": "tool",
+            "status": "success",
+            "start_time": "2026-12-01T06:37:54.358303+00:00",
+            "end_time": "2026-12-01T06:37:54.365559+00:00",
+            "computed_latency_seconds": 0.0073,
+            "inputs": {
+              "total_citations": 0
+            },
+            "outputs": {
+              "citation_precision": null,
+              "duration_seconds": 0.0073,
+              "invalid_citations": 0,
+              "is_grounded": false,
+              "success": true,
+              "total_citations": 0,
+              "valid_citations": 0
+            },
+            "error": null
+          }
+        ]
+      },
+      {
+        "trace_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+        "matches_header_trace_id": true,
+        "name": "RAG Query",
+        "run_type": "chain",
+        "status": "success",
+        "start_time": "2026-12-01T06:37:54.769281+00:00",
+        "end_time": "2026-12-01T06:39:03.023358+00:00",
+        "computed_latency_seconds": 68.2541,
+        "inputs": {
+          "query_category": "langsmith_verification",
+          "query_id": "LS-VERIFY-003",
+          "retrieval_config": {
+            "alpha": 0.5,
+            "top_k": 3
+          }
+        },
+        "outputs": {
+          "is_grounded": false,
+          "query_id": "LS-VERIFY-003",
+          "retrieved_chunk_count": 3,
+          "status": "success",
+          "status_code": 200,
+          "total_execution_seconds": 68.2541
+        },
+        "error": null,
+        "child_count": 8,
+        "children": [
+          {
+            "id": "01a23052-fcd3-78a4-a3d6-f3b967444cdd",
+            "trace_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_run_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "Dense Retrieval",
+            "run_type": "retriever",
+            "status": "success",
+            "start_time": "2026-12-01T06:37:54.771089+00:00",
+            "end_time": "2026-12-01T06:37:55.186479+00:00",
+            "computed_latency_seconds": 0.4154,
+            "inputs": {
+              "collection_name": "rvce_campus_knowledge",
+              "top_k": 6
+            },
+            "outputs": {
+              "collection_name": "rvce_campus_knowledge",
+              "duration_seconds": 0.4154,
+              "retrieved_chunk_count": 6,
+              "score_range": {
+                "max": 0.8574824768736719,
+                "min": 0.6733232789775125
+              },
+              "success": true,
+              "top_k": 6
+            },
+            "error": null
+          },
+          {
+            "id": "01a23052-fcd3-7d0d-93e0-5132a9273508",
+            "trace_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_run_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "Embedding",
+            "run_type": "embedding",
+            "status": "success",
+            "start_time": "2026-12-01T06:37:54.771090+00:00",
+            "end_time": "2026-12-01T06:37:55.118998+00:00",
+            "computed_latency_seconds": 0.3479,
+            "inputs": {
+              "model_name": "BAAI/bge-small-en-v1.5"
+            },
+            "outputs": {
+              "cache_hit": false,
+              "duration_seconds": 0.3479,
+              "embedding_dimensions": 384,
+              "model_name": "BAAI/bge-small-en-v1.5",
+              "success": true
+            },
+            "error": null
+          },
+          {
+            "id": "01a23052-fe73-7c1f-84fd-9d2967ea6b20",
+            "trace_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_run_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "BM25 Retrieval",
+            "run_type": "retriever",
+            "status": "success",
+            "start_time": "2026-12-01T06:37:55.187269+00:00",
+            "end_time": "2026-12-01T06:37:55.634641+00:00",
+            "computed_latency_seconds": 0.4474,
+            "inputs": {
+              "top_k": 6
+            },
+            "outputs": {
+              "candidate_count": 6,
+              "duration_seconds": 0.4474,
+              "success": true,
+              "top_k": 6
+            },
+            "error": null
+          },
+          {
+            "id": "01a23053-0035-75a2-b5b7-9075debeee40",
+            "trace_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_run_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "Exact Entity Matching",
+            "run_type": "tool",
+            "status": "success",
+            "start_time": "2026-12-01T06:37:55.637142+00:00",
+            "end_time": "2026-12-01T06:37:55.637240+00:00",
+            "computed_latency_seconds": 0.0001,
+            "inputs": {
+              "detected_types": []
+            },
+            "outputs": {
+              "detected_types": [],
+              "duration_seconds": 0.0001,
+              "matched_entities_count": 0,
+              "success": true
+            },
+            "error": null
+          },
+          {
+            "id": "01a23053-0036-772f-be75-58ffb33bc9f9",
+            "trace_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_run_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "RRF Fusion",
+            "run_type": "tool",
+            "status": "success",
+            "start_time": "2026-12-01T06:37:55.638061+00:00",
+            "end_time": "2026-12-01T06:37:55.638158+00:00",
+            "computed_latency_seconds": 0.0001,
+            "inputs": {
+              "k_const": 60,
+              "weights": [
+                1.0,
+                1.0,
+                0.5
+              ]
+            },
+            "outputs": {
+              "candidates_before_fusion": 12,
+              "duration_seconds": 0.0001,
+              "k_const": 60,
+              "results_after_fusion": 11,
+              "success": true,
+              "weights": [
+                1.0,
+                1.0,
+                0.5
+              ]
+            },
+            "error": null
+          },
+          {
+            "id": "01a23053-0037-7255-ae17-c6311cee8147",
+            "trace_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_run_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "Context Assembly",
+            "run_type": "tool",
+            "status": "success",
+            "start_time": "2026-12-01T06:37:55.639595+00:00",
+            "end_time": "2026-12-01T06:37:55.641542+00:00",
+            "computed_latency_seconds": 0.0019,
+            "inputs": {
+              "doc_count": 3
+            },
+            "outputs": {
+              "chunks_selected": 3,
+              "documents_selected": 3,
+              "duplicate_passages_removed": 0,
+              "duration_seconds": 0.0019,
+              "estimated_context_tokens": 606,
+              "success": true
+            },
+            "error": null
+          },
+          {
+            "id": "01a23053-003d-7297-9278-f9d62227c3ef",
+            "trace_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_run_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "LLM Generation",
+            "run_type": "llm",
+            "status": "success",
+            "start_time": "2026-12-01T06:37:55.645410+00:00",
+            "end_time": "2026-12-01T06:39:03.013900+00:00",
+            "computed_latency_seconds": 67.3685,
+            "inputs": {
+              "max_tokens": 512,
+              "model_id": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+              "provider": "llama_cpp",
+              "temperature": 0.1
+            },
+            "outputs": {
+              "duration_seconds": 67.3685,
+              "fallback_used": false,
+              "generated_token_count": 32,
+              "model_id": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+              "prompt_token_count": 1401,
+              "provider": "llama_cpp",
+              "stop_reason": null,
+              "success": true
+            },
+            "error": null
+          },
+          {
+            "id": "01a23054-0768-7274-a377-e4d65ca6c7a6",
+            "trace_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_run_id": "01a23052-fcd1-7fc8-9fc8-1139fd4e72ca",
+            "parent_matches_root": true,
+            "trace_matches_root": true,
+            "name": "Citation Verification",
+            "run_type": "tool",
+            "status": "success",
+            "start_time": "2026-12-01T06:39:03.016358+00:00",
+            "end_time": "2026-12-01T06:39:03.020735+00:00",
+            "computed_latency_seconds": 0.0044,
+            "inputs": {
+              "total_citations": 0
+            },
+            "outputs": {
+              "citation_precision": null,
+              "duration_seconds": 0.0044,
+              "invalid_citations": 0,
+              "is_grounded": false,
+              "success": true,
+              "total_citations": 0,
+              "valid_citations": 0
+            },
+            "error": null
+          }
+        ]
+      }
+    ]
+  }
+}

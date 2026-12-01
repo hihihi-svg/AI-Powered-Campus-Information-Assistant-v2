@@ -48,6 +48,50 @@ class RiverDriftMonitor:
 
         self._init_detectors()
         self._load_persisted_state()
+        self._prime_prometheus_series()
+
+    def _prime_prometheus_series(self) -> None:
+        """Initializes bounded zero-valued Prometheus series so Grafana never shows 'No data'."""
+        if self.environment == "test":
+            return
+        try:
+            from src.monitoring.metrics import (
+                RAG_DRIFT_DETECTED_TOTAL,
+                RAG_DRIFT_DETECTOR_ERRORS_TOTAL,
+                RAG_DRIFT_DETECTOR_STATUS,
+                RAG_DRIFT_FEATURE_VALUE,
+                RAG_DRIFT_LAST_DETECTION_OBSERVATION,
+                RAG_DRIFT_LAST_DETECTION_TIMESTAMP,
+                RAG_DRIFT_OBSERVATIONS_TOTAL,
+                RAG_DRIFT_QUERIES_OBSERVED_TOTAL,
+            )
+            RAG_DRIFT_QUERIES_OBSERVED_TOTAL.labels(environment=self.environment).inc(0)
+            for det_name in ("ADWIN", "KSWIN"):
+                RAG_DRIFT_DETECTOR_ERRORS_TOTAL.labels(detector=det_name).inc(0)
+            for feature_name, det_type in self.detector_types.items():
+                stats = self.feature_stats[feature_name]
+                status_val = 0.0 if stats.get("status") == "drift_detected" else 1.0
+                RAG_DRIFT_DETECTOR_STATUS.labels(detector=det_type, feature=feature_name).set(status_val)
+                if stats.get("observations", 0) > 0:
+                    RAG_DRIFT_FEATURE_VALUE.labels(feature=feature_name).set(float(stats.get("last_value", 0.0)))
+                RAG_DRIFT_OBSERVATIONS_TOTAL.labels(
+                    detector=det_type, feature=feature_name, environment=self.environment
+                ).inc(0)
+                RAG_DRIFT_DETECTED_TOTAL.labels(
+                    detector=det_type, feature=feature_name, environment=self.environment
+                ).inc(0)
+                last_ts = stats.get("last_drift_timestamp")
+                if last_ts is not None and float(last_ts) > 0:
+                    RAG_DRIFT_LAST_DETECTION_TIMESTAMP.labels(
+                        detector=det_type, feature=feature_name
+                    ).set(float(last_ts))
+                last_obs = stats.get("last_drift_observation")
+                if last_obs is not None and int(last_obs) > 0:
+                    RAG_DRIFT_LAST_DETECTION_OBSERVATION.labels(
+                        detector=det_type, feature=feature_name
+                    ).set(float(last_obs))
+        except Exception as exc:
+            logger.debug("Prometheus series priming skipped: %s", exc)
 
     def _init_detectors(self) -> None:
         """Initializes calibrated ADWIN and KSWIN detectors for each monitored feature."""
@@ -69,6 +113,7 @@ class RiverDriftMonitor:
                 "drift_count": 0,
                 "last_value": 0.0,
                 "last_drift_timestamp": None,
+                "last_drift_observation": None,
                 "status": "nominal",
             }
 
@@ -92,6 +137,7 @@ class RiverDriftMonitor:
                 "drift_count": 0,
                 "last_value": 0.0,
                 "last_drift_timestamp": None,
+                "last_drift_observation": None,
                 "status": "nominal",
             }
 
@@ -105,6 +151,7 @@ class RiverDriftMonitor:
                     self.feature_stats[feature]["drift_count"] = stats.get("drift_count", 0)
                     self.feature_stats[feature]["last_value"] = stats.get("last_value", 0.0)
                     self.feature_stats[feature]["last_drift_timestamp"] = stats.get("last_drift_timestamp")
+                    self.feature_stats[feature]["last_drift_observation"] = stats.get("last_drift_observation")
             logger.info("Restored drift detector stats for %d features", len(state["feature_stats"]))
 
     def observe(
@@ -112,6 +159,7 @@ class RiverDriftMonitor:
         features: Dict[str, float],
         is_simulated: bool = False,
         experiment_id: Optional[str] = None,
+        phase: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         """
         Ingests an observation vector, updates River detectors, and flags statistical drift.
@@ -119,8 +167,10 @@ class RiverDriftMonitor:
         """
         detected_events = []
         now = time.time()
+        env_label = "simulated" if is_simulated else self.environment
 
         with self._lock:
+            self._record_prometheus_query_observation(env_label)
             for feature_name, value in features.items():
                 if feature_name not in self.detectors:
                     continue
@@ -134,16 +184,17 @@ class RiverDriftMonitor:
                     stats["observations"] += 1
                     stats["last_value"] = num_val
 
-                    # Update River online detector
+                    # Update River online detector (River 0.27+ updates in-place and sets drift_detected)
                     detector.update(num_val)
 
                     # Update Prometheus metrics
-                    self._record_prometheus_observation(feature_name, detector_type, num_val)
+                    self._record_prometheus_observation(feature_name, detector_type, num_val, env_label)
 
                     # Check for statistical drift
                     if detector.drift_detected:
                         stats["drift_count"] += 1
                         stats["last_drift_timestamp"] = now
+                        stats["last_drift_observation"] = stats["observations"]
                         stats["status"] = "drift_detected"
 
                         event = {
@@ -154,6 +205,7 @@ class RiverDriftMonitor:
                             "observation_number": stats["observations"],
                             "is_simulated": is_simulated,
                             "experiment_id": experiment_id or ("sim" if is_simulated else "live"),
+                            "phase": phase or ("simulated" if is_simulated else "live"),
                             "config": self.detector_configs[feature_name],
                         }
                         detected_events.append(event)
@@ -164,16 +216,19 @@ class RiverDriftMonitor:
                         # Persist event
                         self.persistence.record_event(event)
 
-                        # Update Prometheus drift counter
-                        self._record_prometheus_drift(feature_name, detector_type, now)
+                        # Update Prometheus drift counter & gauges
+                        self._record_prometheus_drift(
+                            feature_name, detector_type, now, env_label, obs_number=stats["observations"]
+                        )
 
                         logger.warning(
-                            "Drift declared by %s on '%s' (val=%.3f, obs=%d, simulated=%s)",
+                            "Drift declared by %s on '%s' (val=%.3f, obs=%d, simulated=%s, exp=%s)",
                             detector_type,
                             feature_name,
                             num_val,
                             stats["observations"],
                             is_simulated,
+                            event["experiment_id"],
                         )
                     else:
                         stats["status"] = "nominal"
@@ -183,7 +238,7 @@ class RiverDriftMonitor:
                     logger.error("Error updating %s on '%s': %s", detector_type, feature_name, e)
                     self._record_prometheus_error(detector_type)
 
-            # Periodically persist rolling state (every 5 observations or on drift)
+            # Periodically persist rolling state (every 10 feature updates or on drift)
             total_obs = sum(s["observations"] for s in self.feature_stats.values())
             if detected_events or (total_obs % 10 == 0):
                 self._save_state()
@@ -213,6 +268,7 @@ class RiverDriftMonitor:
                     "drift_count": stats["drift_count"],
                     "last_value": stats["last_value"],
                     "last_drift_timestamp": stats["last_drift_timestamp"],
+                    "last_drift_observation": stats.get("last_drift_observation"),
                     "config": self.detector_configs[feat],
                     "window_size": getattr(det, "width", getattr(det, "window_size", None)),
                 }
@@ -245,13 +301,31 @@ class RiverDriftMonitor:
             self.drift_events_in_memory.clear()
             self._init_detectors()
             self.persistence.clear()
+            self._prime_prometheus_series()
             logger.info("River drift detectors have been reset to factory state.")
 
     # --------------------------------------------------------------------------
     # Prometheus Telemetry Integration (Lazy Binding)
     # --------------------------------------------------------------------------
 
-    def _record_prometheus_observation(self, feature: str, detector: str, value: float) -> None:
+    def _record_prometheus_query_observation(self, env_label: str) -> None:
+        if self.environment == "test":
+            return
+        try:
+            from src.monitoring.metrics import RAG_DRIFT_QUERIES_OBSERVED_TOTAL
+            RAG_DRIFT_QUERIES_OBSERVED_TOTAL.labels(environment=env_label).inc()
+        except Exception:
+            pass
+
+    def _record_prometheus_observation(
+        self,
+        feature: str,
+        detector: str,
+        value: float,
+        env_label: Optional[str] = None,
+    ) -> None:
+        if self.environment == "test":
+            return
         try:
             from src.monitoring.metrics import (
                 RAG_DRIFT_FEATURE_VALUE,
@@ -260,28 +334,43 @@ class RiverDriftMonitor:
             RAG_DRIFT_OBSERVATIONS_TOTAL.labels(
                 detector=detector,
                 feature=feature,
-                environment=self.environment,
+                environment=env_label or self.environment,
             ).inc()
             RAG_DRIFT_FEATURE_VALUE.labels(feature=feature).set(value)
         except Exception:
             pass
 
-    def _record_prometheus_drift(self, feature: str, detector: str, timestamp: float) -> None:
+    def _record_prometheus_drift(
+        self,
+        feature: str,
+        detector: str,
+        timestamp: float,
+        env_label: Optional[str] = None,
+        obs_number: Optional[int] = None,
+    ) -> None:
+        if self.environment == "test":
+            return
         try:
             from src.monitoring.metrics import (
                 RAG_DRIFT_DETECTED_TOTAL,
                 RAG_DRIFT_DETECTOR_STATUS,
+                RAG_DRIFT_LAST_DETECTION_OBSERVATION,
                 RAG_DRIFT_LAST_DETECTION_TIMESTAMP,
             )
             RAG_DRIFT_DETECTED_TOTAL.labels(
                 detector=detector,
                 feature=feature,
-                environment=self.environment,
+                environment=env_label or self.environment,
             ).inc()
             RAG_DRIFT_LAST_DETECTION_TIMESTAMP.labels(
                 detector=detector,
                 feature=feature,
             ).set(timestamp)
+            if obs_number is not None:
+                RAG_DRIFT_LAST_DETECTION_OBSERVATION.labels(
+                    detector=detector,
+                    feature=feature,
+                ).set(float(obs_number))
             RAG_DRIFT_DETECTOR_STATUS.labels(
                 detector=detector,
                 feature=feature,
@@ -290,6 +379,8 @@ class RiverDriftMonitor:
             pass
 
     def _set_prometheus_status(self, feature: str, detector: str, status_val: float) -> None:
+        if self.environment == "test":
+            return
         try:
             from src.monitoring.metrics import RAG_DRIFT_DETECTOR_STATUS
             RAG_DRIFT_DETECTOR_STATUS.labels(
@@ -300,6 +391,8 @@ class RiverDriftMonitor:
             pass
 
     def _record_prometheus_error(self, detector: str) -> None:
+        if self.environment == "test":
+            return
         try:
             from src.monitoring.metrics import RAG_DRIFT_DETECTOR_ERRORS_TOTAL
             RAG_DRIFT_DETECTOR_ERRORS_TOTAL.labels(detector=detector).inc()

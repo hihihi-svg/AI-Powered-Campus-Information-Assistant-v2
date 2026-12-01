@@ -1,0 +1,554 @@
+{
+  "persisted_observations_csv_rows": 120,
+  "persisted_events_jsonl_count": 4,
+  "persisted_events": [
+    {
+      "timestamp": 1796109803.2344117,
+      "detector": "KSWIN",
+      "feature": "keyword_count",
+      "value": 60.0,
+      "observation_number": 88,
+      "is_simulated": true,
+      "experiment_id": "exp_e2e_20261201_v2",
+      "phase": "drift_simulation",
+      "config": {
+        "window_size": 50,
+        "stat_size": 20,
+        "alpha": 0.005
+      }
+    },
+    {
+      "timestamp": 1796109814.7762365,
+      "detector": "ADWIN",
+      "feature": "query_char_len",
+      "value": 395.0,
+      "observation_number": 96,
+      "is_simulated": true,
+      "experiment_id": "exp_e2e_20261201_v2",
+      "phase": "drift_simulation",
+      "config": {
+        "delta": 0.002
+      }
+    },
+    {
+      "timestamp": 1796109814.7762365,
+      "detector": "ADWIN",
+      "feature": "query_word_len",
+      "value": 52.0,
+      "observation_number": 96,
+      "is_simulated": true,
+      "experiment_id": "exp_e2e_20261201_v2",
+      "phase": "drift_simulation",
+      "config": {
+        "delta": 0.002
+      }
+    },
+    {
+      "timestamp": 1796109819.3874815,
+      "detector": "KSWIN",
+      "feature": "category_index",
+      "value": 2.0,
+      "observation_number": 97,
+      "is_simulated": true,
+      "experiment_id": "exp_e2e_20261201_v2",
+      "phase": "drift_simulation",
+      "config": {
+        "window_size": 50,
+        "stat_size": 20,
+        "alpha": 0.005
+      }
+    }
+  ],
+  "backend_drift_status_summary": {
+    "total_monitored_features": 10,
+    "total_drift_events": 4,
+    "per_feature": {
+      "query_char_len": {
+        "detector": "ADWIN",
+        "observations": 120,
+        "drift_count": 1,
+        "status": "nominal"
+      },
+      "query_word_len": {
+        "detector": "ADWIN",
+        "observations": 120,
+        "drift_count": 1,
+        "status": "nominal"
+      },
+      "retrieval_latency_seconds": {
+        "detector": "ADWIN",
+        "observations": 120,
+        "drift_count": 0,
+        "status": "nominal"
+      },
+      "context_assembly_latency_seconds": {
+        "detector": "ADWIN",
+        "observations": 120,
+        "drift_count": 0,
+        "status": "nominal"
+      },
+      "llm_generation_latency_seconds": {
+        "detector": "ADWIN",
+        "observations": 120,
+        "drift_count": 0,
+        "status": "nominal"
+      },
+      "total_query_latency_seconds": {
+        "detector": "ADWIN",
+        "observations": 120,
+        "drift_count": 0,
+        "status": "nominal"
+      },
+      "retrieved_chunks_count": {
+        "detector": "KSWIN",
+        "observations": 120,
+        "drift_count": 0,
+        "status": "nominal"
+      },
+      "entity_count": {
+        "detector": "KSWIN",
+        "observations": 120,
+        "drift_count": 0,
+        "status": "nominal"
+      },
+      "keyword_count": {
+        "detector": "KSWIN",
+        "observations": 120,
+        "drift_count": 1,
+        "status": "nominal"
+      },
+      "category_index": {
+        "detector": "KSWIN",
+        "observations": 120,
+        "drift_count": 1,
+        "status": "nominal"
+      }
+    }
+  },
+  "backend_metrics_drift_series_count": 52,
+  "backend_metrics_drift_sample": {
+    "rag_drift_queries_observed_total{environment=\"production\"}": 80.0,
+    "rag_drift_queries_observed_total{environment=\"simulated\"}": 40.0,
+    "rag_drift_observations_total{detector=\"ADWIN\",environment=\"production\",feature=\"query_char_len\"}": 80.0,
+    "rag_drift_observations_total{detector=\"ADWIN\",environment=\"production\",feature=\"query_word_len\"}": 80.0,
+    "rag_drift_observations_total{detector=\"ADWIN\",environment=\"production\",feature=\"retrieval_latency_seconds\"}": 80.0,
+    "rag_drift_observations_total{detector=\"ADWIN\",environment=\"production\",feature=\"context_assembly_latency_seconds\"}": 80.0,
+    "rag_drift_observations_total{detector=\"ADWIN\",environment=\"production\",feature=\"llm_generation_latency_seconds\"}": 80.0,
+    "rag_drift_observations_total{detector=\"ADWIN\",environment=\"production\",feature=\"total_query_latency_seconds\"}": 80.0,
+    "rag_drift_observations_total{detector=\"KSWIN\",environment=\"production\",feature=\"retrieved_chunks_count\"}": 80.0,
+    "rag_drift_observations_total{detector=\"KSWIN\",environment=\"production\",feature=\"entity_count\"}": 80.0,
+    "rag_drift_observations_total{detector=\"KSWIN\",environment=\"production\",feature=\"keyword_count\"}": 80.0,
+    "rag_drift_observations_total{detector=\"KSWIN\",environment=\"production\",feature=\"category_index\"}": 80.0,
+    "rag_drift_observations_total{detector=\"ADWIN\",environment=\"simulated\",feature=\"query_char_len\"}": 40.0,
+    "rag_drift_observations_total{detector=\"ADWIN\",environment=\"simulated\",feature=\"query_word_len\"}": 40.0,
+    "rag_drift_observations_total{detector=\"KSWIN\",environment=\"simulated\",feature=\"entity_count\"}": 40.0,
+    "rag_drift_observations_total{detector=\"KSWIN\",environment=\"simulated\",feature=\"keyword_count\"}": 40.0,
+    "rag_drift_observations_total{detector=\"KSWIN\",environment=\"simulated\",feature=\"category_index\"}": 40.0,
+    "rag_drift_observations_total{detector=\"KSWIN\",environment=\"simulated\",feature=\"retrieved_chunks_count\"}": 40.0,
+    "rag_drift_observations_total{detector=\"ADWIN\",environment=\"simulated\",feature=\"retrieval_latency_seconds\"}": 40.0,
+    "rag_drift_observations_total{detector=\"ADWIN\",environment=\"simulated\",feature=\"context_assembly_latency_seconds\"}": 40.0,
+    "rag_drift_observations_total{detector=\"ADWIN\",environment=\"simulated\",feature=\"llm_generation_latency_seconds\"}": 40.0,
+    "rag_drift_observations_total{detector=\"ADWIN\",environment=\"simulated\",feature=\"total_query_latency_seconds\"}": 40.0,
+    "rag_drift_detected_total{detector=\"ADWIN\",environment=\"production\",feature=\"query_char_len\"}": 0.0,
+    "rag_drift_detected_total{detector=\"ADWIN\",environment=\"production\",feature=\"query_word_len\"}": 0.0,
+    "rag_drift_detected_total{detector=\"ADWIN\",environment=\"production\",feature=\"retrieval_latency_seconds\"}": 0.0,
+    "rag_drift_detected_total{detector=\"ADWIN\",environment=\"production\",feature=\"context_assembly_latency_seconds\"}": 0.0,
+    "rag_drift_detected_total{detector=\"ADWIN\",environment=\"production\",feature=\"llm_generation_latency_seconds\"}": 0.0,
+    "rag_drift_detected_total{detector=\"ADWIN\",environment=\"production\",feature=\"total_query_latency_seconds\"}": 0.0,
+    "rag_drift_detected_total{detector=\"KSWIN\",environment=\"production\",feature=\"retrieved_chunks_count\"}": 0.0,
+    "rag_drift_detected_total{detector=\"KSWIN\",environment=\"production\",feature=\"entity_count\"}": 0.0,
+    "rag_drift_detected_total{detector=\"KSWIN\",environment=\"production\",feature=\"keyword_count\"}": 0.0,
+    "rag_drift_detected_total{detector=\"KSWIN\",environment=\"production\",feature=\"category_index\"}": 0.0,
+    "rag_drift_detected_total{detector=\"KSWIN\",environment=\"simulated\",feature=\"keyword_count\"}": 1.0,
+    "rag_drift_detected_total{detector=\"ADWIN\",environment=\"simulated\",feature=\"query_char_len\"}": 1.0,
+    "rag_drift_detected_total{detector=\"ADWIN\",environment=\"simulated\",feature=\"query_word_len\"}": 1.0,
+    "rag_drift_detected_total{detector=\"KSWIN\",environment=\"simulated\",feature=\"category_index\"}": 1.0,
+    "rag_drift_detector_status{detector=\"ADWIN\",feature=\"query_char_len\"}": 1.0,
+    "rag_drift_detector_status{detector=\"ADWIN\",feature=\"query_word_len\"}": 1.0,
+    "rag_drift_detector_status{detector=\"ADWIN\",feature=\"retrieval_latency_seconds\"}": 1.0,
+    "rag_drift_detector_status{detector=\"ADWIN\",feature=\"context_assembly_latency_seconds\"}": 1.0,
+    "rag_drift_detector_status{detector=\"ADWIN\",feature=\"llm_generation_latency_seconds\"}": 1.0,
+    "rag_drift_detector_status{detector=\"ADWIN\",feature=\"total_query_latency_seconds\"}": 1.0,
+    "rag_drift_detector_status{detector=\"KSWIN\",feature=\"retrieved_chunks_count\"}": 1.0,
+    "rag_drift_detector_status{detector=\"KSWIN\",feature=\"entity_count\"}": 1.0,
+    "rag_drift_detector_status{detector=\"KSWIN\",feature=\"keyword_count\"}": 1.0,
+    "rag_drift_detector_status{detector=\"KSWIN\",feature=\"category_index\"}": 1.0,
+    "rag_drift_last_detection_timestamp{detector=\"KSWIN\",feature=\"keyword_count\"}": 1796109803.2344117,
+    "rag_drift_last_detection_timestamp{detector=\"ADWIN\",feature=\"query_char_len\"}": 1796109814.7762365,
+    "rag_drift_last_detection_timestamp{detector=\"ADWIN\",feature=\"query_word_len\"}": 1796109814.7762365,
+    "rag_drift_last_detection_timestamp{detector=\"KSWIN\",feature=\"category_index\"}": 1796109819.3874815,
+    "rag_drift_detector_errors_total{detector=\"ADWIN\"}": 0.0,
+    "rag_drift_detector_errors_total{detector=\"KSWIN\"}": 0.0
+  },
+  "prometheus_targets": [
+    {
+      "job": "cadvisor",
+      "instance": "cadvisor:8080",
+      "health": "up",
+      "lastScrape": "2026-12-01T07:25:50.579789098Z",
+      "lastError": ""
+    },
+    {
+      "job": "node-exporter",
+      "instance": "node-exporter:9100",
+      "health": "up",
+      "lastScrape": "2026-12-01T07:25:54.056644267Z",
+      "lastError": ""
+    },
+    {
+      "job": "rvce-backend",
+      "instance": "rvce-backend:8000",
+      "health": "up",
+      "lastScrape": "2026-12-01T07:25:51.155422624Z",
+      "lastError": ""
+    }
+  ],
+  "prometheus_queries": {
+    "total_query_observations": [
+      {
+        "metric": {},
+        "value": [
+          1796109961.311,
+          "120"
+        ]
+      }
+    ],
+    "total_feature_observations": [
+      {
+        "metric": {},
+        "value": [
+          1796109961.316,
+          "1200"
+        ]
+      }
+    ],
+    "total_drift_events": [
+      {
+        "metric": {},
+        "value": [
+          1796109961.32,
+          "4"
+        ]
+      }
+    ],
+    "events_by_detector": [
+      {
+        "metric": {
+          "detector": "ADWIN"
+        },
+        "value": [
+          1796109961.322,
+          "2"
+        ]
+      },
+      {
+        "metric": {
+          "detector": "KSWIN"
+        },
+        "value": [
+          1796109961.322,
+          "2"
+        ]
+      }
+    ],
+    "events_by_feature": [
+      {
+        "metric": {
+          "feature": "query_char_len"
+        },
+        "value": [
+          1796109961.326,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "query_word_len"
+        },
+        "value": [
+          1796109961.326,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "retrieval_latency_seconds"
+        },
+        "value": [
+          1796109961.326,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "context_assembly_latency_seconds"
+        },
+        "value": [
+          1796109961.326,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "llm_generation_latency_seconds"
+        },
+        "value": [
+          1796109961.326,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "total_query_latency_seconds"
+        },
+        "value": [
+          1796109961.326,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "retrieved_chunks_count"
+        },
+        "value": [
+          1796109961.326,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "entity_count"
+        },
+        "value": [
+          1796109961.326,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "keyword_count"
+        },
+        "value": [
+          1796109961.326,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "feature": "category_index"
+        },
+        "value": [
+          1796109961.326,
+          "1"
+        ]
+      }
+    ],
+    "active_detectors_nominal": [
+      {
+        "metric": {},
+        "value": [
+          1796109961.328,
+          "10"
+        ]
+      }
+    ],
+    "detectors_in_drift_state": [
+      {
+        "metric": {},
+        "value": [
+          1796109961.33,
+          "0"
+        ]
+      }
+    ],
+    "time_since_last_drift_seconds": [
+      {
+        "metric": {},
+        "value": [
+          1796109961.334,
+          "141.94651865959167"
+        ]
+      }
+    ],
+    "detector_errors": [
+      {
+        "metric": {},
+        "value": [
+          1796109961.352,
+          "0"
+        ]
+      }
+    ]
+  },
+  "grafana_section_f_verification": {
+    "panel_27_total_drift_observations": [
+      {
+        "labels": {},
+        "points": 61,
+        "last_value": 120
+      }
+    ],
+    "panel_28_total_drift_events_declared": [
+      {
+        "labels": {},
+        "points": 61,
+        "last_value": 4
+      }
+    ],
+    "panel_29_active_detectors_nominal": [
+      {
+        "labels": {},
+        "points": 1,
+        "last_value": 10
+      }
+    ],
+    "panel_30_detectors_in_drift_state": [
+      {
+        "labels": {},
+        "points": 1,
+        "last_value": 0
+      }
+    ],
+    "panel_31_time_since_last_drift": [
+      {
+        "labels": {},
+        "points": 1,
+        "last_value": 142.05551862716675
+      }
+    ],
+    "panel_32_detector_errors": [
+      {
+        "labels": {},
+        "points": 1,
+        "last_value": 0
+      }
+    ],
+    "panel_33_drift_events_by_detector": [
+      {
+        "labels": {
+          "detector": "ADWIN"
+        },
+        "points": 24,
+        "last_value": 2
+      },
+      {
+        "labels": {
+          "detector": "KSWIN"
+        },
+        "points": 24,
+        "last_value": 2
+      }
+    ],
+    "panel_34_drift_events_by_feature": [
+      {
+        "labels": {
+          "feature": "category_index"
+        },
+        "points": 24,
+        "last_value": 1
+      },
+      {
+        "labels": {
+          "feature": "context_assembly_latency_seconds"
+        },
+        "points": 24,
+        "last_value": 0
+      },
+      {
+        "labels": {
+          "feature": "entity_count"
+        },
+        "points": 24,
+        "last_value": 0
+      },
+      {
+        "labels": {
+          "feature": "keyword_count"
+        },
+        "points": 24,
+        "last_value": 1
+      },
+      {
+        "labels": {
+          "feature": "llm_generation_latency_seconds"
+        },
+        "points": 24,
+        "last_value": 0
+      },
+      {
+        "labels": {
+          "feature": "query_char_len"
+        },
+        "points": 24,
+        "last_value": 1
+      },
+      {
+        "labels": {
+          "feature": "query_word_len"
+        },
+        "points": 24,
+        "last_value": 1
+      },
+      {
+        "labels": {
+          "feature": "retrieval_latency_seconds"
+        },
+        "points": 24,
+        "last_value": 0
+      },
+      {
+        "labels": {
+          "feature": "retrieved_chunks_count"
+        },
+        "points": 24,
+        "last_value": 0
+      },
+      {
+        "labels": {
+          "feature": "total_query_latency_seconds"
+        },
+        "points": 24,
+        "last_value": 0
+      }
+    ],
+    "sanity_section_A_backend_up": [
+      {
+        "labels": {
+          "__name__": "up",
+          "application": "rvce-campus-assistant",
+          "environment": "production",
+          "instance": "rvce-backend:8000",
+          "job": "rvce-backend"
+        },
+        "points": 1,
+        "last_value": 1
+      }
+    ],
+    "sanity_section_H_qdrant_points": [
+      {
+        "labels": {
+          "__name__": "rag_data_qdrant_points",
+          "application": "rvce-campus-assistant",
+          "environment": "production",
+          "instance": "rvce-backend:8000",
+          "job": "rvce-backend"
+        },
+        "points": 1,
+        "last_value": 10009
+      }
+    ],
+    "sanity_section_L_dpdp_audit_chain": [
+      {
+        "labels": {
+          "__name__": "dpdp_audit_chain_intact",
+          "application": "rvce-campus-assistant",
+          "environment": "production",
+          "instance": "rvce-backend:8000",
+          "job": "rvce-backend"
+        },
+        "points": 1,
+        "last_value": 1
+      }
+    ]
+  }
+}

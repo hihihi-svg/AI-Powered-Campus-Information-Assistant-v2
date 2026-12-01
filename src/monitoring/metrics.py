@@ -54,6 +54,27 @@ HTTP_REQUESTS_IN_PROGRESS = Gauge(
     registry=METRICS_REGISTRY,
 )
 
+HTTP_CLIENT_ERRORS_TOTAL = Counter(
+    "http_client_errors_total",
+    "Total HTTP 4xx client error responses by endpoint and status code",
+    ["endpoint", "status"],
+    registry=METRICS_REGISTRY,
+)
+
+HTTP_SERVER_ERRORS_TOTAL = Counter(
+    "http_server_errors_total",
+    "Total HTTP 5xx server error responses by endpoint and status code",
+    ["endpoint", "status"],
+    registry=METRICS_REGISTRY,
+)
+
+BACKEND_EXCEPTIONS_TOTAL = Counter(
+    "backend_exceptions_total",
+    "Total backend exceptions categorized by endpoint and bounded exception class",
+    ["endpoint", "exception_type"],
+    registry=METRICS_REGISTRY,
+)
+
 # ==============================================================================
 # 2. End-to-End RAG Query Metrics
 # ==============================================================================
@@ -80,8 +101,29 @@ RAG_RETRIEVAL_EMPTY_TOTAL = Counter(
 
 RAG_GENERATION_ERRORS_TOTAL = Counter(
     "rag_generation_errors_total",
-    "Total LLM generation errors encountered during RAG query processing",
+    "Total LLM generation and RAG pipeline errors encountered during query processing",
     ["error_type"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_RETRIEVAL_ERRORS_TOTAL = Counter(
+    "rag_retrieval_errors_total",
+    "Total RAG retrieval pipeline errors by stage (embedding, qdrant_dense, bm25, exact_entity, rrf, context_assembly)",
+    ["stage"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_PIPELINE_ERRORS_TOTAL = Counter(
+    "rag_pipeline_errors_total",
+    "Total end-to-end RAG pipeline errors by stage and bounded error_type",
+    ["stage", "error_type"],
+    registry=METRICS_REGISTRY,
+)
+
+LLM_TIMEOUT_ERRORS_TOTAL = Counter(
+    "llm_timeout_errors_total",
+    "Total local or hosted LLM inference timeout errors",
+    ["provider"],
     registry=METRICS_REGISTRY,
 )
 
@@ -157,6 +199,13 @@ BACKEND_START_TIME_SECONDS.set(time.time())
 # 6. River Online Drift Detection Metrics (Phase 3 MLOps)
 # ==============================================================================
 
+RAG_DRIFT_QUERIES_OBSERVED_TOTAL = Counter(
+    "rag_drift_queries_observed_total",
+    "Total queries/observations evaluated by River online drift monitoring",
+    ["environment"],
+    registry=METRICS_REGISTRY,
+)
+
 RAG_DRIFT_OBSERVATIONS_TOTAL = Counter(
     "rag_drift_observations_total",
     "Total feature observations ingested by River drift detectors",
@@ -188,6 +237,13 @@ RAG_DRIFT_FEATURE_VALUE = Gauge(
 RAG_DRIFT_LAST_DETECTION_TIMESTAMP = Gauge(
     "rag_drift_last_detection_timestamp",
     "Unix timestamp of the most recent drift event flagged by detector",
+    ["detector", "feature"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DRIFT_LAST_DETECTION_OBSERVATION = Gauge(
+    "rag_drift_last_detection_observation",
+    "Observation number at which the most recent drift event was declared per detector and feature",
     ["detector", "feature"],
     registry=METRICS_REGISTRY,
 )
@@ -560,6 +616,35 @@ DRIFT_PHASE_MEAN_RETRIEVAL_LATENCY_SECONDS = Gauge(
     ["phase"],
     registry=METRICS_REGISTRY,
 )
+
+
+def prime_error_metrics() -> None:
+    """Initializes bounded error counter series at 0 on startup so Prometheus & Grafana never show 'No data'."""
+    for code in ("400", "401", "403", "404", "422", "429"):
+        HTTP_CLIENT_ERRORS_TOTAL.labels(endpoint="/query", status=code).inc(0)
+        HTTP_REQUESTS_TOTAL.labels(method="POST", endpoint="/query", status=code).inc(0)
+    for code in ("500", "502", "503", "504"):
+        HTTP_SERVER_ERRORS_TOTAL.labels(endpoint="/query", status=code).inc(0)
+        HTTP_REQUESTS_TOTAL.labels(method="POST", endpoint="/query", status=code).inc(0)
+    for stage in ("embedding", "qdrant_dense", "bm25", "exact_entity", "rrf", "context_assembly", "retrieval"):
+        RAG_RETRIEVAL_ERRORS_TOTAL.labels(stage=stage).inc(0)
+    for err_type in ("retrieval_failed", "generation_failed", "llm_timeout", "llm_inference_error", "rejected_busy"):
+        RAG_GENERATION_ERRORS_TOTAL.labels(error_type=err_type).inc(0)
+    for stage, err_type in (
+        ("retrieval", "qdrant_error"),
+        ("retrieval", "embedding_error"),
+        ("retrieval", "bm25_error"),
+        ("retrieval", "rrf_error"),
+        ("retrieval", "retrieval_failed"),
+        ("context", "context_assembly_error"),
+        ("generation", "generation_failed"),
+        ("generation", "llm_timeout"),
+        ("concurrency", "rejected_busy"),
+    ):
+        RAG_PIPELINE_ERRORS_TOTAL.labels(stage=stage, error_type=err_type).inc(0)
+    LLM_TIMEOUT_ERRORS_TOTAL.labels(provider="llama_cpp").inc(0)
+    for exc_type in ("http_exception", "validation_error", "timeout_error", "runtime_error", "unhandled_exception"):
+        BACKEND_EXCEPTIONS_TOTAL.labels(endpoint="/query", exception_type=exc_type).inc(0)
 
 
 def get_metrics_payload() -> tuple[bytes, str]:
