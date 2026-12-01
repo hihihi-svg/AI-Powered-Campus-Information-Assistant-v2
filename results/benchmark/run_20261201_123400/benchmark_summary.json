@@ -6,26 +6,26 @@
   "top_k": 3,
   "model": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
   "provider": "llama_cpp",
-  "status": "in_progress",
-  "completed_at_utc": "2026-12-01T12:35:54.271584+00:00",
-  "completed_timestamp_unix": 1796128554.27,
+  "status": "completed",
+  "completed_at_utc": "2026-12-01T14:26:39.627499+00:00",
+  "completed_timestamp_unix": 1796135199.63,
   "deepeval_judge_status": "disabled_deterministic_mode",
   "total_questions": 40,
-  "completed_questions": 12,
-  "failed_questions": 0,
-  "completion_percentage": 30.0,
-  "retrieval_hit_rate": 0.75,
-  "chunk_hit_rate": 0.75,
-  "doc_hit_rate": 0.75,
-  "average_keyword_recall": 0.7518,
-  "average_correctness": 0.647,
-  "average_faithfulness": 0.7458,
+  "completed_questions": 39,
+  "failed_questions": 1,
+  "completion_percentage": 97.5,
+  "retrieval_hit_rate": 0.8974,
+  "chunk_hit_rate": 0.8718,
+  "doc_hit_rate": 0.8974,
+  "average_keyword_recall": 0.6874,
+  "average_correctness": 0.5925,
+  "average_faithfulness": 0.7348,
   "average_answer_relevancy": null,
-  "grounded_answer_rate": 0.0833,
-  "average_citation_precision": 0.0,
-  "average_retrieval_latency_seconds": 9.5127,
-  "average_generation_latency_seconds": 148.7178,
-  "average_total_latency_seconds": 158.5195,
+  "grounded_answer_rate": 0.1795,
+  "average_citation_precision": 0.0513,
+  "average_retrieval_latency_seconds": 8.5429,
+  "average_generation_latency_seconds": 156.8683,
+  "average_total_latency_seconds": 165.5062,
   "per_category": {
     "academic_departments": {
       "count": 5,
@@ -36,12 +36,20 @@
       "average_total_latency_seconds": 116.2698
     },
     "admissions_eligibility": {
-      "count": 2,
-      "completed": 2,
+      "count": 5,
+      "completed": 5,
       "retrieval_hit_rate": 1.0,
-      "average_correctness": 0.7832,
-      "average_faithfulness": 0.8288,
-      "average_total_latency_seconds": 236.1715
+      "average_correctness": 0.6346,
+      "average_faithfulness": 0.7719,
+      "average_total_latency_seconds": 318.791
+    },
+    "campus_facilities": {
+      "count": 5,
+      "completed": 5,
+      "retrieval_hit_rate": 1.0,
+      "average_correctness": 0.7494,
+      "average_faithfulness": 0.7736,
+      "average_total_latency_seconds": 124.3636
     },
     "campus_general": {
       "count": 5,
@@ -50,7 +58,39 @@
       "average_correctness": 0.5171,
       "average_faithfulness": 0.5106,
       "average_total_latency_seconds": 169.7084
+    },
+    "examinations_procedures": {
+      "count": 5,
+      "completed": 5,
+      "retrieval_hit_rate": 0.8,
+      "average_correctness": 0.613,
+      "average_faithfulness": 0.7646,
+      "average_total_latency_seconds": 136.4428
+    },
+    "multi_document_reasoning": {
+      "count": 5,
+      "completed": 5,
+      "retrieval_hit_rate": 1.0,
+      "average_correctness": 0.3266,
+      "average_faithfulness": 0.6157,
+      "average_total_latency_seconds": 115.9968
+    },
+    "policies_rules_regulations": {
+      "count": 5,
+      "completed": 5,
+      "retrieval_hit_rate": 1.0,
+      "average_correctness": 0.5144,
+      "average_faithfulness": 0.6819,
+      "average_total_latency_seconds": 181.5076
+    },
+    "student_services_activities": {
+      "count": 5,
+      "completed": 4,
+      "retrieval_hit_rate": 1.0,
+      "average_correctness": 0.6802,
+      "average_faithfulness": 0.8314,
+      "average_total_latency_seconds": 159.8355
     }
   },
-  "mlflow_run_id": null
+  "mlflow_run_id": "310d8874cf0a4e188e74e9cb3f235b69"
 }
