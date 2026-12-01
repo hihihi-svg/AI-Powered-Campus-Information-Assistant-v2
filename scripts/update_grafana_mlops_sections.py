@@ -27,7 +27,7 @@ SECTION_TITLE_RENAMES = {
     600: "F. Data & Model Drift Monitoring (Online Drift Detection \u2013 River)",
 }
 
-NEW_SECTION_IDS = {700, 800, 900, 1000, 1100, 1200} | set(range(37, 79))
+NEW_SECTION_IDS = {700, 800, 900, 1000, 1100, 1200} | set(range(37, 93))
 
 
 def _stat_panel(
@@ -166,6 +166,89 @@ def build_sections_g_to_k(start_y: int) -> list[dict]:
     y = start_y
 
     # =========================================================================
+    # SECTION F (Extension): Controlled 3-Phase Drift Pipeline Panels (IDs 79-84)
+    # Placed directly inside Section F before Section G row (700)
+    # =========================================================================
+    panels.extend(
+        [
+            _stat_panel(
+                79,
+                "Controlled Drift Queries Processed (3 Phases)",
+                "drift_queries_processed_total{phase=\"all\"} or vector(0)",
+                x=0,
+                y=y,
+                w=6,
+                unit="short",
+            ),
+            _stat_panel(
+                80,
+                "Controlled Drift Events Detected (Total)",
+                "drift_events_total{phase=\"all\"} or vector(0)",
+                x=6,
+                y=y,
+                w=6,
+                unit="short",
+                thresholds=[
+                    {"color": "green", "value": None},
+                    {"color": "yellow", "value": 1},
+                    {"color": "orange", "value": 3},
+                ],
+            ),
+            _stat_panel(
+                81,
+                "Drift Detector Observations (ADWIN + KSWIN)",
+                "drift_detector_observations_total{detector=\"all\"} or vector(0)",
+                x=12,
+                y=y,
+                w=6,
+                unit="short",
+            ),
+            _stat_panel(
+                82,
+                "Completed Drift Evaluation Batches",
+                "drift_simulation_batches_total or vector(0)",
+                x=18,
+                y=y,
+                w=6,
+                unit="short",
+            ),
+        ]
+    )
+    y += 4
+    panels.extend(
+        [
+            _bargauge_panel(
+                83,
+                "Baseline vs Normal Replay vs Shifted Query Mean Word Length",
+                "drift_phase_mean_query_words",
+                "{{phase}}",
+                x=0,
+                y=y,
+                w=12,
+                unit="short",
+                min_val=0,
+            ),
+            _bargauge_panel(
+                84,
+                "Drift Events Flagged by Controlled Phase",
+                "drift_events_total{phase!=\"all\"}",
+                "{{phase}}",
+                x=12,
+                y=y,
+                w=12,
+                unit="short",
+                min_val=0,
+                thresholds=[
+                    {"color": "green", "value": None},
+                    {"color": "yellow", "value": 1},
+                    {"color": "orange", "value": 3},
+                ],
+            ),
+        ]
+    )
+    y += 7
+
+    # =========================================================================
     # SECTION G: Model Evaluation & Validation (DeepEval Evaluation Monitoring)
     # =========================================================================
     panels.append(
@@ -257,6 +340,122 @@ def build_sections_g_to_k(start_y: int) -> list[dict]:
         ]
     )
     y += 7
+    panels.extend(
+        [
+            _stat_panel(
+                85,
+                "40Q Benchmark Completed Questions",
+                "benchmark_questions_completed_total or vector(0)",
+                x=0,
+                y=y,
+                w=6,
+                unit="short",
+                thresholds=[
+                    {"color": "yellow", "value": None},
+                    {"color": "green", "value": 40},
+                ],
+            ),
+            _stat_panel(
+                86,
+                "40Q Benchmark Average Correctness",
+                "benchmark_average_correctness or vector(0)",
+                x=6,
+                y=y,
+                w=6,
+                unit="percentunit",
+                thresholds=[
+                    {"color": "red", "value": None},
+                    {"color": "yellow", "value": 0.65},
+                    {"color": "green", "value": 0.8},
+                ],
+            ),
+            _stat_panel(
+                87,
+                "40Q Benchmark Average Faithfulness",
+                "benchmark_average_faithfulness or vector(0)",
+                x=12,
+                y=y,
+                w=6,
+                unit="percentunit",
+                thresholds=[
+                    {"color": "red", "value": None},
+                    {"color": "yellow", "value": 0.7},
+                    {"color": "green", "value": 0.85},
+                ],
+            ),
+            _stat_panel(
+                88,
+                "40Q Benchmark Retrieval Hit Rate",
+                "benchmark_retrieval_hit_rate or vector(0)",
+                x=18,
+                y=y,
+                w=6,
+                unit="percentunit",
+                thresholds=[
+                    {"color": "red", "value": None},
+                    {"color": "yellow", "value": 0.75},
+                    {"color": "green", "value": 0.9},
+                ],
+            ),
+        ]
+    )
+    y += 4
+    panels.extend(
+        [
+            _stat_panel(
+                89,
+                "40Q Avg Retrieval Latency",
+                "benchmark_average_retrieval_latency_seconds or vector(0)",
+                x=0,
+                y=y,
+                w=6,
+                unit="s",
+                thresholds=[
+                    {"color": "green", "value": None},
+                    {"color": "yellow", "value": 0.5},
+                    {"color": "red", "value": 2.0},
+                ],
+            ),
+            _stat_panel(
+                90,
+                "40Q Avg Generation Latency",
+                "benchmark_average_generation_latency_seconds or vector(0)",
+                x=6,
+                y=y,
+                w=6,
+                unit="s",
+                thresholds=[
+                    {"color": "green", "value": None},
+                    {"color": "yellow", "value": 20.0},
+                    {"color": "red", "value": 45.0},
+                ],
+            ),
+            _stat_panel(
+                91,
+                "40Q Benchmark Evaluation Failures",
+                "benchmark_evaluation_failures_total or vector(0)",
+                x=12,
+                y=y,
+                w=6,
+                unit="short",
+                thresholds=[
+                    {"color": "green", "value": None},
+                    {"color": "yellow", "value": 1},
+                    {"color": "red", "value": 5},
+                ],
+            ),
+            _stat_panel(
+                92,
+                "Last Completed 40Q Benchmark Run",
+                "(benchmark_last_run_timestamp_seconds * 1000) or vector(0)",
+                x=18,
+                y=y,
+                w=6,
+                unit="dateTimeFromNow",
+            ),
+        ]
+    )
+    y += 4
 
     # =========================================================================
     # SECTION H: Data Ingestion, Processing & Versioning (Data Processing & Model Monitoring)

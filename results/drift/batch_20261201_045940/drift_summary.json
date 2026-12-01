@@ -1,0 +1,336 @@
+{
+  "drift_batch_id": "batch_20261201_045940",
+  "dataset_version": "1.0.0",
+  "api_url": "http://127.0.0.1:8000",
+  "completed_at_utc": "2026-12-01T05:01:21.316290+00:00",
+  "completed_timestamp_unix": 1796101281.32,
+  "phases_executed": [
+    "baseline",
+    "normal_replay",
+    "drift_simulation"
+  ],
+  "total_queries_processed": 120,
+  "total_drift_events": 4,
+  "total_batches_completed": 2,
+  "detector_observations": {
+    "ADWIN": 720,
+    "KSWIN": 480
+  },
+  "phases": {
+    "baseline": {
+      "traffic_type": "baseline",
+      "is_synthetic": false,
+      "queries_processed": 40,
+      "errors": 0,
+      "drift_events_detected": 0,
+      "mean_query_char_len": 137.15,
+      "mean_query_word_len": 21.3,
+      "mean_entity_count": 1.0,
+      "mean_keyword_count": 21.38,
+      "mean_retrieved_chunks": 5.0,
+      "mean_retrieval_latency_seconds": 0.7192,
+      "feature_stats": {
+        "query_char_len": {
+          "mean": 137.15,
+          "std": 30.8682,
+          "min": 83.0,
+          "max": 201.0
+        },
+        "query_word_len": {
+          "mean": 21.3,
+          "std": 4.7024,
+          "min": 11.0,
+          "max": 32.0
+        },
+        "entity_count": {
+          "mean": 1.0,
+          "std": 0.6405,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "keyword_count": {
+          "mean": 21.375,
+          "std": 4.8235,
+          "min": 11.0,
+          "max": 31.0
+        },
+        "retrieval_latency_seconds": {
+          "mean": 0.7192,
+          "std": 0.4065,
+          "min": 0.2263,
+          "max": 2.3566
+        }
+      }
+    },
+    "normal_replay": {
+      "traffic_type": "normal_replay",
+      "is_synthetic": false,
+      "queries_processed": 40,
+      "errors": 0,
+      "drift_events_detected": 0,
+      "mean_query_char_len": 137.15,
+      "mean_query_word_len": 21.3,
+      "mean_entity_count": 1.0,
+      "mean_keyword_count": 21.38,
+      "mean_retrieved_chunks": 5.0,
+      "mean_retrieval_latency_seconds": 0.3843,
+      "feature_stats": {
+        "query_char_len": {
+          "mean": 137.15,
+          "std": 30.8682,
+          "min": 83.0,
+          "max": 201.0
+        },
+        "query_word_len": {
+          "mean": 21.3,
+          "std": 4.7024,
+          "min": 11.0,
+          "max": 32.0
+        },
+        "entity_count": {
+          "mean": 1.0,
+          "std": 0.6405,
+          "min": 0.0,
+          "max": 3.0
+        },
+        "keyword_count": {
+          "mean": 21.375,
+          "std": 4.8235,
+          "min": 11.0,
+          "max": 31.0
+        },
+        "retrieval_latency_seconds": {
+          "mean": 0.3843,
+          "std": 0.151,
+          "min": 0.2123,
+          "max": 0.7746
+        }
+      }
+    },
+    "drift_simulation": {
+      "traffic_type": "drift_simulation",
+      "is_synthetic": true,
+      "queries_processed": 40,
+      "errors": 0,
+      "drift_events_detected": 4,
+      "mean_query_char_len": 397.1,
+      "mean_query_word_len": 53.55,
+      "mean_entity_count": 2.0,
+      "mean_keyword_count": 56.0,
+      "mean_retrieved_chunks": 5.0,
+      "mean_retrieval_latency_seconds": 1.1781,
+      "feature_stats": {
+        "query_char_len": {
+          "mean": 397.1,
+          "std": 22.7797,
+          "min": 359.0,
+          "max": 454.0
+        },
+        "query_word_len": {
+          "mean": 53.55,
+          "std": 3.974,
+          "min": 46.0,
+          "max": 63.0
+        },
+        "entity_count": {
+          "mean": 2.0,
+          "std": 1.8116,
+          "min": 0.0,
+          "max": 9.0
+        },
+        "keyword_count": {
+          "mean": 56.0,
+          "std": 4.6849,
+          "min": 47.0,
+          "max": 67.0
+        },
+        "retrieval_latency_seconds": {
+          "mean": 1.1781,
+          "std": 1.3191,
+          "min": 0.4768,
+          "max": 8.9326
+        }
+      }
+    }
+  },
+  "drift_events": [
+    {
+      "phase": "drift_simulation",
+      "traffic_type": "drift_simulation",
+      "is_synthetic": true,
+      "query_id": "SQ007",
+      "drift_batch_id": "batch_20261201_045940",
+      "feature": "keyword_count",
+      "detector": "KSWIN",
+      "value": 56.0,
+      "observation_number": 87,
+      "timestamp": 1796101240.6538663
+    },
+    {
+      "phase": "drift_simulation",
+      "traffic_type": "drift_simulation",
+      "is_synthetic": true,
+      "query_id": "SQ016",
+      "drift_batch_id": "batch_20261201_045940",
+      "feature": "query_char_len",
+      "detector": "ADWIN",
+      "value": 395.0,
+      "observation_number": 96,
+      "timestamp": 1796101249.9828806
+    },
+    {
+      "phase": "drift_simulation",
+      "traffic_type": "drift_simulation",
+      "is_synthetic": true,
+      "query_id": "SQ016",
+      "drift_batch_id": "batch_20261201_045940",
+      "feature": "query_word_len",
+      "detector": "ADWIN",
+      "value": 52.0,
+      "observation_number": 96,
+      "timestamp": 1796101249.9828806
+    },
+    {
+      "phase": "drift_simulation",
+      "traffic_type": "drift_simulation",
+      "is_synthetic": true,
+      "query_id": "SQ023",
+      "drift_batch_id": "batch_20261201_045940",
+      "feature": "category_index",
+      "detector": "KSWIN",
+      "value": 1.0,
+      "observation_number": 103,
+      "timestamp": 1796101257.3414395
+    }
+  ],
+  "final_detector_state": {
+    "query_char_len": {
+      "detector": "ADWIN",
+      "status": "nominal",
+      "observations": 120,
+      "drift_count": 1,
+      "last_value": 389.0,
+      "last_drift_timestamp": 1796101249.9828806,
+      "config": {
+        "delta": 0.002
+      },
+      "window_size": 24.0
+    },
+    "query_word_len": {
+      "detector": "ADWIN",
+      "status": "nominal",
+      "observations": 120,
+      "drift_count": 1,
+      "last_value": 50.0,
+      "last_drift_timestamp": 1796101249.9828806,
+      "config": {
+        "delta": 0.002
+      },
+      "window_size": 24.0
+    },
+    "retrieval_latency_seconds": {
+      "detector": "ADWIN",
+      "status": "nominal",
+      "observations": 120,
+      "drift_count": 0,
+      "last_value": 0.577,
+      "last_drift_timestamp": null,
+      "config": {
+        "delta": 0.005
+      },
+      "window_size": 120.0
+    },
+    "context_assembly_latency_seconds": {
+      "detector": "ADWIN",
+      "status": "nominal",
+      "observations": 120,
+      "drift_count": 0,
+      "last_value": 0.0,
+      "last_drift_timestamp": null,
+      "config": {
+        "delta": 0.005
+      },
+      "window_size": 120.0
+    },
+    "llm_generation_latency_seconds": {
+      "detector": "ADWIN",
+      "status": "nominal",
+      "observations": 120,
+      "drift_count": 0,
+      "last_value": 0.0,
+      "last_drift_timestamp": null,
+      "config": {
+        "delta": 0.005
+      },
+      "window_size": 120.0
+    },
+    "total_query_latency_seconds": {
+      "detector": "ADWIN",
+      "status": "nominal",
+      "observations": 120,
+      "drift_count": 0,
+      "last_value": 0.577,
+      "last_drift_timestamp": null,
+      "config": {
+        "delta": 0.005
+      },
+      "window_size": 120.0
+    },
+    "retrieved_chunks_count": {
+      "detector": "KSWIN",
+      "status": "nominal",
+      "observations": 120,
+      "drift_count": 0,
+      "last_value": 5.0,
+      "last_drift_timestamp": null,
+      "config": {
+        "window_size": 50,
+        "stat_size": 20,
+        "alpha": 0.005
+      },
+      "window_size": 50
+    },
+    "entity_count": {
+      "detector": "KSWIN",
+      "status": "nominal",
+      "observations": 120,
+      "drift_count": 0,
+      "last_value": 2.0,
+      "last_drift_timestamp": null,
+      "config": {
+        "window_size": 50,
+        "stat_size": 20,
+        "alpha": 0.005
+      },
+      "window_size": 50
+    },
+    "keyword_count": {
+      "detector": "KSWIN",
+      "status": "nominal",
+      "observations": 120,
+      "drift_count": 1,
+      "last_value": 51.0,
+      "last_drift_timestamp": 1796101240.6538663,
+      "config": {
+        "window_size": 50,
+        "stat_size": 20,
+        "alpha": 0.005
+      },
+      "window_size": 50
+    },
+    "category_index": {
+      "detector": "KSWIN",
+      "status": "nominal",
+      "observations": 120,
+      "drift_count": 1,
+      "last_value": 0.0,
+      "last_drift_timestamp": 1796101257.3414395,
+      "config": {
+        "window_size": 50,
+        "stat_size": 20,
+        "alpha": 0.005
+      },
+      "window_size": 50
+    }
+  }
+}

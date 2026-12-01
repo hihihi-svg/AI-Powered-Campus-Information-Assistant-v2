@@ -58,6 +58,22 @@ from src.monitoring.metrics import (
     DPDP_SECURITY_INCIDENTS_TOTAL,
     DPDP_AUDIT_EVENTS_TOTAL,
     DPDP_AUDIT_CHAIN_INTACT,
+    BENCHMARK_QUESTIONS_TOTAL,
+    BENCHMARK_QUESTIONS_COMPLETED_TOTAL,
+    BENCHMARK_EVALUATION_FAILURES_TOTAL,
+    BENCHMARK_AVERAGE_CORRECTNESS,
+    BENCHMARK_AVERAGE_FAITHFULNESS,
+    BENCHMARK_AVERAGE_RETRIEVAL_LATENCY_SECONDS,
+    BENCHMARK_AVERAGE_GENERATION_LATENCY_SECONDS,
+    BENCHMARK_RETRIEVAL_HIT_RATE,
+    BENCHMARK_LAST_RUN_TIMESTAMP_SECONDS,
+    BENCHMARK_HISTORICAL_RUNS_TOTAL,
+    DRIFT_QUERIES_PROCESSED_TOTAL,
+    DRIFT_EVENTS_TOTAL,
+    DRIFT_DETECTOR_OBSERVATIONS_TOTAL,
+    DRIFT_SIMULATION_BATCHES_TOTAL,
+    DRIFT_PHASE_MEAN_QUERY_WORDS,
+    DRIFT_PHASE_MEAN_RETRIEVAL_LATENCY_SECONDS,
 )
 
 logger = logging.getLogger("mlops_telemetry")
@@ -398,16 +414,89 @@ def _collect_dpdp_governance_metrics(root: Path) -> None:
         conn.close()
 
 
+def _collect_benchmark_and_drift_pipeline_metrics(root: Path) -> None:
+    """Sections F & G: Unified 40-Question Benchmark & 3-Phase Drift Pipeline metrics (Zero PII)."""
+    # 1. Benchmark summary metrics
+    bench_dir = root / "results" / "benchmark"
+    if bench_dir.exists():
+        run_dirs = [p for p in bench_dir.glob("run_*") if p.is_dir()]
+        BENCHMARK_HISTORICAL_RUNS_TOTAL.set(float(len(run_dirs)))
+        summary = _load_json(bench_dir / "benchmark_summary.json")
+        if isinstance(summary, dict):
+            BENCHMARK_QUESTIONS_TOTAL.set(float(summary.get("total_questions", 0)))
+            BENCHMARK_QUESTIONS_COMPLETED_TOTAL.set(float(summary.get("completed_questions", 0)))
+            BENCHMARK_EVALUATION_FAILURES_TOTAL.set(float(summary.get("failed_questions", 0)))
+            if summary.get("average_correctness") is not None:
+                BENCHMARK_AVERAGE_CORRECTNESS.set(float(summary["average_correctness"]))
+            if summary.get("average_faithfulness") is not None:
+                BENCHMARK_AVERAGE_FAITHFULNESS.set(float(summary["average_faithfulness"]))
+            if summary.get("average_retrieval_latency_seconds") is not None:
+                BENCHMARK_AVERAGE_RETRIEVAL_LATENCY_SECONDS.set(
+                    float(summary["average_retrieval_latency_seconds"])
+                )
+            if summary.get("average_generation_latency_seconds") is not None:
+                BENCHMARK_AVERAGE_GENERATION_LATENCY_SECONDS.set(
+                    float(summary["average_generation_latency_seconds"])
+                )
+            if summary.get("retrieval_hit_rate") is not None:
+                BENCHMARK_RETRIEVAL_HIT_RATE.set(float(summary["retrieval_hit_rate"]))
+            if summary.get("completed_timestamp_unix") is not None:
+                BENCHMARK_LAST_RUN_TIMESTAMP_SECONDS.set(float(summary["completed_timestamp_unix"]))
+
+    # 2. Controlled 3-phase River drift pipeline metrics
+    drift_dir = root / "results" / "drift"
+    if drift_dir.exists():
+        batch_dirs = [p for p in drift_dir.glob("batch_*") if p.is_dir()]
+        summary = _load_json(drift_dir / "drift_summary.json")
+        if isinstance(summary, dict):
+            batches = max(len(batch_dirs), int(summary.get("total_batches_completed", 1)))
+            DRIFT_SIMULATION_BATCHES_TOTAL.set(float(batches))
+
+            phases = summary.get("phases", {})
+            total_q = 0
+            total_ev = 0
+            for phase_name in ("baseline", "normal_replay", "drift_simulation"):
+                pdata = phases.get(phase_name, {})
+                q_cnt = int(pdata.get("queries_processed", 0))
+                ev_cnt = int(pdata.get("drift_events_detected", 0))
+                total_q += q_cnt
+                total_ev += ev_cnt
+                DRIFT_QUERIES_PROCESSED_TOTAL.labels(phase=phase_name).set(float(q_cnt))
+                DRIFT_EVENTS_TOTAL.labels(phase=phase_name).set(float(ev_cnt))
+                if pdata.get("mean_query_word_len") is not None:
+                    DRIFT_PHASE_MEAN_QUERY_WORDS.labels(phase=phase_name).set(
+                        float(pdata["mean_query_word_len"])
+                    )
+                if pdata.get("mean_retrieval_latency_seconds") is not None:
+                    DRIFT_PHASE_MEAN_RETRIEVAL_LATENCY_SECONDS.labels(phase=phase_name).set(
+                        float(pdata["mean_retrieval_latency_seconds"])
+                    )
+            DRIFT_QUERIES_PROCESSED_TOTAL.labels(phase="all").set(float(total_q))
+            DRIFT_EVENTS_TOTAL.labels(phase="all").set(float(total_ev))
+
+            det_obs = summary.get("detector_observations", {})
+            if isinstance(det_obs, dict):
+                adwin_obs = int(det_obs.get("ADWIN", 0))
+                kswin_obs = int(det_obs.get("KSWIN", 0))
+                DRIFT_DETECTOR_OBSERVATIONS_TOTAL.labels(detector="ADWIN").set(float(adwin_obs))
+                DRIFT_DETECTOR_OBSERVATIONS_TOTAL.labels(detector="KSWIN").set(float(kswin_obs))
+                DRIFT_DETECTOR_OBSERVATIONS_TOTAL.labels(detector="all").set(float(adwin_obs + kswin_obs))
+
+
 def refresh_mlops_telemetry(force: bool = False, root_dir: Path | None = None) -> None:
-    """Refreshes all MLOps pipeline gauges (throttled to 60s; DPDP counts live)."""
+    """Refreshes all MLOps pipeline gauges (throttled to 60s; DPDP & benchmark/drift summaries live)."""
     global _LAST_REFRESH_TS
     root = root_dir or Path(".")
 
-    # Always refresh lightweight SQLite DPDP aggregate counts (<1ms) for real-time Grafana updates
+    # Always refresh lightweight SQLite DPDP & benchmark/drift summary JSONs (<2ms) for live Grafana updates
     try:
         _collect_dpdp_governance_metrics(root)
     except Exception as exc:
         logger.debug("DPDP governance telemetry skipped: %s", exc)
+    try:
+        _collect_benchmark_and_drift_pipeline_metrics(root)
+    except Exception as exc:
+        logger.debug("Benchmark/drift telemetry skipped: %s", exc)
 
     now = time.time()
     if not force and (now - _LAST_REFRESH_TS) < _REFRESH_INTERVAL_SECONDS:

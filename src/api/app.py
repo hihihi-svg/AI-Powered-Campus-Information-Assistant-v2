@@ -80,6 +80,8 @@ async def prometheus_http_middleware(request: Request, call_next):
         endpoint = "/"
     elif path.startswith("/query"):
         endpoint = "/query"
+    elif path.startswith("/retrieve"):
+        endpoint = "/retrieve"
     elif path.startswith("/health"):
         endpoint = "/health"
     elif path.startswith("/metrics"):
@@ -170,10 +172,16 @@ def get_generator() -> LLMAnswerGenerator:
 
 # Request / Response Schemas
 class QueryRequest(BaseModel):
-    query: str = Field(..., min_length=2, max_length=1000, description="The user query about RVCE campus.")
+    query: str = Field(..., min_length=2, max_length=2000, description="The user query about RVCE campus.")
     top_k: int = Field(default=5, ge=1, le=20, description="Number of context chunks to retrieve.")
     alpha: float = Field(default=0.5, ge=0.0, le=1.0, description="Dense vs sparse weighting (0.5 for RRF).")
     include_context: bool = Field(default=False, description="Whether to include raw retrieved chunk texts in the response for evaluation/auditing.")
+    skip_drift_monitoring: bool = Field(default=False, description="When true, skips production River drift observation to avoid contaminating baseline during benchmark runs.")
+    traffic_type: str = Field(default="production", description="Traffic classification tag: production, benchmark, baseline, normal_replay, drift_simulation.")
+    benchmark_run_id: Optional[str] = Field(default=None, description="Optional benchmark run identifier for traceability.")
+    drift_batch_id: Optional[str] = Field(default=None, description="Optional drift pipeline batch identifier for traceability.")
+    is_synthetic: bool = Field(default=False, description="Whether the query is a synthetic simulation query.")
+    dataset_version: Optional[str] = Field(default=None, description="Dataset version tag for traceability.")
 
 
 class CitationDetail(BaseModel):
@@ -191,10 +199,34 @@ class QueryResponse(BaseModel):
     unverified_citations: list[str] = []
     retrieved_chunk_count: int = 0
     retrieved_doc_ids: list[str] = []
+    retrieved_chunk_ids: list[str] = []
     retrieval_context: list[str] = []
     model: str = ""
     provider: str = ""
     latency_seconds: float = 0.0
+    retrieval_latency_seconds: float = 0.0
+    generation_latency_seconds: float = 0.0
+    traffic_type: str = "production"
+
+
+class RetrieveRequest(BaseModel):
+    query: str = Field(..., min_length=2, max_length=2000, description="Query for hybrid RAG retrieval.")
+    top_k: int = Field(default=5, ge=1, le=20, description="Number of context chunks to retrieve.")
+    include_context: bool = Field(default=True, description="Include chunk text excerpts.")
+    traffic_type: str = Field(default="retrieval_audit", description="Traffic tag for traceability.")
+    is_synthetic: bool = Field(default=False, description="Whether query is synthetic.")
+
+
+class RetrieveResponse(BaseModel):
+    query: str
+    retrieved_chunk_count: int = 0
+    retrieved_chunk_ids: list[str] = []
+    retrieved_doc_ids: list[str] = []
+    retrieval_context: list[str] = []
+    chunks: list[dict[str, Any]] = []
+    retrieval_latency_seconds: float = 0.0
+    traffic_type: str = "retrieval_audit"
+    is_synthetic: bool = False
 
 
 class HealthResponse(BaseModel):
@@ -284,8 +316,10 @@ def query_campus(req: QueryRequest):
     RAG_INFERENCES_IN_PROGRESS.inc()
     try:
         # 1. Retrieve hybrid chunks
+        t_ret_start = time.time()
         try:
             retrieved_chunks = retriever.retrieve(query=req.query, top_k=req.top_k, tracer=tracer)
+            retrieval_latency = time.time() - t_ret_start
             RAG_RETRIEVED_CHUNKS_TOTAL.inc(len(retrieved_chunks))
             RAG_CHUNKS_PER_QUERY.observe(len(retrieved_chunks))
             if len(retrieved_chunks) == 0:
@@ -299,12 +333,14 @@ def query_campus(req: QueryRequest):
             )
 
         # 2. Generate grounded answer
+        t_gen_start = time.time()
         try:
             gen_result = generator.generate_answer(
                 query=req.query,
                 retrieved_chunks=retrieved_chunks,
                 tracer=tracer,
             )
+            generation_latency = time.time() - t_gen_start
             answer_text = gen_result.get("answer", "")
             LLM_RESPONSE_CHARS.observe(len(answer_text))
         except Exception as e:
@@ -317,12 +353,16 @@ def query_campus(req: QueryRequest):
 
         total_latency = time.time() - start_time
         doc_ids = []
+        chunk_ids = []
         retrieval_contexts = []
         for c in retrieved_chunks:
             chunk_data = c.get("chunk", {})
             did = chunk_data.get("document_id") or c.get("document_id") or c.get("doc_id")
             if did and did not in doc_ids:
                 doc_ids.append(did)
+            cid = chunk_data.get("chunk_id") or c.get("chunk_id")
+            if cid and cid not in chunk_ids:
+                chunk_ids.append(cid)
             if req.include_context:
                 ctx_body = (chunk_data.get("content") or chunk_data.get("text") or c.get("content") or c.get("text") or "").strip()
                 if ctx_body:
@@ -351,21 +391,23 @@ def query_campus(req: QueryRequest):
         )
 
         # 3. Privacy-Preserving River Online Drift Monitoring (Phase 3 MLOps)
-        try:
-            drift_monitor = get_drift_monitor()
-            obs_features = extract_query_features(
-                query=req.query,
-                retrieved_contexts=retrieved_chunks,
-                timings={
-                    "retrieval_latency_seconds": float(gen_meta.get("retrieval_latency_seconds", 0.0)),
-                    "context_assembly_latency_seconds": float(gen_meta.get("context_latency_seconds", 0.0)),
-                    "llm_generation_latency_seconds": float(gen_meta.get("generation_latency_seconds", 0.0)),
-                    "total_query_latency_seconds": float(total_latency),
-                },
-            )
-            drift_monitor.observe(obs_features, is_simulated=False)
-        except Exception as drift_err:
-            logger.warning("River drift observation warning: %s", drift_err)
+        # Guard against contaminating production drift baseline during benchmark evaluations.
+        if not req.skip_drift_monitoring and req.traffic_type != "benchmark":
+            try:
+                drift_monitor = get_drift_monitor()
+                obs_features = extract_query_features(
+                    query=req.query,
+                    retrieved_contexts=retrieved_chunks,
+                    timings={
+                        "retrieval_latency_seconds": float(retrieval_latency),
+                        "context_assembly_latency_seconds": float(gen_meta.get("context_latency_seconds", 0.0)),
+                        "llm_generation_latency_seconds": float(generation_latency),
+                        "total_query_latency_seconds": float(total_latency),
+                    },
+                )
+                drift_monitor.observe(obs_features, is_simulated=bool(req.is_synthetic))
+            except Exception as drift_err:
+                logger.warning("River drift observation warning: %s", drift_err)
 
         return QueryResponse(
             query=req.query,
@@ -377,14 +419,77 @@ def query_campus(req: QueryRequest):
             unverified_citations=val_meta.get("unverified_citations", []),
             retrieved_chunk_count=len(retrieved_chunks),
             retrieved_doc_ids=doc_ids,
+            retrieved_chunk_ids=chunk_ids,
             retrieval_context=retrieval_contexts,
             model=str(gen_meta.get("model", "")),
             provider=str(gen_meta.get("provider", "")),
             latency_seconds=round(total_latency, 3),
+            retrieval_latency_seconds=round(retrieval_latency, 4),
+            generation_latency_seconds=round(generation_latency, 4),
+            traffic_type=req.traffic_type,
         )
     finally:
         RAG_INFERENCES_IN_PROGRESS.dec()
         _INFERENCE_SEMAPHORE.release()
+
+
+@app.post("/retrieve", response_model=RetrieveResponse)
+def retrieve_campus_chunks(req: RetrieveRequest):
+    """Runs live hybrid retrieval (Qdrant dense + BM25 + exact entity + RRF) without LLM generation."""
+    t0 = time.time()
+    try:
+        retriever = get_retriever()
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=f"Retriever initialization failed: {e}",
+        )
+
+    try:
+        retrieved_chunks = retriever.retrieve(query=req.query, top_k=req.top_k)
+        elapsed = time.time() - t0
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Retrieval failed: {e}",
+        )
+
+    doc_ids: list[str] = []
+    chunk_ids: list[str] = []
+    contexts: list[str] = []
+    compact_chunks: list[dict[str, Any]] = []
+
+    for c in retrieved_chunks:
+        chunk_data = c.get("chunk", {})
+        did = chunk_data.get("document_id") or c.get("document_id") or c.get("doc_id")
+        cid = chunk_data.get("chunk_id") or c.get("chunk_id")
+        body = (chunk_data.get("content") or chunk_data.get("text") or c.get("content") or c.get("text") or "").strip()
+        if did and did not in doc_ids:
+            doc_ids.append(did)
+        if cid and cid not in chunk_ids:
+            chunk_ids.append(cid)
+        if req.include_context and body:
+            contexts.append(body)
+        compact_chunks.append(
+            {
+                "chunk_id": cid or "",
+                "document_id": did or "",
+                "score": float(c.get("rrf_score", c.get("score", 0.0)) or 0.0),
+                "text": body[:500] if req.include_context else "",
+            }
+        )
+
+    return RetrieveResponse(
+        query=req.query,
+        retrieved_chunk_count=len(retrieved_chunks),
+        retrieved_chunk_ids=chunk_ids,
+        retrieved_doc_ids=doc_ids,
+        retrieval_context=contexts,
+        chunks=compact_chunks,
+        retrieval_latency_seconds=round(elapsed, 4),
+        traffic_type=req.traffic_type,
+        is_synthetic=req.is_synthetic,
+    )
 
 
 # ==============================================================================

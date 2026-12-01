@@ -456,6 +456,111 @@ DPDP_GOVERNANCE_API_FAILURES_TOTAL = Counter(
     registry=METRICS_REGISTRY,
 )
 
+# ==============================================================================
+# 13. Unified 40-Question Benchmark & Controlled Drift Pipeline Metrics (Zero PII)
+# ==============================================================================
+
+BENCHMARK_QUESTIONS_TOTAL = Gauge(
+    "benchmark_questions_total",
+    "Total questions configured in the latest 40-question RAG benchmark run",
+    registry=METRICS_REGISTRY,
+)
+
+BENCHMARK_QUESTIONS_COMPLETED_TOTAL = Gauge(
+    "benchmark_questions_completed_total",
+    "Total questions successfully completed in the latest RAG benchmark run",
+    registry=METRICS_REGISTRY,
+)
+
+BENCHMARK_EVALUATION_FAILURES_TOTAL = Gauge(
+    "benchmark_evaluation_failures_total",
+    "Total question evaluation or inference failures in the latest RAG benchmark run",
+    registry=METRICS_REGISTRY,
+)
+
+BENCHMARK_AVERAGE_CORRECTNESS = Gauge(
+    "benchmark_average_correctness",
+    "Average keyword/answer correctness score across completed benchmark questions (0.0 to 1.0)",
+    registry=METRICS_REGISTRY,
+)
+
+BENCHMARK_AVERAGE_FAITHFULNESS = Gauge(
+    "benchmark_average_faithfulness",
+    "Average faithfulness / grounding score across completed benchmark questions (0.0 to 1.0)",
+    registry=METRICS_REGISTRY,
+)
+
+BENCHMARK_AVERAGE_RETRIEVAL_LATENCY_SECONDS = Gauge(
+    "benchmark_average_retrieval_latency_seconds",
+    "Average hybrid retrieval latency in seconds across completed benchmark questions",
+    registry=METRICS_REGISTRY,
+)
+
+BENCHMARK_AVERAGE_GENERATION_LATENCY_SECONDS = Gauge(
+    "benchmark_average_generation_latency_seconds",
+    "Average local LLM generation latency in seconds across completed benchmark questions",
+    registry=METRICS_REGISTRY,
+)
+
+BENCHMARK_RETRIEVAL_HIT_RATE = Gauge(
+    "benchmark_retrieval_hit_rate",
+    "Fraction of benchmark questions where at least one verified source document/chunk was retrieved (0.0 to 1.0)",
+    registry=METRICS_REGISTRY,
+)
+
+BENCHMARK_LAST_RUN_TIMESTAMP_SECONDS = Gauge(
+    "benchmark_last_run_timestamp_seconds",
+    "Unix timestamp of the latest completed 40-question RAG benchmark run",
+    registry=METRICS_REGISTRY,
+)
+
+BENCHMARK_HISTORICAL_RUNS_TOTAL = Gauge(
+    "benchmark_historical_runs_total",
+    "Total preserved historical benchmark run directories under results/benchmark",
+    registry=METRICS_REGISTRY,
+)
+
+DRIFT_QUERIES_PROCESSED_TOTAL = Gauge(
+    "drift_queries_processed_total",
+    "Total queries processed in the controlled 3-phase River drift pipeline by phase",
+    ["phase"],
+    registry=METRICS_REGISTRY,
+)
+
+DRIFT_EVENTS_TOTAL = Gauge(
+    "drift_events_total",
+    "Total statistical drift events detected in the controlled 3-phase River drift pipeline by phase",
+    ["phase"],
+    registry=METRICS_REGISTRY,
+)
+
+DRIFT_DETECTOR_OBSERVATIONS_TOTAL = Gauge(
+    "drift_detector_observations_total",
+    "Total detector feature observations recorded in the controlled River drift pipeline by detector type",
+    ["detector"],
+    registry=METRICS_REGISTRY,
+)
+
+DRIFT_SIMULATION_BATCHES_TOTAL = Gauge(
+    "drift_simulation_batches_total",
+    "Total completed controlled 3-phase drift evaluation batches",
+    registry=METRICS_REGISTRY,
+)
+
+DRIFT_PHASE_MEAN_QUERY_WORDS = Gauge(
+    "drift_phase_mean_query_words",
+    "Mean query word length observed per controlled drift phase (baseline, normal_replay, drift_simulation)",
+    ["phase"],
+    registry=METRICS_REGISTRY,
+)
+
+DRIFT_PHASE_MEAN_RETRIEVAL_LATENCY_SECONDS = Gauge(
+    "drift_phase_mean_retrieval_latency_seconds",
+    "Mean hybrid retrieval latency in seconds observed per controlled drift phase",
+    ["phase"],
+    registry=METRICS_REGISTRY,
+)
+
 
 def get_metrics_payload() -> tuple[bytes, str]:
     """Generates the latest Prometheus metrics payload and content type."""

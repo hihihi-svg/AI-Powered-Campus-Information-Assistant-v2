@@ -1,0 +1,116 @@
+{
+  "saved_at": 1796101281.2345607,
+  "environment": "simulated",
+  "feature_stats": {
+    "query_char_len": {
+      "observations": 120,
+      "drift_count": 1,
+      "last_value": 389.0,
+      "last_drift_timestamp": 1796101249.9828806,
+      "status": "nominal"
+    },
+    "query_word_len": {
+      "observations": 120,
+      "drift_count": 1,
+      "last_value": 50.0,
+      "last_drift_timestamp": 1796101249.9828806,
+      "status": "nominal"
+    },
+    "retrieval_latency_seconds": {
+      "observations": 120,
+      "drift_count": 0,
+      "last_value": 0.577,
+      "last_drift_timestamp": null,
+      "status": "nominal"
+    },
+    "context_assembly_latency_seconds": {
+      "observations": 120,
+      "drift_count": 0,
+      "last_value": 0.0,
+      "last_drift_timestamp": null,
+      "status": "nominal"
+    },
+    "llm_generation_latency_seconds": {
+      "observations": 120,
+      "drift_count": 0,
+      "last_value": 0.0,
+      "last_drift_timestamp": null,
+      "status": "nominal"
+    },
+    "total_query_latency_seconds": {
+      "observations": 120,
+      "drift_count": 0,
+      "last_value": 0.577,
+      "last_drift_timestamp": null,
+      "status": "nominal"
+    },
+    "retrieved_chunks_count": {
+      "observations": 120,
+      "drift_count": 0,
+      "last_value": 5.0,
+      "last_drift_timestamp": null,
+      "status": "nominal"
+    },
+    "entity_count": {
+      "observations": 120,
+      "drift_count": 0,
+      "last_value": 2.0,
+      "last_drift_timestamp": null,
+      "status": "nominal"
+    },
+    "keyword_count": {
+      "observations": 120,
+      "drift_count": 1,
+      "last_value": 51.0,
+      "last_drift_timestamp": 1796101240.6538663,
+      "status": "nominal"
+    },
+    "category_index": {
+      "observations": 120,
+      "drift_count": 1,
+      "last_value": 0.0,
+      "last_drift_timestamp": 1796101257.3414395,
+      "status": "nominal"
+    }
+  },
+  "detector_configs": {
+    "query_char_len": {
+      "delta": 0.002
+    },
+    "query_word_len": {
+      "delta": 0.002
+    },
+    "retrieval_latency_seconds": {
+      "delta": 0.005
+    },
+    "context_assembly_latency_seconds": {
+      "delta": 0.005
+    },
+    "llm_generation_latency_seconds": {
+      "delta": 0.005
+    },
+    "total_query_latency_seconds": {
+      "delta": 0.005
+    },
+    "retrieved_chunks_count": {
+      "window_size": 50,
+      "stat_size": 20,
+      "alpha": 0.005
+    },
+    "entity_count": {
+      "window_size": 50,
+      "stat_size": 20,
+      "alpha": 0.005
+    },
+    "keyword_count": {
+      "window_size": 50,
+      "stat_size": 20,
+      "alpha": 0.005
+    },
+    "category_index": {
+      "window_size": 50,
+      "stat_size": 20,
+      "alpha": 0.005
+    }
+  }
+}

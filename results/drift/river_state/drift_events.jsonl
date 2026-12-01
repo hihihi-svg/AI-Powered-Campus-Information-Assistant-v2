@@ -1,0 +1,4 @@
+{"timestamp": 1796101240.6538663, "detector": "KSWIN", "feature": "keyword_count", "value": 56.0, "observation_number": 87, "is_simulated": true, "experiment_id": "sim", "config": {"window_size": 50, "stat_size": 20, "alpha": 0.005}}
+{"timestamp": 1796101249.9828806, "detector": "ADWIN", "feature": "query_char_len", "value": 395.0, "observation_number": 96, "is_simulated": true, "experiment_id": "sim", "config": {"delta": 0.002}}
+{"timestamp": 1796101249.9828806, "detector": "ADWIN", "feature": "query_word_len", "value": 52.0, "observation_number": 96, "is_simulated": true, "experiment_id": "sim", "config": {"delta": 0.002}}
+{"timestamp": 1796101257.3414395, "detector": "KSWIN", "feature": "category_index", "value": 1.0, "observation_number": 103, "is_simulated": true, "experiment_id": "sim", "config": {"window_size": 50, "stat_size": 20, "alpha": 0.005}}

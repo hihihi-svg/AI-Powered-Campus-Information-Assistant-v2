@@ -1,0 +1,529 @@
+{
+  "audit_started_utc": "2026-12-01T05:57:43.903952+00:00",
+  "audit_completed_utc": "2026-12-01T05:58:37.365008+00:00",
+  "queries": [
+    {
+      "client_request_id": "REQ-AUDIT-001",
+      "query": "What is the official postal address of RV College of Engineering?",
+      "start_utc": "2026-12-01T05:57:43.904161+00:00",
+      "end_utc": "2026-12-01T05:57:49.031716+00:00",
+      "elapsed_seconds": 5.128,
+      "http_status": 429,
+      "response_headers_has_request_id": false,
+      "response_keys": [
+        "error"
+      ],
+      "model": null,
+      "provider": null,
+      "retrieved_chunk_count": null,
+      "latency_seconds": null,
+      "retrieval_latency_seconds": null,
+      "generation_latency_seconds": null,
+      "answer_preview": ""
+    },
+    {
+      "client_request_id": "REQ-AUDIT-002",
+      "query": "Who is the Principal of RV College of Engineering?",
+      "start_utc": "2026-12-01T05:57:49.031994+00:00",
+      "end_utc": "2026-12-01T05:57:54.058138+00:00",
+      "elapsed_seconds": 5.026,
+      "http_status": 429,
+      "response_headers_has_request_id": false,
+      "response_keys": [
+        "error"
+      ],
+      "model": null,
+      "provider": null,
+      "retrieved_chunk_count": null,
+      "latency_seconds": null,
+      "retrieval_latency_seconds": null,
+      "generation_latency_seconds": null,
+      "answer_preview": ""
+    },
+    {
+      "client_request_id": "REQ-AUDIT-003",
+      "query": "What are the regular college timings at RV College of Engineering?",
+      "start_utc": "2026-12-01T05:57:54.058350+00:00",
+      "end_utc": "2026-12-01T05:58:01.013965+00:00",
+      "elapsed_seconds": 6.956,
+      "http_status": 429,
+      "response_headers_has_request_id": false,
+      "response_keys": [
+        "error"
+      ],
+      "model": null,
+      "provider": null,
+      "retrieved_chunk_count": null,
+      "latency_seconds": null,
+      "retrieval_latency_seconds": null,
+      "generation_latency_seconds": null,
+      "answer_preview": ""
+    }
+  ],
+  "backend_metrics_before": {
+    "http_requests_total{endpoint=\"/query\",method=\"POST\",status=\"429\"}": 65.0,
+    "http_requests_total{endpoint=\"/query\",method=\"POST\",status=\"200\"}": 17.0,
+    "rag_queries_total{status=\"rejected_busy\"}": 65.0,
+    "rag_queries_total{status=\"error\"}": 65.0,
+    "rag_queries_total{status=\"success\"}": 17.0,
+    "rag_query_duration_seconds_count": 82.0,
+    "rag_inferences_in_progress": 1.0,
+    "rag_retrieval_duration_seconds_count{stage=\"dense\"}": 18.0,
+    "rag_retrieval_duration_seconds_count{stage=\"bm25\"}": 18.0,
+    "rag_retrieval_duration_seconds_count{stage=\"exact_entity\"}": 18.0,
+    "rag_retrieval_duration_seconds_count{stage=\"rrf\"}": 18.0,
+    "rag_retrieval_duration_seconds_count{stage=\"context_assembly\"}": 18.0,
+    "rag_retrieved_chunks_total": 68.0,
+    "llm_generation_duration_seconds_count{model=\"Llama-3.1-8B-Instruct\",provider=\"llama_cpp\"}": 17.0,
+    "llm_response_tokens_total{model=\"Llama-3.1-8B-Instruct\"}": 2688.0
+  },
+  "backend_metrics_after": {
+    "http_requests_total{endpoint=\"/query\",method=\"POST\",status=\"429\"}": 68.0,
+    "http_requests_total{endpoint=\"/query\",method=\"POST\",status=\"200\"}": 17.0,
+    "rag_queries_total{status=\"rejected_busy\"}": 68.0,
+    "rag_queries_total{status=\"error\"}": 68.0,
+    "rag_queries_total{status=\"success\"}": 17.0,
+    "rag_query_duration_seconds_count": 85.0,
+    "rag_inferences_in_progress": 1.0,
+    "rag_retrieval_duration_seconds_count{stage=\"dense\"}": 18.0,
+    "rag_retrieval_duration_seconds_count{stage=\"bm25\"}": 18.0,
+    "rag_retrieval_duration_seconds_count{stage=\"exact_entity\"}": 18.0,
+    "rag_retrieval_duration_seconds_count{stage=\"rrf\"}": 18.0,
+    "rag_retrieval_duration_seconds_count{stage=\"context_assembly\"}": 18.0,
+    "rag_retrieved_chunks_total": 68.0,
+    "llm_generation_duration_seconds_count{model=\"Llama-3.1-8B-Instruct\",provider=\"llama_cpp\"}": 17.0,
+    "llm_response_tokens_total{model=\"Llama-3.1-8B-Instruct\"}": 2688.0
+  },
+  "backend_metrics_deltas": {
+    "http_requests_total{endpoint=\"/query\",method=\"POST\",status=\"429\"}": 3.0,
+    "rag_queries_total{status=\"error\"}": 3.0,
+    "rag_queries_total{status=\"rejected_busy\"}": 3.0,
+    "rag_query_duration_seconds_count": 3.0
+  },
+  "grafana_before": {
+    "sum(rag_queries_total)": {
+      "expr": "sum(rag_queries_total)",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {},
+          "value": 147
+        }
+      ]
+    },
+    "rag_queries_total": {
+      "expr": "rag_queries_total",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "rag_queries_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "status": "rejected_busy"
+          },
+          "value": 65
+        },
+        {
+          "labels": {
+            "__name__": "rag_queries_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "status": "error"
+          },
+          "value": 65
+        },
+        {
+          "labels": {
+            "__name__": "rag_queries_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "status": "success"
+          },
+          "value": 17
+        }
+      ]
+    },
+    "http_requests_total{endpoint=\"/query\"}": {
+      "expr": "http_requests_total{endpoint=\"/query\"}",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "http_requests_total",
+            "application": "rvce-campus-assistant",
+            "endpoint": "/query",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "method": "POST",
+            "status": "429"
+          },
+          "value": 65
+        },
+        {
+          "labels": {
+            "__name__": "http_requests_total",
+            "application": "rvce-campus-assistant",
+            "endpoint": "/query",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "method": "POST",
+            "status": "200"
+          },
+          "value": 17
+        }
+      ]
+    },
+    "llm_generation_duration_seconds_count": {
+      "expr": "llm_generation_duration_seconds_count",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "llm_generation_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "model": "Llama-3.1-8B-Instruct",
+            "provider": "llama_cpp"
+          },
+          "value": 17
+        }
+      ]
+    },
+    "rag_retrieval_duration_seconds_count": {
+      "expr": "rag_retrieval_duration_seconds_count",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "dense"
+          },
+          "value": 18
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "bm25"
+          },
+          "value": 18
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "exact_entity"
+          },
+          "value": 18
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "rrf"
+          },
+          "value": 18
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "context_assembly"
+          },
+          "value": 18
+        }
+      ]
+    },
+    "rag_query_duration_seconds_count": {
+      "expr": "rag_query_duration_seconds_count",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "rag_query_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "value": 82
+        }
+      ]
+    }
+  },
+  "grafana_after": {
+    "sum(rag_queries_total)": {
+      "expr": "sum(rag_queries_total)",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {},
+          "value": 153
+        }
+      ]
+    },
+    "rag_queries_total": {
+      "expr": "rag_queries_total",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "rag_queries_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "status": "rejected_busy"
+          },
+          "value": 68
+        },
+        {
+          "labels": {
+            "__name__": "rag_queries_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "status": "error"
+          },
+          "value": 68
+        },
+        {
+          "labels": {
+            "__name__": "rag_queries_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "status": "success"
+          },
+          "value": 17
+        }
+      ]
+    },
+    "http_requests_total{endpoint=\"/query\"}": {
+      "expr": "http_requests_total{endpoint=\"/query\"}",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "http_requests_total",
+            "application": "rvce-campus-assistant",
+            "endpoint": "/query",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "method": "POST",
+            "status": "429"
+          },
+          "value": 68
+        },
+        {
+          "labels": {
+            "__name__": "http_requests_total",
+            "application": "rvce-campus-assistant",
+            "endpoint": "/query",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "method": "POST",
+            "status": "200"
+          },
+          "value": 17
+        }
+      ]
+    },
+    "llm_generation_duration_seconds_count": {
+      "expr": "llm_generation_duration_seconds_count",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "llm_generation_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "model": "Llama-3.1-8B-Instruct",
+            "provider": "llama_cpp"
+          },
+          "value": 17
+        }
+      ]
+    },
+    "rag_retrieval_duration_seconds_count": {
+      "expr": "rag_retrieval_duration_seconds_count",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "dense"
+          },
+          "value": 18
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "bm25"
+          },
+          "value": 18
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "exact_entity"
+          },
+          "value": 18
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "rrf"
+          },
+          "value": 18
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "context_assembly"
+          },
+          "value": 18
+        }
+      ]
+    },
+    "rag_query_duration_seconds_count": {
+      "expr": "rag_query_duration_seconds_count",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "rag_query_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "value": 85
+        }
+      ]
+    }
+  },
+  "langsmith_verification": {
+    "project": "rvce-campus-assistant",
+    "endpoint": "https://api.smith.langchain.com",
+    "root_trace_count": 3,
+    "traces": [
+      {
+        "trace_id": "01a2302e-337c-7bf4-8b75-8380f57445f8",
+        "name": "RAG Query",
+        "run_type": "chain",
+        "status": "pending",
+        "start_time": "2026-12-01T05:57:43.932500+00:00",
+        "end_time": null,
+        "error": null,
+        "inputs": {
+          "query_category": null,
+          "query_id": "0d76d6ad-9906-48d3-9bd1-69ee0fff5566",
+          "retrieval_config": {
+            "alpha": 0.5,
+            "top_k": 3
+          }
+        },
+        "outputs": null,
+        "child_span_count": 0,
+        "child_span_names": [],
+        "children": []
+      },
+      {
+        "trace_id": "01a2302e-477d-7b3d-a659-6a7270abe162",
+        "name": "RAG Query",
+        "run_type": "chain",
+        "status": "pending",
+        "start_time": "2026-12-01T05:57:49.053162+00:00",
+        "end_time": null,
+        "error": null,
+        "inputs": {
+          "query_category": null,
+          "query_id": "66498a4c-4da0-4420-885f-6cd4006d5eff",
+          "retrieval_config": {
+            "alpha": 0.5,
+            "top_k": 3
+          }
+        },
+        "outputs": null,
+        "child_span_count": 0,
+        "child_span_names": [],
+        "children": []
+      },
+      {
+        "trace_id": "01a2302e-5b14-7321-9b1a-c37983ea4527",
+        "name": "RAG Query",
+        "run_type": "chain",
+        "status": "pending",
+        "start_time": "2026-12-01T05:57:54.068601+00:00",
+        "end_time": null,
+        "error": null,
+        "inputs": {
+          "query_category": null,
+          "query_id": "c5b2cd21-4e29-4c17-a127-da630510c6be",
+          "retrieval_config": {
+            "alpha": 0.5,
+            "top_k": 3
+          }
+        },
+        "outputs": null,
+        "child_span_count": 0,
+        "child_span_names": [],
+        "children": []
+      }
+    ]
+  }
+}

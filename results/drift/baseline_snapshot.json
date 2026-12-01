@@ -1,0 +1,180 @@
+{
+  "drift_batch_id": "batch_20261201_045940",
+  "dataset_version": "1.0.0",
+  "created_at_utc": "2026-12-01T05:00:11.989549+00:00",
+  "queries_processed": 40,
+  "feature_distributions": {
+    "query_char_len": {
+      "mean": 137.15,
+      "std": 30.8682,
+      "min": 83.0,
+      "max": 201.0
+    },
+    "query_word_len": {
+      "mean": 21.3,
+      "std": 4.7024,
+      "min": 11.0,
+      "max": 32.0
+    },
+    "entity_count": {
+      "mean": 1.0,
+      "std": 0.6405,
+      "min": 0.0,
+      "max": 3.0
+    },
+    "keyword_count": {
+      "mean": 21.375,
+      "std": 4.8235,
+      "min": 11.0,
+      "max": 31.0
+    },
+    "retrieved_chunks_count": {
+      "mean": 5.0,
+      "std": 0.0,
+      "min": 5.0,
+      "max": 5.0
+    },
+    "retrieval_latency_seconds": {
+      "mean": 0.7192,
+      "std": 0.4065,
+      "min": 0.2263,
+      "max": 2.3566
+    },
+    "category_index": {
+      "mean": 1.2,
+      "std": 1.3436,
+      "min": 0.0,
+      "max": 4.0
+    }
+  },
+  "detector_state_after_baseline": {
+    "query_char_len": {
+      "detector": "ADWIN",
+      "status": "nominal",
+      "observations": 40,
+      "drift_count": 0,
+      "last_value": 191.0,
+      "last_drift_timestamp": null,
+      "config": {
+        "delta": 0.002
+      },
+      "window_size": 40.0
+    },
+    "query_word_len": {
+      "detector": "ADWIN",
+      "status": "nominal",
+      "observations": 40,
+      "drift_count": 0,
+      "last_value": 28.0,
+      "last_drift_timestamp": null,
+      "config": {
+        "delta": 0.002
+      },
+      "window_size": 40.0
+    },
+    "retrieval_latency_seconds": {
+      "detector": "ADWIN",
+      "status": "nominal",
+      "observations": 40,
+      "drift_count": 0,
+      "last_value": 0.6045,
+      "last_drift_timestamp": null,
+      "config": {
+        "delta": 0.005
+      },
+      "window_size": 40.0
+    },
+    "context_assembly_latency_seconds": {
+      "detector": "ADWIN",
+      "status": "nominal",
+      "observations": 40,
+      "drift_count": 0,
+      "last_value": 0.0,
+      "last_drift_timestamp": null,
+      "config": {
+        "delta": 0.005
+      },
+      "window_size": 40.0
+    },
+    "llm_generation_latency_seconds": {
+      "detector": "ADWIN",
+      "status": "nominal",
+      "observations": 40,
+      "drift_count": 0,
+      "last_value": 0.0,
+      "last_drift_timestamp": null,
+      "config": {
+        "delta": 0.005
+      },
+      "window_size": 40.0
+    },
+    "total_query_latency_seconds": {
+      "detector": "ADWIN",
+      "status": "nominal",
+      "observations": 40,
+      "drift_count": 0,
+      "last_value": 0.6045,
+      "last_drift_timestamp": null,
+      "config": {
+        "delta": 0.005
+      },
+      "window_size": 40.0
+    },
+    "retrieved_chunks_count": {
+      "detector": "KSWIN",
+      "status": "nominal",
+      "observations": 40,
+      "drift_count": 0,
+      "last_value": 5.0,
+      "last_drift_timestamp": null,
+      "config": {
+        "window_size": 50,
+        "stat_size": 20,
+        "alpha": 0.005
+      },
+      "window_size": 50
+    },
+    "entity_count": {
+      "detector": "KSWIN",
+      "status": "nominal",
+      "observations": 40,
+      "drift_count": 0,
+      "last_value": 1.0,
+      "last_drift_timestamp": null,
+      "config": {
+        "window_size": 50,
+        "stat_size": 20,
+        "alpha": 0.005
+      },
+      "window_size": 50
+    },
+    "keyword_count": {
+      "detector": "KSWIN",
+      "status": "nominal",
+      "observations": 40,
+      "drift_count": 0,
+      "last_value": 31.0,
+      "last_drift_timestamp": null,
+      "config": {
+        "window_size": 50,
+        "stat_size": 20,
+        "alpha": 0.005
+      },
+      "window_size": 50
+    },
+    "category_index": {
+      "detector": "KSWIN",
+      "status": "nominal",
+      "observations": 40,
+      "drift_count": 0,
+      "last_value": 2.0,
+      "last_drift_timestamp": null,
+      "config": {
+        "window_size": 50,
+        "stat_size": 20,
+        "alpha": 0.005
+      },
+      "window_size": 50
+    }
+  }
+}

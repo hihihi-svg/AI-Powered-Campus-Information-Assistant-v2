@@ -42,6 +42,10 @@ services:
       - ./data/evaluation:/app/data/evaluation
       - ./data/monitoring:/app/data/monitoring
       - ./data/governance:/app/data/governance
+      - ./data/benchmark:/app/data/benchmark
+      - ./data/drift:/app/data/drift
+      - ./results:/app/results
+      - ./scripts:/app/scripts
       - ./src:/app/src
       - ./static:/app/static
       - ./tests:/app/tests

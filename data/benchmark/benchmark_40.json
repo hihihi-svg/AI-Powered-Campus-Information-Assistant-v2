@@ -1,0 +1,932 @@
+{
+  "dataset_name": "RVCE Campus Information Assistant Unified 40-Question Benchmark",
+  "dataset_version": "1.0.0",
+  "total_questions": 40,
+  "category_distribution": {
+    "campus_general": 5,
+    "academic_departments": 5,
+    "admissions_eligibility": 5,
+    "examinations_procedures": 5,
+    "campus_facilities": 5,
+    "student_services_activities": 5,
+    "policies_rules_regulations": 5,
+    "multi_document_reasoning": 5
+  },
+  "corpus_source": "data/chunks/campus_chunks.jsonl (Qdrant collection: rvce_campus_knowledge)",
+  "verification_summary": "100% programmatically verified against indexed campus chunks",
+  "questions": [
+    {
+      "question_id": "Q001",
+      "category": "campus_general",
+      "question": "Who is the Principal and who is the Vice-Principal of RV College of Engineering, and what are their official email addresses?",
+      "reference_answer": "Dr. K.N. Subramanya is the Principal (principal@rvce.edu.in) and Dr. K.S Geetha is the Vice-Principal (viceprincipal@rvce.edu.in) of RV College of Engineering.",
+      "expected_keywords": [
+        "Dr. K.N. Subramanya",
+        "principal@rvce.edu.in",
+        "Dr. K.S Geetha",
+        "viceprincipal@rvce.edu.in"
+      ],
+      "source_document": "Key Executives - RVCE Main (https://rvce.edu.in/about_us/key-executives/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_85c846dcd704_001"
+      ],
+      "source_excerpt": "te_department_page ## KEY EXECUTIVES ## Dr. K.N. Subramanya Principal principal@rvce.edu.in ## Dr. K.S Geetha Vice-Principal viceprincipal@rvce.edu.in ## Dr. M.V. Renukadevi Dean-Academics dean.academics@rvce.edu.in ## Dr. B.M. Sagar Dean-Student Affairs dean.studentaffairs@rvce.",
+      "difficulty": "easy",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q002",
+      "category": "campus_general",
+      "question": "What is the official postal address and contact phone number of RV College of Engineering?",
+      "reference_answer": "The official address is RV College of Engineering, RV Vidyanikethan Post, Mysuru Road, Bengaluru - 560 059. Contact phone numbers are +91-080-68188112 / 8111 (Fax: 91-080-6717 8011).",
+      "expected_keywords": [
+        "RV Vidyanikethan Post",
+        "Mysuru Road",
+        "560 059",
+        "68188112",
+        "8111"
+      ],
+      "source_document": "Contact RV College of Engineering (https://rvce.edu.in/contact-us/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_02f77c92d894_001"
+      ],
+      "source_excerpt": "as soon as possible. We look forward to hearing from you. RV College of Engineering ### Address: RV College of Engineering, RV Vidyanikethan Post, Mysuru Road, Bengaluru – 560 059 ### Call Us: 91-080-68188112 / 8111 ### Fax Us: 91 - 080-6717 8011 ### Email: principal@rvce.edu.in",
+      "difficulty": "easy",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q003",
+      "category": "campus_general",
+      "question": "What are the regular college timings and Saturday working schedule at RV College of Engineering?",
+      "reference_answer": "College timings are Monday to Friday from 9.00 AM to 5.00 PM, and Saturday from 9.00 AM to 1.45 PM, with classes held on the 2nd, 4th, and 5th Saturdays while 1st and 3rd Saturdays are holidays.",
+      "expected_keywords": [
+        "9.00 AM",
+        "5.00 PM",
+        "1.45 PM",
+        "2nd, 4th and 5th Saturdays",
+        "1st and 3rd Saturdays"
+      ],
+      "source_document": "FAQ - RVCE Main (https://rvce.edu.in/about_us/faq/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_c521ba37e2ea_001"
+      ],
+      "source_excerpt": "ourses. What are the college timings? - Monday to Friday: 9.00 AM to 5.00 PM - Saturday: 9.00 AM to 1.45 PM (Classes on the 2nd, 4th and 5th Saturdays; 1st and 3rd Saturdays are holidays) Is the college bus facility available? - Yes, college bus facilities are available for stude",
+      "difficulty": "easy",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q004",
+      "category": "campus_general",
+      "question": "How can someone reach RV College of Engineering by BMTC bus or Metro, and how far is the campus from Kengeri Railway Station?",
+      "reference_answer": "Take any BMTC bus travelling towards Kengeri or Bidadi and alight at the RVCE stop, or take Metro trains towards Kengeri and alight at the Pattanagere stop. The campus is nearly 4 kms from Kengeri Railway Station and nearly 13 kms from Bangalore Railway Station / Kempegowda Bus Stand / K R Market.",
+      "expected_keywords": [
+        "BMTC",
+        "RVCE stop",
+        "Pattanagere",
+        "4Kms",
+        "Kengeri"
+      ],
+      "source_document": "2-KEA-QUOTA-ADMISSION-PROCESS-FEES-DETAILS-FOR-1ST-YEAR-B.E-2026-27-1.pdf (Page 2)",
+      "source_chunk_ids": [
+        "chk_doc_pdf_pdfpage_45b8e54ffcbe_0002_001"
+      ],
+      "source_excerpt": "p. MetroTrains travellingtowardsKengeri:Alight atPattanagere stop. Distance to our campus from Bangalore Railway station/ Kempegowda Bus Stand/K R Market nearly 13 kms. Located at about 3kms from Bangalore University Gate / Rajarajeshwarinagar Arch. Distance toourcampusfromKenger",
+      "difficulty": "medium",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q005",
+      "category": "campus_general",
+      "question": "What research and consulting metrics does RVCE highlight over the last five years, including faculty PhD percentage, publications, patents, and Centres of Excellence?",
+      "reference_answer": "More than 75% of RVCE faculty hold PhDs. Over the last five years, RVCE executed over 100 government-sponsored research projects worth Rs. 10 crores, over 400 industry consultancy assignments generating Rs. 16 crores, more than 4,500 publications indexed in Scopus and Web of Science, over 100 patents filed (46 granted), 20 Centres of Excellence, 8 Centres of Competence, and over 100 MoUs.",
+      "expected_keywords": [
+        "75%",
+        "100",
+        "10 crores",
+        "16 crores",
+        "4500",
+        "46 granted",
+        "20 Centres of Excellence"
+      ],
+      "source_document": "Research & Consulting - RVCE Main (https://rvce.edu.in/research_consulting/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_256917a754d4_001"
+      ],
+      "source_excerpt": "t society, industry, and academia. With more than 75% of the faculty holding PhDs, RVCE nurtures a strong research culture across emerging and high-impact domains such as materials science, quantum technologies, sensors, computer vision, artificial intelligence, electric vehicles",
+      "difficulty": "medium",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q006",
+      "category": "academic_departments",
+      "question": "When was the Department of Computer Science and Engineering established at RVCE, and what B.E. specialisations does it offer?",
+      "reference_answer": "Established in 1984, the Department of Computer Science and Engineering offers B.E. in Computer Science (since 1984), along with specialisations in Data Science and Cyber Security (from 2022-23) and Artificial Intelligence and Machine Learning (from 2024-25).",
+      "expected_keywords": [
+        "1984",
+        "Data Science",
+        "Cyber Security",
+        "2022-23",
+        "Artificial Intelligence and Machine Learning",
+        "2024-25"
+      ],
+      "source_document": "About the Department - Computer Science and Engineering (https://rvce.edu.in/department/cse/about_the_department/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_462415ab256b_001"
+      ],
+      "source_excerpt": "ngineering Ideas into Digital Realities Established in 1984, the Department of Computer Science and Engineering offers B.E. degrees in Computer Science (since 1984), with specialisations in Data Science and Cyber Security (from 2022-23) and Artificial Intelligence and Machine Lea",
+      "difficulty": "easy",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q007",
+      "category": "academic_departments",
+      "question": "When was the Department of Artificial Intelligence and Machine Learning established at RVCE, how did its intake increase, and what was it rebranded to in 2024?",
+      "reference_answer": "The Department of Artificial Intelligence & Machine Learning was established in 2021 with an initial intake of 60 students, which increased to 120 in 2023. From the academic year 2024, it was rebranded as Computer Science Engineering (Artificial Intelligence and Machine Learning).",
+      "expected_keywords": [
+        "2021",
+        "60",
+        "120",
+        "2023",
+        "2024",
+        "Computer Science Engineering (Artificial Intelligence and Machine Learning)"
+      ],
+      "source_document": "AI & ML Dept - RVCE Bengaluru (https://rvce.edu.in/department/ai_ml/about_the_department/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_9c7eda3672a9_001"
+      ],
+      "source_excerpt": "lligence & Machine Learning at RVCE was established in 2021 with an initial intake of 60 students, which increased to 120 in 2023 due to rising demand. The programme builds a strong foundation in computer science engineering with focused training in Artificial Intelligence, Machi",
+      "difficulty": "medium",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q008",
+      "category": "academic_departments",
+      "question": "What degree programmes, intake capacities, and average placement package are offered by RVCE's Information Science and Engineering Department?",
+      "reference_answer": "The Department of Information Science and Engineering offers a B.E. programme (intake 135), M.Tech in Software Engineering and Information Technology (18 each), and research programmes (M.Sc. Engg., Ph.D., and Integrated Ph.D.), with placements averaging Rs. 18 LPA.",
+      "expected_keywords": [
+        "135",
+        "Software Engineering",
+        "Information Technology",
+        "18",
+        "18 LPA"
+      ],
+      "source_document": "About dept - Information Science and Engineering (https://rvce.edu.in/department/ise/about_dept/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_43dba307f243_001"
+      ],
+      "source_excerpt": "cience and Engineering at RVCE offers a B.E. programme (Intake: 135), M.Tech in Software Engineering and Information Technology (18 each), and research programmes including M.Sc. (Engg.), Ph.D. and Integrated Ph.D. With a focus on AI, IoT, Cloud Computing and Cybersecurity, the c",
+      "difficulty": "medium",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q009",
+      "category": "academic_departments",
+      "question": "When was the MCA Department at RVCE established, what is its sanctioned intake, and what is its NBA accreditation record?",
+      "reference_answer": "Established in 1997 as RVCE's first postgraduate programme and affiliated with VTU Belagavi, the autonomous MCA programme (autonomous since 2016) has a sanctioned intake of 120 and holds four NBA accreditations (current validity 2021-2026).",
+      "expected_keywords": [
+        "1997",
+        "120",
+        "four NBA accreditations",
+        "2021",
+        "2026",
+        "VTU"
+      ],
+      "source_document": "About the Department of MCA | RVCE (https://rvce.edu.in/department/mca/about_the_department/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_f1d59a8e86bc_001"
+      ],
+      "source_excerpt": "mpowering Innovators in the Digital Age Established in 1997, RV College of Engineering's MCA Department was its first postgraduate programme. Affiliated with VTU, Belagavi, it offers MCA, M.Sc. by Research, and Ph.D. in Computer Applications. The autonomous MCA programme (since 2",
+      "difficulty": "medium",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q010",
+      "category": "academic_departments",
+      "question": "When was the Electronics and Communication Engineering Department at RVCE established, and which undergraduate and postgraduate programmes does it offer?",
+      "reference_answer": "Established in 1972 under Bangalore University and autonomous since 2007 (affiliated to VTU, Belagavi), the ECE Department offers a B.E. undergraduate programme, an M.Tech postgraduate programme in VLSI Design and Embedded Systems, and research programmes.",
+      "expected_keywords": [
+        "1972",
+        "2007",
+        "VTU",
+        "VLSI Design and Embedded Systems",
+        "M.Tech"
+      ],
+      "source_document": "About department - Electronics and Communication Engineering (https://rvce.edu.in/department/ece/about_department/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_20cb71a4d4a0_001"
+      ],
+      "source_excerpt": "ent Where Circuits Forge Connection The Electronics and Communication Engineering Department, established in 1972 under Bangalore University. The Department with autonomy since 2007 is affiliated to Visvesvaraya Technological University (VTU), Belagavi. The Department offers a hi",
+      "difficulty": "easy",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q011",
+      "category": "admissions_eligibility",
+      "question": "What are the academic eligibility criteria for General Merit and SC/ST/OBC Karnataka candidates applying to 4-year B.E. programmes at RVCE?",
+      "reference_answer": "Candidates must have passed 2nd PUC / 12th Standard or equivalent with English as one of the languages. General Merit candidates need at least 45% aggregate marks in Physics and Mathematics (compulsory) plus Chemistry/Biotechnology/Biology/Computer Science/Electronics (optional), while SC/ST and OBC (Cat-I, 2A, 2B, 3A, 3B) candidates of Karnataka need at least 40% aggregate marks.",
+      "expected_keywords": [
+        "45%",
+        "40%",
+        "Physics",
+        "Mathematics",
+        "English",
+        "2nd PUC"
+      ],
+      "source_document": "Admissions - RVCE Main (https://rvce.edu.in/admissions/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_dc0a78db861d_001"
+      ],
+      "source_excerpt": "with English as one of the languages. - Minimum 45% aggregate marks in Physics and Mathematics (compulsory) plus Chemistry / Biotechnology / Biology / Computer Science / Electronics (optional). ## 2. For SC / ST & OBC (Cat-I, 2A, 2B, 3A, 3B) Candidates of Karnataka: - A candidate",
+      "difficulty": "easy",
+      "answer_type": "eligibility",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q012",
+      "category": "admissions_eligibility",
+      "question": "Does RVCE conduct its own entrance examination or accept JEE Mains scores for B.E. admission, and what are the official admission modes?",
+      "reference_answer": "No, RVCE does not conduct its own entrance examination and does not consider JEE Mains scores. Admission is granted through KEA counselling, COMEDK counselling for merit seats, or the Management Quota.",
+      "expected_keywords": [
+        "not conduct",
+        "JEE Mains",
+        "not considered",
+        "KEA",
+        "COMEDK",
+        "Management Quota"
+      ],
+      "source_document": "FAQ - RVCE Main (https://rvce.edu.in/about_us/faq/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_c521ba37e2ea_001"
+      ],
+      "source_excerpt": "wn entrance exam or consider JEE Mains? RVCE does not conduct any entrance examination and does not consider JEE Mains scores. When do classes begin? Classes commence as per the academic calendar issued by the Government and our University. The exact dates will be shared on our w",
+      "difficulty": "easy",
+      "answer_type": "eligibility",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q013",
+      "category": "admissions_eligibility",
+      "question": "What are the eligibility requirements and counselling pathway for Lateral Entry admission to 2nd year (3rd semester) B.E. programmes at RVCE?",
+      "reference_answer": "Candidates who passed a Diploma or equivalent examination with at least 45% aggregate marks across all subjects in the final year (5th and 6th semesters) are eligible (minimum 40% for SC, ST, and Backward Class candidates of Karnataka). Admissions are done through KEA counselling under DCET.",
+      "expected_keywords": [
+        "Diploma",
+        "45%",
+        "40%",
+        "5th and 6th semesters",
+        "KEA",
+        "DCET"
+      ],
+      "source_document": "Admissions - RVCE Main (https://rvce.edu.in/admissions/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_dc0a78db861d_002"
+      ],
+      "source_excerpt": "rogramme is open to candidates who have passed a Diploma examination or equivalent examination with a minimum of 45% aggregate marks across all subjects in the final year (5th and 6th semesters). - For SC, ST and Backward Class candidates of Karnataka, a minimum of 40% aggregate",
+      "difficulty": "medium",
+      "answer_type": "eligibility",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q014",
+      "category": "admissions_eligibility",
+      "question": "What are the Management Quota 10th, 11th, and 12th marks eligibility requirements and the total 4-year tuition fee for B.E. Computer Science & Engineering for 2026-27?",
+      "reference_answer": "Management Quota candidates must secure at least 70% separately in Science and Mathematics in 10th Std, 65% separately in Maths and Physics in 11th Std, and 60% separately in Physics and Mathematics in 12th Std (if results are announced). For A.Y. 2026-27, B.E. Computer Science & Engineering tuition fees are Rs. 36 lakhs in 1st year and Rs. 13 lakhs per year in 2nd-4th years, totalling Rs. 75 lakhs (excluding approximately Rs. 65,000/year other fees).",
+      "expected_keywords": [
+        "70%",
+        "65%",
+        "60%",
+        "36",
+        "13",
+        "75"
+      ],
+      "source_document": "1ST-YEAR-BE-PROGRAM-MANAGEMENT-QUOTA-ADMISSION-2026-27.pdf (Page 1)",
+      "source_chunk_ids": [
+        "chk_doc_pdf_pdfpage_896e0c954203_0001_001"
+      ],
+      "source_excerpt": "ical Engineering 4.5 4.5 6 4.5 4.5 18 7 ComputerScience&Engineering 36 13 13 13 75 8 Electronics&TelecommunicationEngineering 8 8 8 8 32 9 Biotechnology 10 6 6 6 28 35 10 AerospaceEngineering 11 8 8 8 ComputerScience&Engineering(Artificial 11 31 12 12 12 67 IntelligenceandMachine",
+      "difficulty": "medium",
+      "answer_type": "eligibility",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q015",
+      "category": "admissions_eligibility",
+      "question": "Where do 1st-year B.E. KEA quota candidates report for physical admission verification at RVCE, and how much Skill Lab / balance fee must Karnataka students pay?",
+      "reference_answer": "KEA quota candidates report at the Civil Engineering Department, 1st Floor, Room No. CE-205/204, RVCE with their KEA confirmation slip, verification slip, and original documents. Karnataka students pay Rs. 20,000 towards Skill Lab fees (Rs. 0 balance VTU fees) via DD in favour of The Principal, RV College of Engineering, payable at Bengaluru.",
+      "expected_keywords": [
+        "Civil Engineering Department",
+        "CE-205",
+        "20,000",
+        "Skill Lab",
+        "The Principal, RV College of Engineering"
+      ],
+      "source_document": "2-KEA-QUOTA-ADMISSION-PROCESS-FEES-DETAILS-FOR-1ST-YEAR-B.E-2026-27-1.pdf (Page 1)",
+      "source_chunk_ids": [
+        "chk_doc_pdf_pdfpage_45b8e54ffcbe_0001_001"
+      ],
+      "source_excerpt": "red,alongwithMobile Numberused togetOTP Report atCivil EngineeringDepartment,1stFloorRoomNo:CE-205/204,RVcE. VerificationofKEAconfirmationslipissuedbyrespectiveAuthorities,alongwithoriginaldocumentswill be done Step 2:Skill Lab fees and if any balance fees are there,has tobe paid",
+      "difficulty": "medium",
+      "answer_type": "procedural",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q016",
+      "category": "examinations_procedures",
+      "question": "Who is the Controller of Examination and who is the Deputy CoE at RVCE, and what are their official email addresses?",
+      "reference_answer": "Dr. V. Anantharama is the Controller of Examination (coe@rvce.edu.in) and Dr. Avadhani D N is the Deputy CoE & Associate Professor of Physics (dy.coe@rvce.edu.in).",
+      "expected_keywords": [
+        "Dr. V. Anantharama",
+        "coe@rvce.edu.in",
+        "Dr. Avadhani D N",
+        "dy.coe@rvce.edu.in"
+      ],
+      "source_document": "Key Executives - RVCE Main (https://rvce.edu.in/about_us/key-executives/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_85c846dcd704_001",
+        "chk_doc_rvcesite_85c846dcd704_002"
+      ],
+      "source_excerpt": "evelopment dean.research@rvce.edu.in ## Dr. V. Anantharama Controller of Examination coe@rvce.edu.in ## Dr. Ramakanth Kumar P Dean-CSE Cluster dean.csecluster@rvce.edu.in ## Dr. K Sreelakshmi Dean PG Studies (Circuit Programs) dean.circuit@rvce.edu.in ## Dr. Radhakrishna Dean PG",
+      "difficulty": "easy",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q017",
+      "category": "examinations_procedures",
+      "question": "What examination and academic details are published under the B.E. Higher Semesters section on RVCE's Academic Circular page?",
+      "reference_answer": "For B.E. students in their 3rd through 8th semesters, the Academic Circular page publishes internal assessment (CIE) and semester-end examination (SEE) timetables, course registration procedures, academic calendar updates, and details for degree/certificate verification.",
+      "expected_keywords": [
+        "3rd through 8th semesters",
+        "CIE",
+        "SEE",
+        "course registration",
+        "academic calendar",
+        "certificate verification"
+      ],
+      "source_document": "Academic Circular - RVCE Main (https://rvce.edu.in/academic-circular/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_434a86c2c605_001"
+      ],
+      "source_excerpt": "e provides comprehensive information on internal assessment (CIE) and semester-end examination (SEE) timetables, course registration procedures, academic calendar updates, and details for degree/certificate verification. Read More ## M.Tech & MCA Stay informed about all academic",
+      "difficulty": "easy",
+      "answer_type": "list",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q018",
+      "category": "examinations_procedures",
+      "question": "What late fee fine applies to higher-semester B.E. fee payments after the due date, how do students pay online, and where must NEFT/RTGS receipts be emailed?",
+      "reference_answer": "Students pay higher-semester fees online through the SAP student portal using their SAP Student ID and password. A late fine of Rs. 100 per day is levied after the due date. Students paying via NEFT/RTGS must email the transaction details to fee@rvce.edu.in with a CC to accounts@rvce.edu.in so an official receipt can be generated.",
+      "expected_keywords": [
+        "SAP",
+        "Rs.100 per day",
+        "fee@rvce.edu.in",
+        "accounts@rvce.edu.in",
+        "NEFT"
+      ],
+      "source_document": "UG-Higher-Semester-Fee-Circular_2025.pdf (Page 1)",
+      "source_chunk_ids": [
+        "chk_doc_pdf_pdfpage_22e61ca6413e_0001_001"
+      ],
+      "source_excerpt": "iod is 29.09.2025 to 15.10.2025. (Note: A fine of Rs.100 per day will be levied for the payment of fee after the due date) Onlinepaymentlinkhttps://wds-prd.rvei.edu.in:4430/sap/bc/ui5ui5/ui2/ushell/shells/abap/Fiorilaunchpad.html FeestructurehasbeenattachedasAnnexureI. User manua",
+      "difficulty": "medium",
+      "answer_type": "procedural",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q019",
+      "category": "examinations_procedures",
+      "question": "What academic services and examination permissions are affected if higher-semester UG students do not clear their fees by the extended circular deadline?",
+      "reference_answer": "Fee payment is directly linked to the issuance of certificates, generation of hall tickets, and eligibility to appear for practical and theory examinations; students who fail to pay within the extended deadline risk disruption to classes, examinations, and academic activities.",
+      "expected_keywords": [
+        "certificates",
+        "hall tickets",
+        "practical",
+        "theory examinations",
+        "10.10.2026"
+      ],
+      "source_document": "Fee-payment-extension-circular-28.09.26.pdf (Page 1)",
+      "source_chunk_ids": [
+        "chk_doc_pdf_pdfpage_8c1029cccf06_0001_001"
+      ],
+      "source_excerpt": "arious academic services, including the issuance of certificates, generation of hall tickets, and eligibility to appear for practical and theory examinations, all students are advised toclear their dues within the extended deadline to avoid any inconvenience or disruption to thei",
+      "difficulty": "medium",
+      "answer_type": "procedural",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q020",
+      "category": "examinations_procedures",
+      "question": "What is the 3-year structure for full-time Ph.D. research scholars at RVCE, and how many daily hours of structured research work are expected?",
+      "reference_answer": "Year 1 covers enrollment, guide allocation, mandatory VTU coursework (Research Methodology and domain subjects), literature survey, and synopsis presentation; Year 2 covers experimental/theoretical research, data collection/simulation, progress seminars to RAC/Guide, and paper submission; Year 3 covers advanced analysis, VTU publications, thesis drafting and submission, and viva-voce. Full-time scholars are expected to perform a minimum of 4-6 hours of structured research work daily.",
+      "expected_keywords": [
+        "Year 1",
+        "VTU coursework",
+        "Research Methodology",
+        "Year 2",
+        "Year 3",
+        "viva-voce",
+        "4–6 hours"
+      ],
+      "source_document": "Admissions - RVCE Main (https://rvce.edu.in/admissions/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_dc0a78db861d_004"
+      ],
+      "source_excerpt": "-time scholars: | | | --- | --- | | 1 | Minimum 4–6 hours of structured research work daily | | 2 | Mandatory participation in Q1 journals, conferences, and ongoing projects | | 3 | Contribution to publications, patents, prototypes, or industry solutions | | 4 | Academic assistan",
+      "difficulty": "medium",
+      "answer_type": "procedural",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q021",
+      "category": "campus_facilities",
+      "question": "Since which year has the RVCE Library operated, how many resources does it house, and who is the Librarian?",
+      "reference_answer": "The RVCE Library has served as an academic hub since 1963 with over 189,000 print and digital resources including e-books, international journals, and multimedia available both on-campus and remotely. Dr. Sridevi TR is the Librarian (librarian@rvce.edu.in).",
+      "expected_keywords": [
+        "1963",
+        "189,000",
+        "e-books",
+        "Dr. Sridevi TR",
+        "librarian@rvce.edu.in"
+      ],
+      "source_document": "Library - RVCE Main & Key Executives - RVCE Main",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_a5cd4ffa48ef_001",
+        "chk_doc_rvcesite_85c846dcd704_002"
+      ],
+      "source_excerpt": "es / website_facilities_page ## Library Since 1963, our library has served as a premier academic hub with over 189,000 resources. Access a vast collection of print and digital materials, including e-books, international journals and multimedia—available both on-campus and remotel",
+      "difficulty": "easy",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q022",
+      "category": "campus_facilities",
+      "question": "What is the name of the RVCE campus food court, how many people can it seat, and what food safety standards does it follow?",
+      "reference_answer": "The RVCE food court is named Cafe Mingos. It spans two floors with indoor and outdoor seating for over 1,000 people, serves North Indian, South Indian, Chinese, burgers, sandwiches, chats, and beverages, and strictly adheres to FSSAI guidelines.",
+      "expected_keywords": [
+        "Cafe Mingos",
+        "two floors",
+        "1,000",
+        "FSSAI"
+      ],
+      "source_document": "Food Court - RVCE Main (https://rvce.edu.in/facilities/food-court/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_daf0f2087ad5_001"
+      ],
+      "source_excerpt": "rt Our vibrant and spacious food court, Cafe Mingos, spans two floors with indoor and outdoor seating for over 1,000 people. Designed for the entire campus community, it offers a pleasant dining experience with a diverse menu and well-trained staff. ## Cuisines A wide variety inc",
+      "difficulty": "easy",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q023",
+      "category": "campus_facilities",
+      "question": "What outdoor sports, indoor games, and gymnasium amenities are available at RVCE's Sports and Gymnatorium?",
+      "reference_answer": "Outdoor facilities include grounds and courts for cricket, football, basketball, volleyball, tennis, and athletics; indoor facilities include badminton, table tennis, chess, and carrom; the modern gymnasium offers fitness machines, free weights, cardio equipment, and professional trainers.",
+      "expected_keywords": [
+        "cricket",
+        "football",
+        "basketball",
+        "badminton",
+        "table tennis",
+        "chess",
+        "gymnasium"
+      ],
+      "source_document": "Sports and Gymnatorium - RVCE Main (https://rvce.edu.in/facilities/sports_and_gymnatorium/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_9d4d935d817c_001"
+      ],
+      "source_excerpt": "Well-maintained grounds and courts for cricket, football, basketball, volleyball, tennis and athletics. ## Indoor Facilities Spaces for badminton, table tennis, chess, carrom and other recreational activities for year-round engagement. ## Modern Gymnasium Equipped with fitness m",
+      "difficulty": "easy",
+      "answer_type": "list",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q024",
+      "category": "campus_facilities",
+      "question": "Are RVCE hostels located inside the campus, are rooms air-conditioned, what sharing options exist, and can students book hostels in advance?",
+      "reference_answer": "Yes, all hostels are located within the RVCE campus. Rooms are not air-conditioned and are typically on a twin-sharing or triple-sharing basis. Hostel bookings can be made only after the final admission process on campus is completed; advance bookings before admission are not permitted.",
+      "expected_keywords": [
+        "within the college campus",
+        "not air-conditioned",
+        "twin-sharing",
+        "triple-sharing",
+        "after the final admission"
+      ],
+      "source_document": "FAQ - RVCE Main (https://rvce.edu.in/about_us/faq/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_c521ba37e2ea_001"
+      ],
+      "source_excerpt": "on? Accommodation depends on room size. Rooms are typically on a twin-sharing or triple-sharing basis. Are hostels located within the campus? Yes, all hostels are located within the college campus for student convenience and safety. Are hostel rooms air-conditioned? No, hostel ro",
+      "difficulty": "medium",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q025",
+      "category": "campus_facilities",
+      "question": "What floor area and rooms are available in RVCE's Department of Placement & Training office?",
+      "reference_answer": "The Placement Office spans 739 sq. mts and includes 1 Seminar Hall (70 seats with audio-video and Wi-Fi), 6 interview rooms, 2 Conference/Group Discussion rooms, a Placement Officer's room, staff room, pantry room, reception area, library, and LAN networking with 22 data points.",
+      "expected_keywords": [
+        "739",
+        "70",
+        "6 interview rooms",
+        "2",
+        "Seminar Hall",
+        "22 data points"
+      ],
+      "source_document": "RVCE Bengaluru | Placement & Training Opportunities (https://rvce.edu.in/placement_and_training/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_1b5147e2e506_002"
+      ],
+      "source_excerpt": "ing etc) ## Infrastructure & Facilities Placement office has total 739 Sq. mts floor area, consisting of 1 Seminar Hall of 70 seating capacity with audio video facilities, Placement officer's room, pantry room, staff room, reception area, Library, 6 interview rooms, 2 Group Discu",
+      "difficulty": "medium",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q026",
+      "category": "student_services_activities",
+      "question": "When was the IEEE RVCE Student Branch established, how many members does it have, and what activities does it conduct?",
+      "reference_answer": "Established in 2017 with the support of the IEEE Bangalore Section, the IEEE RVCE Student Branch has over 250 members and organizes workshops, seminars, technical talks, webinars, research projects, and professional leadership activities.",
+      "expected_keywords": [
+        "2017",
+        "IEEE Bangalore Section",
+        "250",
+        "workshops",
+        "seminars"
+      ],
+      "source_document": "IEEE RVCE - RVCE Main (https://rvce.edu.in/ieee-rvce/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_7327e55939ef_001"
+      ],
+      "source_excerpt": "ee-rvce.org/#/) ## History of IEEE RVCE Established in 2017 with the support of the IEEE Bangalore Section. The IEEE RVCE Student Branch has grown from a small group of passionate students to a thriving community of over 250 members. Over the years, we have consistently fostered",
+      "difficulty": "easy",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q027",
+      "category": "student_services_activities",
+      "question": "When was the RVCE NCC unit established, under which battalion does it operate, what is its sanctioned cadet strength, and how many parades are conducted each year?",
+      "reference_answer": "The RVCE NCC unit was established in 2008 under the 6 Karnataka Battalion NCC with a sanctioned strength of 80 cadets (35 Senior Wing and 45 Senior Division). A total of 20 parades are scheduled on Saturdays and general holidays each academic year, covering drill, weapon training, map reading, theory classes, group discussions, and leadership development.",
+      "expected_keywords": [
+        "2008",
+        "6 Karnataka Battalion",
+        "80 cadets",
+        "35",
+        "45",
+        "20 parades"
+      ],
+      "source_document": "NCC - RVCE Main (https://rvce.edu.in/ncc/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_bb27ef4f7ce0_001"
+      ],
+      "source_excerpt": "of RV College of Engineering (RVCE) was established in 2008 and functions under the 6 Karnataka Battalion NCC. The unit has a sanctioned strength of 80 cadets, comprising 35 Senior Wing (SW) cadets and 45 Senior Division (SD) cadets. Since its inception, the unit has been dedicat",
+      "difficulty": "medium",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q028",
+      "category": "student_services_activities",
+      "question": "What is the motto of NSS at RVCE, when was NSS launched in India, and what is its primary goal?",
+      "reference_answer": "The motto of NSS is 'Not Me But You'. Launched in 1969 (Gandhiji's Birth Centenary Year) under the Ministry of Youth Affairs & Sports, Govt. of India, NSS focuses on developing student personality and social and civic responsibility through community service.",
+      "expected_keywords": [
+        "Not Me But You",
+        "1969",
+        "Ministry of Youth Affairs",
+        "community service"
+      ],
+      "source_document": "National Service Scheme - NSS - RVCE Main (https://rvce.edu.in/national_service_scheme_nss/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_acb093cb2059_001"
+      ],
+      "source_excerpt": "integration and social harmony ## Motto The Motto of NSS, \"Not Me But You\", reflects the essence of democratic living and upholds the need for selfless service. NSS helps the students develop an appreciation for another person's point of view and also shows consideration to other",
+      "difficulty": "easy",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q029",
+      "category": "student_services_activities",
+      "question": "Which cultural clubs are listed under RVCE's Cultural Activities Team (CAT), and what is the mission of Kannada Sangha?",
+      "reference_answer": "Cultural clubs under CAT include Alaap, TEDxRVCE, CARV (Kannada, English, Hindi), CubeX, SATTVA, Studio Zero, DebSoc, Rotaract Club, RAAG, QuizCorp, Footprints, F/6.3 Photography, Evoke, and Entrepreneurship Cell. Kannada Sangha celebrates and preserves Kannada language, literature, and culture through cultural/literary events and translating academic and professional content into Kannada.",
+      "expected_keywords": [
+        "Alaap",
+        "TEDxRVCE",
+        "DebSoc",
+        "QuizCorp",
+        "Kannada Sangha",
+        "translating"
+      ],
+      "source_document": "Cultural Teams - RVCE Main & KANNADA SANGHA - RVCE Main",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_382e47321a55_001",
+        "chk_doc_rvcesite_999e05d085a4_001"
+      ],
+      "source_excerpt": "e.com/watch?v=pX4JtmS6gNM) At RVCE, the Cultural Activities Team (CAT) enhances student experience by providing various avenues for personal development, skill acquisition and community involvement. CAT supports students in cultivating their abilities in cultural, literary, and f",
+      "difficulty": "medium",
+      "answer_type": "list",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q030",
+      "category": "student_services_activities",
+      "question": "How many hours does RVCE's Soft Skill Training Programme cover, and what corporate merit-cum-means scholarship support is facilitated by the Placement & Training Department?",
+      "reference_answer": "The institutional Soft Skill Training Programme covers 72 hours spread over the 2nd and 3rd years of the Bachelor's degree (including 36 hours by external training partners). Placement & Training also facilitates corporate merit-cum-means scholarships worth Rs. 72,00,000 for approximately 110 beneficiaries from agencies like ABB, CTS, FFE, Devon, and Boeing.",
+      "expected_keywords": [
+        "72 Hours",
+        "2nd & 3rd year",
+        "36 hours",
+        "72,00,000",
+        "110",
+        "ABB",
+        "Boeing"
+      ],
+      "source_document": "RVCE Bengaluru | Placement & Training Opportunities (https://rvce.edu.in/placement_and_training/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_1b5147e2e506_002"
+      ],
+      "source_excerpt": "for a career in the corporate through a total of 72 Hours of Training on the different dimensions of development of individuals. The programme is spread over the 2nd & 3rd year of the Bachelors Degree programme and involves 36 hours of Training by our partners rich in experience",
+      "difficulty": "medium",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q031",
+      "category": "policies_rules_regulations",
+      "question": "Under RVCE's Anti-Ragging Policy, what online undertaking is mandatory for students and parents, and which two websites provide it?",
+      "reference_answer": "As per the 2013 Gazette of India, every student (from 1st year to final year) and their parent/guardian must submit an online anti-ragging undertaking and hand a copy to their counsellor. The two official portals are http://www.amanmovement.org/ and http://www.antiragging.in/Site/Affidavits_registration_form.aspx.",
+      "expected_keywords": [
+        "2013 Gazette of India",
+        "counsellors",
+        "amanmovement.org",
+        "antiragging.in",
+        "undertaking"
+      ],
+      "source_document": "Anti-Ragging-RVCE2.pdf (Page 1)",
+      "source_chunk_ids": [
+        "chk_doc_pdf_pdfpage_ab6a0396acb1_0001_001"
+      ],
+      "source_excerpt": "lish Anti Ragging Video Link in Kannada As per the 2013 Gazette of India, it is required to get the online anti-ragging undertaking from each student. Each student and their parent needs to take the online anti-ragging undertaking. A copy of the undertaken needs to be given to th",
+      "difficulty": "easy",
+      "answer_type": "procedural",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q032",
+      "category": "policies_rules_regulations",
+      "question": "Under which laws is ragging punishable according to RVCE's Anti-Ragging rules, and what institutional punishments apply to offenders?",
+      "reference_answer": "Ragging is a criminal offence leading to non-bailable imprisonment punishable under Section 116 of the Karnataka Education Act, 1983 and Indian Penal Code (IPC) sections (such as 109-116, 302, 305, 306, 339-347, 354, 359, 368, 448, 451, 506). Institutional punishments include expulsion/suspension from college, hostel, or mess; embossing a bold ragging statement on University degree and conduct certificates; ineligibility for placements, hostel, scholarships, and concessions; and publishing photographs on notice boards and local newspapers.",
+      "expected_keywords": [
+        "Section 116",
+        "Karnataka Education Act, 1983",
+        "Indian Penal Code",
+        "expelled",
+        "BOLD letters",
+        "placement services"
+      ],
+      "source_document": "Anti-Ragging-RVCE2.pdf (Pages 1-2)",
+      "source_chunk_ids": [
+        "chk_doc_pdf_pdfpage_ab6a0396acb1_0002_001",
+        "chk_doc_pdf_pdfpage_ab6a0396acb1_0001_001"
+      ],
+      "source_excerpt": "punishable under Section ff 116 of the Karnataka Education Act, 1983, but also under various provisions envisaged in Sections 109, 110, 111, 112, 113, 114, 115, 116,302,305,306, 339, 340, 341. 342, 343, 344, 346, 347, 354, 359, 368,448,451 and 506 of the Indian Penal Code (IPC).",
+      "difficulty": "medium",
+      "answer_type": "list",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q033",
+      "category": "policies_rules_regulations",
+      "question": "What NAAC grade, CGPA, and UGC/VTU autonomous status validity are listed on RVCE's Statutory Approvals page?",
+      "reference_answer": "RVCE's Statutory Approvals page lists NAAC Certification (2024-29) with an A+ grade and CGPA 3.39 on a 4.0 point scale, UGC & VTU Autonomy for 2024-33 (2033-34), UGC 2f & 12B approval, AICTE EOA Report 2026-27, and NBA approvals.",
+      "expected_keywords": [
+        "NAAC",
+        "A+ grade",
+        "3.39",
+        "2024-29",
+        "Autonomy",
+        "2024-33",
+        "AICTE"
+      ],
+      "source_document": "Statutory approvals - RVCE Main (https://rvce.edu.in/statutory-approvals/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_e949664ab914_001"
+      ],
+      "source_excerpt": "e-CGPA-3.39-on-4.0-point-scale.pdf) ### NAAC Certification 2024-29 A+ grade CGPA 3.39 on 4.0 Point Scale (https://rvce.edu.in/wp-content/uploads/2025/09/NAAC-Certification-2024-29-A-grade-CGPA-3.39-on-4.0-point-scale.pdf) (https://rvce.edu.in/wp-content/uploads/2026/08/RVCE-NBA-A",
+      "difficulty": "easy",
+      "answer_type": "factual",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q034",
+      "category": "policies_rules_regulations",
+      "question": "Which statutory committees are listed on RVCE's official Statutory Committees page?",
+      "reference_answer": "RVCE's Statutory Committees page lists the Governing Body, Academic Council, Board of Studies, Finance Committee, Board of Appointment (Selection Committee), Functional Committees, and Board of Exam (BoE).",
+      "expected_keywords": [
+        "Governing Body",
+        "Academic Council",
+        "Board of Studies",
+        "Finance Committee",
+        "Board of Appointment",
+        "Board of Exam"
+      ],
+      "source_document": "Statutory Committees - RVCE Main (https://rvce.edu.in/statutory-committees/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_245b3c3829c5_001"
+      ],
+      "source_excerpt": "s/2026/10/GB-Members-6.10.2026.pdf) ### Governing Body (https://rvce.edu.in/wp-content/uploads/2026/10/GB-Members-6.10.2026.pdf) (https://rvce.edu.in/wp-content/uploads/2026/11/AC-Members-List-2026-27.pdf) ### Academic Council (https://rvce.edu.in/wp-content/uploads/2026/11/AC-Me",
+      "difficulty": "easy",
+      "answer_type": "list",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q035",
+      "category": "policies_rules_regulations",
+      "question": "Which institutional policies and governance documents are published on RVCE's Policies & Documents page?",
+      "reference_answer": "The Policies & Documents page publishes Mandatory Disclosure, Statutory Approvals, Strategic Planning (2023-24 to 2027-28), Code of Conduct, Service Rules (RVEI Rule Book), Quality Policy, Research Policy, Green Audits Policy, Placement Policy, and Grievance Redressal Cell (GRC).",
+      "expected_keywords": [
+        "Mandatory Disclosure",
+        "Code of Conduct",
+        "Service Rules",
+        "Quality Policy",
+        "Research Policy",
+        "Green Audits Policy",
+        "Grievance Redressal"
+      ],
+      "source_document": "Policies & Documents - RVCE Main (https://rvce.edu.in/about_us/policies-documents/)",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_0b9482f4778b_001"
+      ],
+      "source_excerpt": "ploads/2025/09/Code-of-conduct.pdf) ### Code of Conduct (https://rvce.edu.in/wp-content/uploads/2025/09/Code-of-conduct.pdf) (https://rvce.edu.in/wp-content/uploads/2025/10/RVEI-Rule-Book-2023-v3-Updated-07-Aug-2025.pdf) ### Service Rules (https://rvce.edu.in/wp-content/uploads/2",
+      "difficulty": "medium",
+      "answer_type": "list",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q036",
+      "category": "multi_document_reasoning",
+      "question": "Who leads the Department of Placement & Training at RVCE, who are the Associate Deans with their contact details, and how many interview rooms are in the Placement Office?",
+      "reference_answer": "Dr. D. Ranganath is the Dean of Placement & Training (placement@rvce.edu.in, 080-6818-8269 / 9886130504). The Associate Deans are Dr. Shilpa D.R (adean.pnt1@rvce.edu.in, 8310360414) and Dr. Ramaa A (adean.pnt2@rvce.edu.in, 9886846831). The Placement Office has 6 interview rooms (plus 2 conference/GD rooms and a 70-seat seminar hall).",
+      "expected_keywords": [
+        "Dr. D. Ranganath",
+        "Dr. Shilpa D.R",
+        "Dr. Ramaa A",
+        "placement@rvce.edu.in",
+        "6 interview rooms"
+      ],
+      "source_document": "RVCE Placement & Training + Key Executives",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_1b5147e2e506_001",
+        "chk_doc_rvcesite_1b5147e2e506_002",
+        "chk_doc_rvcesite_85c846dcd704_002"
+      ],
+      "source_excerpt": "cement & Training ## Contact details ## Dr. D. Ranganath ## Dean - Placement & Training 9886130504 080-6818-8269 ## Dr. Shilpa D.R ## Associate Dean - Placement & Training 8310360414 080-6818-8269 / 8270 ## Dr. Ramaa A ## Associate Dean - Placement & Training 9886846831 080-6818-",
+      "difficulty": "hard",
+      "answer_type": "multi_hop",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q037",
+      "category": "multi_document_reasoning",
+      "question": "Compare the total balance fees payable at RVCE during 1st-year B.E. admission for Karnataka students admitted through KEA Quota versus COMED-K Quota, and specify the Demand Draft beneficiary.",
+      "reference_answer": "For students who studied in Karnataka, KEA Quota candidates pay Rs. 20,000 at RVCE (Rs. 20,000 Skill Lab fees + Rs. 0 balance VTU fees), whereas COMED-K Quota candidates pay Rs. 32,320 at RVCE (Rs. 20,000 Skill Lab fees + Rs. 12,320 VTU fees). For both quotas, the DD is drawn in favour of The Principal, RV College of Engineering, payable at Bengaluru.",
+      "expected_keywords": [
+        "20,000",
+        "32,320",
+        "12,320",
+        "Skill Lab",
+        "The Principal, RV College of Engineering"
+      ],
+      "source_document": "2-KEA-QUOTA & 3-COMEDK-QUOTA 1st Year B.E. Admission PDFs (2026-27)",
+      "source_chunk_ids": [
+        "chk_doc_pdf_pdfpage_45b8e54ffcbe_0001_001",
+        "chk_doc_pdf_pdfpage_3cf33e4e9fa5_0001_001"
+      ],
+      "source_excerpt": "Rs. Rs. ForStudents studied inKarnataka DD tobe taken for Rs.20,000/-,DD in favour of 20,000 0 20,000 The Principal, RV College of Engineering. PayableatBengaluru. ForStudents studied outsideKarnataka DD to be taken for Rs.21,800/-, DD in favour of KEA 1,20,320 1,20,320 20,000 18",
+      "difficulty": "hard",
+      "answer_type": "multi_hop",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q038",
+      "category": "multi_document_reasoning",
+      "question": "For a newly admitted RVCE student seeking hostel accommodation and college bus transport, what are the Boys and Girls hostel contact numbers, the hostel booking policy, and the regular college bus fee?",
+      "reference_answer": "Boys Hostel contact is 080-68188256 and Girls Hostel contacts are 080-68188165 and 080-68188166. Hostel rooms (twin/triple sharing, non-AC, on campus) can only be booked after completing final admission on campus (no advance bookings). The regular college bus fee is Rs. 40,000 (Rs. 10,500 for girls staying at Krishna Garden Hostel) via DD favouring RV COLLEGE OF ENGINEERING, payable at Bangalore.",
+      "expected_keywords": [
+        "080-68188256",
+        "080-68188165",
+        "40,000",
+        "10,500",
+        "Krishna Garden Hostel",
+        "after the final admission"
+      ],
+      "source_document": "KEA Admission PDF (Page 2) + FAQ - RVCE Main",
+      "source_chunk_ids": [
+        "chk_doc_pdf_pdfpage_45b8e54ffcbe_0002_001",
+        "chk_doc_rvcesite_c521ba37e2ea_001"
+      ],
+      "source_excerpt": "S: DDfaVouring\"RVCOLLEGEOFENGINEERING\", Rs. 40,000/- RegularCollegeBusFees PayableatBangalore. For Girls Students stayingin DDfaVOuring\"RVCOLLEGEOFENGINEERING\", Rs.10,500/- Krishna Garden Hostel Payable atBangalore. SuL&ama PRINCIPAL 157 R V College of Engineering Bangalore-56005",
+      "difficulty": "hard",
+      "answer_type": "multi_hop",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q039",
+      "category": "multi_document_reasoning",
+      "question": "Compare the founding years of RVCE's Computer Science & Engineering and Aerospace Engineering departments, and name the Dean-CSE Cluster and Head of Aerospace Engineering with their email addresses.",
+      "reference_answer": "Computer Science & Engineering was established in 1984 (with Dr. Ramakanth Kumar P as Dean-CSE Cluster, dean.csecluster@rvce.edu.in), while Aerospace Engineering was established in 2015 (with Dr. Supreeth R as Head of Department, hod.ae@rvce.edu.in).",
+      "expected_keywords": [
+        "1984",
+        "2015",
+        "Dr. Ramakanth Kumar P",
+        "dean.csecluster@rvce.edu.in",
+        "Dr. Supreeth R",
+        "hod.ae@rvce.edu.in"
+      ],
+      "source_document": "CSE About + Aerospace About + Key Executives - RVCE Main",
+      "source_chunk_ids": [
+        "chk_doc_rvcesite_462415ab256b_001",
+        "chk_doc_rvcesite_7de343c28fdb_001",
+        "chk_doc_rvcesite_85c846dcd704_001"
+      ],
+      "source_excerpt": "ators, explorers, and industry leaders. Established in 2015 with a vision to nurture future Aerospace Leaders, the Department has, over the past decade, evolved into one of the country's most prestigious and globally recognised destinations for undergraduate Aerospace Programmes.",
+      "difficulty": "hard",
+      "answer_type": "multi_hop",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    },
+    {
+      "question_id": "Q040",
+      "category": "multi_document_reasoning",
+      "question": "How do Demand Draft beneficiary names differ between COMED-K/CET quota and Management quota in the higher-semester fee circular, and who is the Dean-Academics to contact for academic queries?",
+      "reference_answer": "In the higher-semester fee circular, COMED-K and CET quota tuition and other fees are drawn in favour of 'R V College of Engineering', whereas Management quota tuition fees are drawn in favour of 'Rashtreeya Sikshana Samithi Trust' and Management quota other fees are drawn in favour of 'The Principal R V College of Engineering'. For academic queries, Dr. M.V. Renukadevi is the Dean-Academics (dean.academics@rvce.edu.in).",
+      "expected_keywords": [
+        "Rashtreeya Sikshana Samithi Trust",
+        "The Principal R V College of Engineering",
+        "Dr. M.V. Renukadevi",
+        "dean.academics@rvce.edu.in"
+      ],
+      "source_document": "UG-Higher-Semester-Fee-Circular_2025.pdf + Key Executives - RVCE Main",
+      "source_chunk_ids": [
+        "chk_doc_pdf_pdfpage_22e61ca6413e_0001_001",
+        "chk_doc_rvcesite_85c846dcd704_001"
+      ],
+      "source_excerpt": "g' Managementquota tuitionfeeinfavourof'RashtreeyaSikshanaSamithiTrust Management quota Other fee in favour of *The Principal R V College of Engineering* SukEnmruya PRINCIPAL R V CollegErir engineering Bangalore-560059 Copy to: l0g 1.Vice Principal, All HoDs to ensure the payment",
+      "difficulty": "hard",
+      "answer_type": "multi_hop",
+      "verification_status": "verified",
+      "dataset_version": "1.0.0"
+    }
+  ]
+}

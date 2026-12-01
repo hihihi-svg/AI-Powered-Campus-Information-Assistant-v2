@@ -1,0 +1,1014 @@
+{
+  "audit_started_utc": "2026-12-01T06:07:07.416108+00:00",
+  "audit_completed_utc": "2026-12-01T06:14:21.521972+00:00",
+  "queries": [
+    {
+      "client_request_id": "REQ-AUDIT-001",
+      "query": "What is the official postal address of RV College of Engineering?",
+      "start_utc": "2026-12-01T06:07:07.416777+00:00",
+      "end_utc": "2026-12-01T06:09:28.920974+00:00",
+      "elapsed_seconds": 141.504,
+      "http_status": 200,
+      "response_headers_has_request_id": false,
+      "response_keys": [
+        "query",
+        "answer",
+        "is_grounded",
+        "citation_precision",
+        "citations",
+        "verified_citations",
+        "unverified_citations",
+        "retrieved_chunk_count",
+        "retrieved_doc_ids",
+        "retrieved_chunk_ids",
+        "retrieval_context",
+        "model",
+        "provider",
+        "latency_seconds",
+        "retrieval_latency_seconds",
+        "generation_latency_seconds",
+        "traffic_type"
+      ],
+      "model": "",
+      "provider": "llama_cpp",
+      "retrieved_chunk_count": 3,
+      "latency_seconds": 141.478,
+      "retrieval_latency_seconds": 11.8684,
+      "generation_latency_seconds": 129.6015,
+      "answer_preview": "The official postal address of RV College of Engineering is:\n\nRV College of Engineering,\n\nRV Vidyanikethan Post,\n\nMysuru Road,\n\nBengaluru \u2013 "
+    },
+    {
+      "client_request_id": "REQ-AUDIT-002",
+      "query": "Who is the Principal of RV College of Engineering?",
+      "start_utc": "2026-12-01T06:09:28.921821+00:00",
+      "end_utc": "2026-12-01T06:11:05.884701+00:00",
+      "elapsed_seconds": 96.963,
+      "http_status": 200,
+      "response_headers_has_request_id": false,
+      "response_keys": [
+        "query",
+        "answer",
+        "is_grounded",
+        "citation_precision",
+        "citations",
+        "verified_citations",
+        "unverified_citations",
+        "retrieved_chunk_count",
+        "retrieved_doc_ids",
+        "retrieved_chunk_ids",
+        "retrieval_context",
+        "model",
+        "provider",
+        "latency_seconds",
+        "retrieval_latency_seconds",
+        "generation_latency_seconds",
+        "traffic_type"
+      ],
+      "model": "",
+      "provider": "llama_cpp",
+      "retrieved_chunk_count": 3,
+      "latency_seconds": 96.948,
+      "retrieval_latency_seconds": 0.9725,
+      "generation_latency_seconds": 95.9684,
+      "answer_preview": "The Principal of RV College of Engineering is not explicitly mentioned in the provided context. The context does not contain any information"
+    },
+    {
+      "client_request_id": "REQ-AUDIT-003",
+      "query": "What are the regular college timings at RV College of Engineering?",
+      "start_utc": "2026-12-01T06:11:05.885005+00:00",
+      "end_utc": "2026-12-01T06:13:44.472718+00:00",
+      "elapsed_seconds": 158.588,
+      "http_status": 200,
+      "response_headers_has_request_id": false,
+      "response_keys": [
+        "query",
+        "answer",
+        "is_grounded",
+        "citation_precision",
+        "citations",
+        "verified_citations",
+        "unverified_citations",
+        "retrieved_chunk_count",
+        "retrieved_doc_ids",
+        "retrieved_chunk_ids",
+        "retrieval_context",
+        "model",
+        "provider",
+        "latency_seconds",
+        "retrieval_latency_seconds",
+        "generation_latency_seconds",
+        "traffic_type"
+      ],
+      "model": "",
+      "provider": "llama_cpp",
+      "retrieved_chunk_count": 3,
+      "latency_seconds": 158.57,
+      "retrieval_latency_seconds": 0.451,
+      "generation_latency_seconds": 158.1143,
+      "answer_preview": "The regular college timings at RV College of Engineering are as follows:\n\n- **Day 1 (22nd Nov): 9 AM to 1:30 PM**\n- **Day 2 (29th Nov): 11:3"
+    }
+  ],
+  "backend_metrics_before": {
+    "http_requests_total{endpoint=\"/query\",method=\"POST\",status=\"429\"}": 69.0,
+    "http_requests_total{endpoint=\"/query\",method=\"POST\",status=\"200\"}": 19.0,
+    "rag_queries_total{status=\"rejected_busy\"}": 69.0,
+    "rag_queries_total{status=\"error\"}": 69.0,
+    "rag_queries_total{status=\"success\"}": 19.0,
+    "rag_query_duration_seconds_count": 88.0,
+    "rag_inferences_in_progress": 0.0,
+    "rag_retrieval_duration_seconds_count{stage=\"dense\"}": 19.0,
+    "rag_retrieval_duration_seconds_count{stage=\"bm25\"}": 19.0,
+    "rag_retrieval_duration_seconds_count{stage=\"exact_entity\"}": 19.0,
+    "rag_retrieval_duration_seconds_count{stage=\"rrf\"}": 19.0,
+    "rag_retrieval_duration_seconds_count{stage=\"context_assembly\"}": 19.0,
+    "rag_retrieved_chunks_total": 71.0,
+    "llm_generation_duration_seconds_count{model=\"Llama-3.1-8B-Instruct\",provider=\"llama_cpp\"}": 19.0,
+    "llm_response_tokens_total{model=\"Llama-3.1-8B-Instruct\"}": 3239.0
+  },
+  "backend_metrics_after": {
+    "http_requests_total{endpoint=\"/query\",method=\"POST\",status=\"429\"}": 69.0,
+    "http_requests_total{endpoint=\"/query\",method=\"POST\",status=\"200\"}": 22.0,
+    "rag_queries_total{status=\"rejected_busy\"}": 69.0,
+    "rag_queries_total{status=\"error\"}": 69.0,
+    "rag_queries_total{status=\"success\"}": 22.0,
+    "rag_query_duration_seconds_count": 91.0,
+    "rag_inferences_in_progress": 0.0,
+    "rag_retrieval_duration_seconds_count{stage=\"dense\"}": 22.0,
+    "rag_retrieval_duration_seconds_count{stage=\"bm25\"}": 22.0,
+    "rag_retrieval_duration_seconds_count{stage=\"exact_entity\"}": 22.0,
+    "rag_retrieval_duration_seconds_count{stage=\"rrf\"}": 22.0,
+    "rag_retrieval_duration_seconds_count{stage=\"context_assembly\"}": 22.0,
+    "rag_retrieved_chunks_total": 80.0,
+    "llm_generation_duration_seconds_count{model=\"Llama-3.1-8B-Instruct\",provider=\"llama_cpp\"}": 22.0,
+    "llm_response_tokens_total{model=\"Llama-3.1-8B-Instruct\"}": 3497.0
+  },
+  "backend_metrics_deltas": {
+    "http_requests_total{endpoint=\"/query\",method=\"POST\",status=\"200\"}": 3.0,
+    "llm_generation_duration_seconds_count{model=\"Llama-3.1-8B-Instruct\",provider=\"llama_cpp\"}": 3.0,
+    "llm_response_tokens_total{model=\"Llama-3.1-8B-Instruct\"}": 258.0,
+    "rag_queries_total{status=\"success\"}": 3.0,
+    "rag_query_duration_seconds_count": 3.0,
+    "rag_retrieval_duration_seconds_count{stage=\"bm25\"}": 3.0,
+    "rag_retrieval_duration_seconds_count{stage=\"context_assembly\"}": 3.0,
+    "rag_retrieval_duration_seconds_count{stage=\"dense\"}": 3.0,
+    "rag_retrieval_duration_seconds_count{stage=\"exact_entity\"}": 3.0,
+    "rag_retrieval_duration_seconds_count{stage=\"rrf\"}": 3.0,
+    "rag_retrieved_chunks_total": 9.0
+  },
+  "grafana_before": {
+    "sum(rag_queries_total)": {
+      "expr": "sum(rag_queries_total)",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {},
+          "value": 156
+        }
+      ]
+    },
+    "rag_queries_total": {
+      "expr": "rag_queries_total",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "rag_queries_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "status": "rejected_busy"
+          },
+          "value": 69
+        },
+        {
+          "labels": {
+            "__name__": "rag_queries_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "status": "error"
+          },
+          "value": 69
+        },
+        {
+          "labels": {
+            "__name__": "rag_queries_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "status": "success"
+          },
+          "value": 18
+        }
+      ]
+    },
+    "http_requests_total{endpoint=\"/query\"}": {
+      "expr": "http_requests_total{endpoint=\"/query\"}",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "http_requests_total",
+            "application": "rvce-campus-assistant",
+            "endpoint": "/query",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "method": "POST",
+            "status": "429"
+          },
+          "value": 69
+        },
+        {
+          "labels": {
+            "__name__": "http_requests_total",
+            "application": "rvce-campus-assistant",
+            "endpoint": "/query",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "method": "POST",
+            "status": "200"
+          },
+          "value": 18
+        }
+      ]
+    },
+    "llm_generation_duration_seconds_count": {
+      "expr": "llm_generation_duration_seconds_count",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "llm_generation_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "model": "Llama-3.1-8B-Instruct",
+            "provider": "llama_cpp"
+          },
+          "value": 18
+        }
+      ]
+    },
+    "rag_retrieval_duration_seconds_count": {
+      "expr": "rag_retrieval_duration_seconds_count",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "dense"
+          },
+          "value": 19
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "bm25"
+          },
+          "value": 19
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "exact_entity"
+          },
+          "value": 19
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "rrf"
+          },
+          "value": 19
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "context_assembly"
+          },
+          "value": 19
+        }
+      ]
+    },
+    "rag_query_duration_seconds_count": {
+      "expr": "rag_query_duration_seconds_count",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "rag_query_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "value": 87
+        }
+      ]
+    }
+  },
+  "grafana_after": {
+    "sum(rag_queries_total)": {
+      "expr": "sum(rag_queries_total)",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {},
+          "value": 160
+        }
+      ]
+    },
+    "rag_queries_total": {
+      "expr": "rag_queries_total",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "rag_queries_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "status": "rejected_busy"
+          },
+          "value": 69
+        },
+        {
+          "labels": {
+            "__name__": "rag_queries_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "status": "error"
+          },
+          "value": 69
+        },
+        {
+          "labels": {
+            "__name__": "rag_queries_total",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "status": "success"
+          },
+          "value": 22
+        }
+      ]
+    },
+    "http_requests_total{endpoint=\"/query\"}": {
+      "expr": "http_requests_total{endpoint=\"/query\"}",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "http_requests_total",
+            "application": "rvce-campus-assistant",
+            "endpoint": "/query",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "method": "POST",
+            "status": "429"
+          },
+          "value": 69
+        },
+        {
+          "labels": {
+            "__name__": "http_requests_total",
+            "application": "rvce-campus-assistant",
+            "endpoint": "/query",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "method": "POST",
+            "status": "200"
+          },
+          "value": 22
+        }
+      ]
+    },
+    "llm_generation_duration_seconds_count": {
+      "expr": "llm_generation_duration_seconds_count",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "llm_generation_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "model": "Llama-3.1-8B-Instruct",
+            "provider": "llama_cpp"
+          },
+          "value": 22
+        }
+      ]
+    },
+    "rag_retrieval_duration_seconds_count": {
+      "expr": "rag_retrieval_duration_seconds_count",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "dense"
+          },
+          "value": 22
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "bm25"
+          },
+          "value": 22
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "exact_entity"
+          },
+          "value": 22
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "rrf"
+          },
+          "value": 22
+        },
+        {
+          "labels": {
+            "__name__": "rag_retrieval_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend",
+            "stage": "context_assembly"
+          },
+          "value": 22
+        }
+      ]
+    },
+    "rag_query_duration_seconds_count": {
+      "expr": "rag_query_duration_seconds_count",
+      "datasource_uid": "PBFA97CFB590B2093",
+      "series": [
+        {
+          "labels": {
+            "__name__": "rag_query_duration_seconds_count",
+            "application": "rvce-campus-assistant",
+            "environment": "production",
+            "instance": "rvce-backend:8000",
+            "job": "rvce-backend"
+          },
+          "value": 91
+        }
+      ]
+    }
+  },
+  "langsmith_verification": {
+    "project": "rvce-campus-assistant",
+    "endpoint": "https://api.smith.langchain.com",
+    "root_trace_count": 3,
+    "traces": [
+      {
+        "trace_id": "01a23036-cca6-7de1-abeb-78494603f06b",
+        "name": "RAG Query",
+        "run_type": "chain",
+        "status": "pending",
+        "start_time": "2026-12-01T06:07:07.430206+00:00",
+        "end_time": null,
+        "error": null,
+        "inputs": {
+          "query_category": null,
+          "query_id": "88477776-59f9-4649-92aa-7db0898add2d",
+          "retrieval_config": {
+            "alpha": 0.5,
+            "top_k": 3
+          }
+        },
+        "outputs": null,
+        "child_span_count": 8,
+        "child_span_names": [
+          "Embedding",
+          "Dense Retrieval",
+          "BM25 Retrieval",
+          "Exact Entity Matching",
+          "RRF Fusion",
+          "Context Assembly",
+          "LLM Generation",
+          "Citation Verification"
+        ],
+        "children": [
+          {
+            "id": "01a23036-de4d-74ee-aafd-5dcc9a3bee28",
+            "parent_run_id": "01a23036-cca6-7de1-abeb-78494603f06b",
+            "name": "Embedding",
+            "run_type": "embedding",
+            "status": "pending",
+            "start_time": "2026-12-01T06:07:11.949836+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "model_name": "BAAI/bge-small-en-v1.5"
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a23036-ecd2-7fac-8953-1d40d98f1bcc",
+            "parent_run_id": "01a23036-cca6-7de1-abeb-78494603f06b",
+            "name": "Dense Retrieval",
+            "run_type": "retriever",
+            "status": "pending",
+            "start_time": "2026-12-01T06:07:15.666478+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "collection_name": "rvce_campus_knowledge",
+              "top_k": 6
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a23036-fae5-75ae-a510-2c09a843a176",
+            "parent_run_id": "01a23036-cca6-7de1-abeb-78494603f06b",
+            "name": "BM25 Retrieval",
+            "run_type": "retriever",
+            "status": "pending",
+            "start_time": "2026-12-01T06:07:19.269790+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "top_k": 6
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a23036-fafc-7038-8d9e-456f93782f59",
+            "parent_run_id": "01a23036-cca6-7de1-abeb-78494603f06b",
+            "name": "Exact Entity Matching",
+            "run_type": "tool",
+            "status": "pending",
+            "start_time": "2026-12-01T06:07:19.292574+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "detected_types": [
+                "department",
+                "year",
+                "company",
+                "course"
+              ]
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a23036-faff-75aa-b5bd-21af8698e906",
+            "parent_run_id": "01a23036-cca6-7de1-abeb-78494603f06b",
+            "name": "RRF Fusion",
+            "run_type": "tool",
+            "status": "pending",
+            "start_time": "2026-12-01T06:07:19.295288+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "k_const": 60,
+              "weights": [
+                1.0,
+                1.0,
+                0.5
+              ]
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a23036-fb13-731a-93f4-533214389256",
+            "parent_run_id": "01a23036-cca6-7de1-abeb-78494603f06b",
+            "name": "Context Assembly",
+            "run_type": "tool",
+            "status": "pending",
+            "start_time": "2026-12-01T06:07:19.315505+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "doc_count": 3
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a23038-f537-7a0b-a176-1fe847319886",
+            "parent_run_id": "01a23036-cca6-7de1-abeb-78494603f06b",
+            "name": "LLM Generation",
+            "run_type": "llm",
+            "status": "pending",
+            "start_time": "2026-12-01T06:09:28.887388+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "max_tokens": 512,
+              "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+              "provider": "llama_cpp",
+              "temperature": 0.1
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a23038-f543-732d-b113-8ba077800392",
+            "parent_run_id": "01a23036-cca6-7de1-abeb-78494603f06b",
+            "name": "Citation Verification",
+            "run_type": "tool",
+            "status": "pending",
+            "start_time": "2026-12-01T06:09:28.899207+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "total_citations": 0
+            },
+            "outputs": null
+          }
+        ]
+      },
+      {
+        "trace_id": "01a23038-f566-7a55-8cf6-abd2602f8939",
+        "name": "RAG Query",
+        "run_type": "chain",
+        "status": "pending",
+        "start_time": "2026-12-01T06:09:28.934949+00:00",
+        "end_time": null,
+        "error": null,
+        "inputs": {
+          "query_category": null,
+          "query_id": "5cf29f09-eaa5-49d3-b1c6-f41523686a90",
+          "retrieval_config": {
+            "alpha": 0.5,
+            "top_k": 3
+          }
+        },
+        "outputs": null,
+        "child_span_count": 8,
+        "child_span_names": [
+          "Embedding",
+          "Dense Retrieval",
+          "BM25 Retrieval",
+          "Exact Entity Matching",
+          "RRF Fusion",
+          "Context Assembly",
+          "LLM Generation",
+          "Citation Verification"
+        ],
+        "children": [
+          {
+            "id": "01a23038-f638-75fa-b689-088d9bec44ea",
+            "parent_run_id": "01a23038-f566-7a55-8cf6-abd2602f8939",
+            "name": "Embedding",
+            "run_type": "embedding",
+            "status": "pending",
+            "start_time": "2026-12-01T06:09:29.144075+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "model_name": "BAAI/bge-small-en-v1.5"
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a23038-f701-7a6b-bace-3b628b9bcaab",
+            "parent_run_id": "01a23038-f566-7a55-8cf6-abd2602f8939",
+            "name": "Dense Retrieval",
+            "run_type": "retriever",
+            "status": "pending",
+            "start_time": "2026-12-01T06:09:29.345861+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "collection_name": "rvce_campus_knowledge",
+              "top_k": 6
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a23038-f931-76b2-9a41-c6d3817efb9d",
+            "parent_run_id": "01a23038-f566-7a55-8cf6-abd2602f8939",
+            "name": "BM25 Retrieval",
+            "run_type": "retriever",
+            "status": "pending",
+            "start_time": "2026-12-01T06:09:29.905341+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "top_k": 6
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a23038-f932-7465-91a7-1bcb85aebf4e",
+            "parent_run_id": "01a23038-f566-7a55-8cf6-abd2602f8939",
+            "name": "Exact Entity Matching",
+            "run_type": "tool",
+            "status": "pending",
+            "start_time": "2026-12-01T06:09:29.906917+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "detected_types": [
+                "department",
+                "year",
+                "company",
+                "course"
+              ]
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a23038-f933-7f54-b019-3afa24ac552f",
+            "parent_run_id": "01a23038-f566-7a55-8cf6-abd2602f8939",
+            "name": "RRF Fusion",
+            "run_type": "tool",
+            "status": "success",
+            "start_time": "2026-12-01T06:09:29.907651+00:00",
+            "end_time": "2026-12-01T06:09:29.907932+00:00",
+            "error": null,
+            "inputs": {
+              "k_const": 60,
+              "weights": [
+                1.0,
+                1.0,
+                0.5
+              ]
+            },
+            "outputs": {
+              "candidates_before_fusion": 12,
+              "duration_seconds": 0.0,
+              "k_const": 60,
+              "results_after_fusion": 12,
+              "success": true,
+              "weights": [
+                1.0,
+                1.0,
+                0.5
+              ]
+            }
+          },
+          {
+            "id": "01a23038-f93a-7e7b-8b13-5375b18918b0",
+            "parent_run_id": "01a23038-f566-7a55-8cf6-abd2602f8939",
+            "name": "Context Assembly",
+            "run_type": "tool",
+            "status": "pending",
+            "start_time": "2026-12-01T06:09:29.914068+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "doc_count": 2
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a2303a-7010-7a79-ab51-1559d2ee9e7a",
+            "parent_run_id": "01a23038-f566-7a55-8cf6-abd2602f8939",
+            "name": "LLM Generation",
+            "run_type": "llm",
+            "status": "pending",
+            "start_time": "2026-12-01T06:11:05.872273+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "max_tokens": 512,
+              "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+              "provider": "llama_cpp",
+              "temperature": 0.1
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a2303a-7013-7ae9-a190-997c7547410c",
+            "parent_run_id": "01a23038-f566-7a55-8cf6-abd2602f8939",
+            "name": "Citation Verification",
+            "run_type": "tool",
+            "status": "pending",
+            "start_time": "2026-12-01T06:11:05.875792+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "total_citations": 0
+            },
+            "outputs": null
+          }
+        ]
+      },
+      {
+        "trace_id": "01a2303a-7029-796f-bdde-7fa5b849a1bc",
+        "name": "RAG Query",
+        "run_type": "chain",
+        "status": "pending",
+        "start_time": "2026-12-01T06:11:05.897601+00:00",
+        "end_time": null,
+        "error": null,
+        "inputs": {
+          "query_category": null,
+          "query_id": "416e3523-073e-4403-a735-aff48a0071e9",
+          "retrieval_config": {
+            "alpha": 0.5,
+            "top_k": 3
+          }
+        },
+        "outputs": null,
+        "child_span_count": 8,
+        "child_span_names": [
+          "Embedding",
+          "Dense Retrieval",
+          "BM25 Retrieval",
+          "Exact Entity Matching",
+          "RRF Fusion",
+          "Context Assembly",
+          "LLM Generation",
+          "Citation Verification"
+        ],
+        "children": [
+          {
+            "id": "01a2303a-70b2-7022-a3b9-a62c3df4258b",
+            "parent_run_id": "01a2303a-7029-796f-bdde-7fa5b849a1bc",
+            "name": "Embedding",
+            "run_type": "embedding",
+            "status": "pending",
+            "start_time": "2026-12-01T06:11:06.034300+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "model_name": "BAAI/bge-small-en-v1.5"
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a2303a-70f5-7626-b55f-b8539d3adc85",
+            "parent_run_id": "01a2303a-7029-796f-bdde-7fa5b849a1bc",
+            "name": "Dense Retrieval",
+            "run_type": "retriever",
+            "status": "pending",
+            "start_time": "2026-12-01T06:11:06.101434+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "collection_name": "rvce_campus_knowledge",
+              "top_k": 6
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a2303a-71e9-70f3-9b63-0a1d99790887",
+            "parent_run_id": "01a2303a-7029-796f-bdde-7fa5b849a1bc",
+            "name": "BM25 Retrieval",
+            "run_type": "retriever",
+            "status": "pending",
+            "start_time": "2026-12-01T06:11:06.345068+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "top_k": 6
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a2303a-71ea-7251-a52b-91ec7952e14c",
+            "parent_run_id": "01a2303a-7029-796f-bdde-7fa5b849a1bc",
+            "name": "Exact Entity Matching",
+            "run_type": "tool",
+            "status": "pending",
+            "start_time": "2026-12-01T06:11:06.346116+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "detected_types": [
+                "department",
+                "year",
+                "company",
+                "course"
+              ]
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a2303a-71eb-702c-a5e7-d5d2f1ec9b7a",
+            "parent_run_id": "01a2303a-7029-796f-bdde-7fa5b849a1bc",
+            "name": "RRF Fusion",
+            "run_type": "tool",
+            "status": "success",
+            "start_time": "2026-12-01T06:11:06.347294+00:00",
+            "end_time": "2026-12-01T06:11:06.347762+00:00",
+            "error": null,
+            "inputs": {
+              "k_const": 60,
+              "weights": [
+                1.0,
+                1.0,
+                0.5
+              ]
+            },
+            "outputs": {
+              "candidates_before_fusion": 12,
+              "duration_seconds": 0.0,
+              "k_const": 60,
+              "results_after_fusion": 12,
+              "success": true,
+              "weights": [
+                1.0,
+                1.0,
+                0.5
+              ]
+            }
+          },
+          {
+            "id": "01a2303a-71f3-7f28-b656-8c1890b6d76f",
+            "parent_run_id": "01a2303a-7029-796f-bdde-7fa5b849a1bc",
+            "name": "Context Assembly",
+            "run_type": "tool",
+            "status": "pending",
+            "start_time": "2026-12-01T06:11:06.355478+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "doc_count": 3
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a2303c-db85-7fcc-8402-0b24d246fa98",
+            "parent_run_id": "01a2303a-7029-796f-bdde-7fa5b849a1bc",
+            "name": "LLM Generation",
+            "run_type": "llm",
+            "status": "pending",
+            "start_time": "2026-12-01T06:13:44.453463+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "max_tokens": 512,
+              "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+              "provider": "llama_cpp",
+              "temperature": 0.1
+            },
+            "outputs": null
+          },
+          {
+            "id": "01a2303c-db8d-7b05-9e32-a63034e14685",
+            "parent_run_id": "01a2303a-7029-796f-bdde-7fa5b849a1bc",
+            "name": "Citation Verification",
+            "run_type": "tool",
+            "status": "pending",
+            "start_time": "2026-12-01T06:13:44.461819+00:00",
+            "end_time": null,
+            "error": null,
+            "inputs": {
+              "total_citations": 0
+            },
+            "outputs": null
+          }
+        ]
+      }
+    ]
+  }
+}
