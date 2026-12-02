@@ -47,9 +47,6 @@ from src.monitoring.metrics import (
     RAG_RETRIEVED_CHUNKS_TOTAL,
     RAG_CHUNKS_PER_QUERY,
     LLM_RESPONSE_CHARS,
-    RAG_QUALITY_GROUNDED_RESPONSES_TOTAL,
-    RAG_QUALITY_CITATION_PRECISION_LAST,
-    DPDP_GOVERNANCE_API_FAILURES_TOTAL,
     prime_error_metrics,
     get_metrics_payload,
 )
@@ -126,8 +123,6 @@ async def prometheus_http_middleware(request: Request, call_next):
         elif response.status_code >= 500:
             HTTP_SERVER_ERRORS_TOTAL.labels(endpoint=endpoint, status=status_code).inc()
             BACKEND_EXCEPTIONS_TOTAL.labels(endpoint=endpoint, exception_type="runtime_error").inc()
-        if endpoint == "/governance" and response.status_code >= 400:
-            DPDP_GOVERNANCE_API_FAILURES_TOTAL.labels(status_code=status_code).inc()
         return response
     except Exception as exc:
         elapsed = time.time() - t0
@@ -135,8 +130,6 @@ async def prometheus_http_middleware(request: Request, call_next):
         HTTP_REQUEST_DURATION_SECONDS.labels(method=method, endpoint=endpoint).observe(elapsed)
         HTTP_SERVER_ERRORS_TOTAL.labels(endpoint=endpoint, status="500").inc()
         BACKEND_EXCEPTIONS_TOTAL.labels(endpoint=endpoint, exception_type="unhandled_exception").inc()
-        if endpoint == "/governance":
-            DPDP_GOVERNANCE_API_FAILURES_TOTAL.labels(status_code="500").inc()
         raise exc
     finally:
         HTTP_REQUESTS_IN_PROGRESS.labels(method=method, endpoint=endpoint).dec()
@@ -453,16 +446,6 @@ def query_campus(req: QueryRequest, request: Request, response: Response):
         precision_val = val_meta.get("precision")
         citation_precision = round(precision_val, 3) if precision_val is not None else None
         is_grounded = gen_result.get("is_grounded", False)
-
-        # Update live quality feedback metrics (Section K)
-        try:
-            RAG_QUALITY_GROUNDED_RESPONSES_TOTAL.labels(
-                grounded="true" if is_grounded else "false"
-            ).inc()
-            if citation_precision is not None:
-                RAG_QUALITY_CITATION_PRECISION_LAST.set(float(citation_precision))
-        except Exception:
-            pass
 
         tracer.end_root(
             status_code=200,

@@ -1,0 +1,607 @@
+{
+  "evaluation_framework": "DeepEval",
+  "framework_version": "4.3.6",
+  "timestamp": "2026-12-02T19:18:57.734988Z",
+  "evaluation_source": "benchmark_40_ollama_pilot",
+  "is_mock_judge": false,
+  "judge_provider": "ollama",
+  "judge_model": "ollama:gemma3:1b",
+  "ollama_calls": 49,
+  "ollama_retries": 0,
+  "total_cases_evaluated": 5,
+  "cases_passed": 0,
+  "cases_failed": 5,
+  "cases_with_errors": 0,
+  "min_sufficient_cases": 8,
+  "sample_sufficiency": "insufficient_sample",
+  "total_duration_seconds": 2289.62,
+  "config": {
+    "judge_provider": "ollama",
+    "judge_model_name": "gemma3:1b",
+    "local_model_path": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "thresholds": {
+      "faithfulness": 0.7,
+      "answer_relevancy": 0.7,
+      "contextual_relevancy": 0.7,
+      "contextual_precision": 0.7,
+      "contextual_recall": 0.7
+    },
+    "output_dir": "/work/deep_eval/results",
+    "include_ground_truth_metrics": true,
+    "enable_langsmith_logging": true,
+    "enable_mlflow_logging": false,
+    "mlflow_experiment_name": "RVCE_DeepEval_Evaluations",
+    "allow_mock_fallback": false,
+    "min_sufficient_cases": 8,
+    "timeout_seconds": 120.0
+  },
+  "aggregates": {
+    "faithfulness": {
+      "mean_score": 0.1333,
+      "min_score": 0.0,
+      "max_score": 0.6667,
+      "threshold": 0.7,
+      "evaluated_count": 5,
+      "skipped_count": 0,
+      "error_count": 0,
+      "passed_count": 0,
+      "failed_count": 5,
+      "pass_rate": 0.0
+    },
+    "answer_relevancy": {
+      "mean_score": 0.8667,
+      "min_score": 0.6667,
+      "max_score": 1.0,
+      "threshold": 0.7,
+      "evaluated_count": 5,
+      "skipped_count": 0,
+      "error_count": 0,
+      "passed_count": 3,
+      "failed_count": 2,
+      "pass_rate": 0.6
+    },
+    "contextual_relevancy": {
+      "mean_score": 0.553,
+      "min_score": 0.3333,
+      "max_score": 0.8889,
+      "threshold": 0.7,
+      "evaluated_count": 5,
+      "skipped_count": 0,
+      "error_count": 0,
+      "passed_count": 2,
+      "failed_count": 3,
+      "pass_rate": 0.4
+    },
+    "contextual_precision": {
+      "mean_score": 1.0,
+      "min_score": 1.0,
+      "max_score": 1.0,
+      "threshold": 0.7,
+      "evaluated_count": 5,
+      "skipped_count": 0,
+      "error_count": 0,
+      "passed_count": 5,
+      "failed_count": 0,
+      "pass_rate": 1.0
+    },
+    "contextual_recall": {
+      "mean_score": 1.0,
+      "min_score": 1.0,
+      "max_score": 1.0,
+      "threshold": 0.7,
+      "evaluated_count": 5,
+      "skipped_count": 0,
+      "error_count": 0,
+      "passed_count": 5,
+      "failed_count": 0,
+      "pass_rate": 1.0
+    }
+  },
+  "overall_mean_score": 0.7106,
+  "failed_case_traces": [
+    {
+      "case_id": "Q006",
+      "average_score": 0.7429,
+      "failed_metrics": [
+        "faithfulness"
+      ],
+      "error_metrics": [],
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null
+    },
+    {
+      "case_id": "Q011",
+      "average_score": 0.7778,
+      "failed_metrics": [
+        "faithfulness"
+      ],
+      "error_metrics": [],
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null
+    },
+    {
+      "case_id": "Q021",
+      "average_score": 0.8,
+      "failed_metrics": [
+        "faithfulness",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null
+    },
+    {
+      "case_id": "Q001",
+      "average_score": 0.619,
+      "failed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null
+    },
+    {
+      "case_id": "Q016",
+      "average_score": 0.6133,
+      "failed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null
+    }
+  ],
+  "mlflow_experiment": null,
+  "mlflow_run_id": null,
+  "test_cases": [
+    {
+      "case_id": "Q006",
+      "input": "When was the Department of Computer Science and Engineering established at RVCE, and what B.E. specialisations does it offer?",
+      "actual_output": "The Department of Computer Science and Engineering at RVCE was established in 1984. It offers B.E. degrees in Computer Science, with specialisations in Data Science and Cyber Security (from 2022-23) and Artificial Intelligence and Machine Learning (from 2024-25).",
+      "expected_output": "Established in 1984, the Department of Computer Science and Engineering offers B.E. in Computer Science (since 1984), along with specialisations in Data Science and Cyber Security (from 2022-23) and Artificial Intelligence and Machine Learning (from 2024-25).",
+      "retrieval_chunk_count": 3,
+      "average_score": 0.7429,
+      "all_passed": false,
+      "failed_metrics": [
+        "faithfulness"
+      ],
+      "error_metrics": [],
+      "duration_seconds": 519.667,
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 161.595,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 93.35,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 0.7143,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 134.372,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 64.801,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 65.541,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "benchmark_run_id": "run_20261201_150336",
+        "dataset_version": "1.0.0",
+        "question_id": "Q006",
+        "category": "academic_departments",
+        "difficulty": "easy",
+        "retrieved_chunk_ids": [
+          "chk_doc_rvcesite_462415ab256b_001",
+          "chk_doc_rvcesite_449b88bb17fd_001",
+          "chk_doc_rvcesite_f1d59a8e86bc_001"
+        ],
+        "benchmark_retrieval_hit": "true",
+        "test_name": "Q006"
+      },
+      "timestamp": "2026-12-02T18:49:27.799741Z"
+    },
+    {
+      "case_id": "Q011",
+      "input": "What are the academic eligibility criteria for General Merit and SC/ST/OBC Karnataka candidates applying to 4-year B.E. programmes at RVCE?",
+      "actual_output": "The academic eligibility criteria for General Merit and SC/ST/OBC Karnataka candidates applying to 4-year B.E. programmes at RVCE are as follows:  1. For General Merit Candidates:    - A candidate must have passed 2nd PUC / 12th Standard / equivalent examination with English as one of the languages.    - Minimum 45% aggregate marks in Physics and Mathematics (compulsory) plus Chemistry / Biotechnology / Biology / Computer Science / Electronics (optional).  2. For SC/ST/OBC (Cat-I, 2A, 2B, 3A, 3B) Candidates of Karnataka:    - A candidate must have passed 2nd PUC / 12th Standard / equivalent examination with English as one of the languages.    - Minimum 40% aggregate marks in Physics and Mathematics (compulsory) plus Chemistry / Biotechnology / Biology / Computer Science / Electronics (optional).    - If the marks in Chemistry are lower, marks in Biotechnology, Biology, Computer Science or Electronics from the qualifying examination may be considered instead to meet the required aggrega",
+      "expected_output": "Candidates must have passed 2nd PUC / 12th Standard or equivalent with English as one of the languages. General Merit candidates need at least 45% aggregate marks in Physics and Mathematics (compulsory) plus Chemistry/Biotechnology/Biology/Computer Science/Electronics (optional), while SC/ST and OBC (Cat-I, 2A, 2B, 3A, 3B) candidates of Karnataka need at least 40% aggregate marks.",
+      "retrieval_chunk_count": 3,
+      "average_score": 0.7778,
+      "all_passed": false,
+      "failed_metrics": [
+        "faithfulness"
+      ],
+      "error_metrics": [],
+      "duration_seconds": 684.27,
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 172.325,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 118.457,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 0.8889,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 199.16,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 98.154,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 96.161,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "benchmark_run_id": "run_20261201_150336",
+        "dataset_version": "1.0.0",
+        "question_id": "Q011",
+        "category": "admissions_eligibility",
+        "difficulty": "easy",
+        "retrieved_chunk_ids": [
+          "chk_doc_rvcesite_dc0a78db861d_001",
+          "chk_doc_rvcesite_dc0a78db861d_002",
+          "chk_doc_rvcesite_dc0a78db861d_003"
+        ],
+        "benchmark_retrieval_hit": "true",
+        "test_name": "Q011"
+      },
+      "timestamp": "2026-12-02T19:00:52.157479Z"
+    },
+    {
+      "case_id": "Q021",
+      "input": "Since which year has the RVCE Library operated, how many resources does it house, and who is the Librarian?",
+      "actual_output": "The RVCE Library has been operational since 1963. It houses over 189,000 resources. The Librarian is Dr. T.R. Sridevi.",
+      "expected_output": "The RVCE Library has served as an academic hub since 1963 with over 189,000 print and digital resources including e-books, international journals, and multimedia available both on-campus and remotely. Dr. Sridevi TR is the Librarian ([REDACTED_EMAIL]).",
+      "retrieval_chunk_count": 3,
+      "average_score": 0.8,
+      "all_passed": false,
+      "failed_metrics": [
+        "faithfulness",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "duration_seconds": 533.889,
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 0.6667,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 134.003,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 74.097,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 0.3333,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 150.324,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 91.906,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 83.549,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "benchmark_run_id": "run_20261201_150336",
+        "dataset_version": "1.0.0",
+        "question_id": "Q021",
+        "category": "campus_facilities",
+        "difficulty": "easy",
+        "retrieved_chunk_ids": [
+          "chk_doc_rvcesite_a5cd4ffa48ef_001",
+          "chk_doc_att_att_email_00148_f3b7e5054f_02_027",
+          "chk_doc_att_att_email_01821_ed839854ec_01_003"
+        ],
+        "benchmark_retrieval_hit": "true",
+        "test_name": "Q021"
+      },
+      "timestamp": "2026-12-02T19:09:46.084935Z"
+    },
+    {
+      "case_id": "Q001",
+      "input": "Who is the Principal and who is the Vice-Principal of RV College of Engineering, and what are their official email addresses?",
+      "actual_output": "The Principal of RV College of Engineering is Dr. K.N. Subramanya. Their official email address is [REDACTED_EMAIL]  The Vice-Principal of RV College of Engineering is not explicitly mentioned in the provided context. However, based on the email message from the Vice-Principal, the official email address for the Vice-Principal is [REDACTED_EMAIL]  The provided context does not contain sufficient information to answer the question about the Vice-Principal's official email address.",
+      "expected_output": "Dr. K.N. Subramanya is the Principal ([REDACTED_EMAIL]) and Dr. K.S Geetha is the Vice-Principal ([REDACTED_EMAIL]) of RV College of Engineering.",
+      "retrieval_chunk_count": 3,
+      "average_score": 0.619,
+      "all_passed": false,
+      "failed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "duration_seconds": 326.961,
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 103.918,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 0.6667,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 52.073,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 0.4286,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 78.995,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 49.883,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 42.069,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "benchmark_run_id": "run_20261201_150336",
+        "dataset_version": "1.0.0",
+        "question_id": "Q001",
+        "category": "campus_general",
+        "difficulty": "easy",
+        "retrieved_chunk_ids": [
+          "chk_doc_rvcesite_02f77c92d894_001",
+          "chk_doc_email_02489_904de1f3fd_001",
+          "chk_doc_att_att_email_03285_4d8d73cc89_01_001"
+        ],
+        "benchmark_retrieval_hit": "false",
+        "test_name": "Q001"
+      },
+      "timestamp": "2026-12-02T19:15:13.160186Z"
+    },
+    {
+      "case_id": "Q016",
+      "input": "Who is the Controller of Examination and who is the Deputy CoE at RVCE, and what are their official email addresses?",
+      "actual_output": "The Controller of Examination at RVCE is Dr. Shanta Rangaswamy, and the Deputy CoE is Dr. Jyoti Shetty. Their official email addresses are:  - Dr. Shanta Rangaswamy: [REDACTED_EMAIL] - Dr. Jyoti Shetty: [REDACTED_EMAIL]",
+      "expected_output": "Dr. V. Anantharama is the Controller of Examination ([REDACTED_EMAIL]) and Dr. Avadhani D N is the Deputy CoE & Associate Professor of Physics ([REDACTED_EMAIL]).",
+      "retrieval_chunk_count": 2,
+      "average_score": 0.6133,
+      "all_passed": false,
+      "failed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "duration_seconds": 224.532,
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 53.853,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 0.6667,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 33.621,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 0.4,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 50.291,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 42.251,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 44.513,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "benchmark_run_id": "run_20261201_150336",
+        "dataset_version": "1.0.0",
+        "question_id": "Q016",
+        "category": "examinations_procedures",
+        "difficulty": "easy",
+        "retrieved_chunk_ids": [
+          "chk_doc_att_att_email_03170_f5a0a33287_01_002",
+          "chk_doc_att_att_email_00475_373540a28b_03_003",
+          "chk_doc_email_00684_52ff4584b8_001"
+        ],
+        "benchmark_retrieval_hit": "false",
+        "test_name": "Q016"
+      },
+      "timestamp": "2026-12-02T19:18:57.710063Z"
+    }
+  ]
+}

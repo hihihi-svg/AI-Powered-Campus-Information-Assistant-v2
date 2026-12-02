@@ -60,9 +60,9 @@ def test_grafana_all_river_drift_panels_and_alerts_consistent():
     assert "drift_phase_mean_query_words" in panels[83]["targets"][0]["expr"]
     assert "drift_events_total" in panels[84]["targets"][0]["expr"]
 
-    # Section K drift/retrain panels (66 & 68)
-    assert panels[66]["targets"][0]["expr"].startswith("max(rag_improvement_retrain_signal)")
-    assert "rag_drift_detected_total" in panels[68]["targets"][1]["expr"]
+    # Sections I, J, K, L intentionally removed from Grafana dashboard
+    for removed_row_id in (900, 1000, 1100, 1200):
+        assert removed_row_id not in panels
 
     # Both dashboard copies are byte-for-byte equivalent
     handoff = json.loads(HANDOFF_DASHBOARD.read_text(encoding="utf-8"))

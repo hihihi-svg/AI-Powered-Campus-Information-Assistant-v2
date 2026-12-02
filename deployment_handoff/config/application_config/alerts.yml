@@ -50,3 +50,53 @@ groups:
         annotations:
           summary: "RAG generation errors increasing"
           description: "LLM generation errors are occurring at rate of {{ $value }} errors/sec."
+
+      # 6. River Statistical Drift Detected
+      - alert: RiverStatisticalDriftDetected
+        expr: increase(rag_drift_detected_total[15m]) > 0
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "River online drift detected ({{ $labels.detector }} on {{ $labels.feature }})"
+          description: "River {{ $labels.detector }} flagged statistical drift on feature {{ $labels.feature }} in {{ $labels.environment }} traffic."
+
+      # 7. DeepEval Overall Evaluation Quality Degraded (Genuine Judge Only)
+      - alert: DeepEvalOverallScoreDegraded
+        expr: rag_deepeval_overall_score < 0.70 and on() (rag_deepeval_judge_is_real == 1 and rag_deepeval_cases_evaluated >= 5)
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "DeepEval overall RAG score below 0.70 threshold"
+          description: "Genuine DeepEval evaluation overall mean score dropped to {{ $value | printf \"%.3f\" }} (threshold 0.70)."
+
+      # 8. DeepEval Individual Metric Below Configured Threshold
+      - alert: DeepEvalMetricBelowThreshold
+        expr: (rag_deepeval_metric_score < rag_deepeval_metric_threshold) and on() (rag_deepeval_judge_is_real == 1 and rag_deepeval_cases_evaluated >= 5)
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "DeepEval metric {{ $labels.metric }} fell below configured threshold"
+          description: "DeepEval metric {{ $labels.metric }} scored {{ $value | printf \"%.3f\" }}, below its acceptance threshold."
+
+      # 9. DeepEval Mock Judge Guardrail (Prevents Fake 100% Production Displays)
+      - alert: DeepEvalMockJudgeActive
+        expr: rag_deepeval_runs_total > 0 and rag_deepeval_judge_is_real == 0
+        for: 1m
+        labels:
+          severity: info
+        annotations:
+          summary: "Latest DeepEval report used deterministic mock judge (not a real LLM)"
+          description: "Latest archived DeepEval run was evaluated by mock judge; do not interpret 100% scores as production quality."
+
+      # 10. DeepEval Insufficient Sample Size Warning
+      - alert: DeepEvalInsufficientSampleSize
+        expr: rag_deepeval_cases_evaluated > 0 and rag_deepeval_sample_sufficient == 0
+        for: 1m
+        labels:
+          severity: info
+        annotations:
+          summary: "DeepEval latest run evaluated fewer than minimum sufficient cases"
+          description: "Latest DeepEval run evaluated only {{ $value }} cases; run --benchmark-40 with at least 8 cases for statistically meaningful monitoring."

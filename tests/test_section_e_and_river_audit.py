@@ -32,7 +32,6 @@ from src.monitoring.metrics import (
     RAG_RETRIEVAL_ERRORS_TOTAL,
     prime_error_metrics,
 )
-from src.monitoring.mlops_telemetry import _collect_governance_and_ci_metrics
 from src.retrieval.hybrid import HybridRetriever
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -323,30 +322,6 @@ def test_process_boundary_drift_observe_updates_live_prometheus(tmp_path):
     assert _counter_val(RAG_DRIFT_QUERIES_OBSERVED_TOTAL, environment="production") == before_q + 1
 
 
-def test_section_k_retrain_signal_reflects_recent_drift(tmp_path):
-    """Verify Section K rag_improvement_retrain_signal reads 1.0 after drift even after nominal recovery."""
-    import time as _time
-    from src.monitoring.metrics import RAG_IMPROVEMENT_RETRAIN_SIGNAL
-
-    fake_monitor = MagicMock()
-    fake_monitor.get_status.return_value = {
-        "total_drift_events": 1,
-        "features": {
-            "query_char_len": {
-                "observations": 120,
-                "drift_count": 1,
-                "last_value": 180.0,
-                "last_drift_timestamp": _time.time() - 60,
-                "status": "nominal",
-            }
-        },
-    }
-
-    with patch("src.monitoring.drift.get_drift_monitor", return_value=fake_monitor):
-        _collect_governance_and_ci_metrics(root=tmp_path)
-    assert float(RAG_IMPROVEMENT_RETRAIN_SIGNAL._value.get()) == 1.0
-
-
 # ==============================================================================
 # PART 3: Prometheus Exposition & Grafana Dashboard Query Compatibility
 # ==============================================================================
@@ -423,8 +398,6 @@ def test_grafana_dashboard_section_e_and_river_compatibility():
     assert "query_char_len" in panels[35]["targets"][0]["expr"]
     assert "keyword_count" in panels[36]["targets"][0]["expr"]
     assert "category_index" in panels[36]["targets"][0]["expr"]
-    assert "rag_improvement_retrain_signal" in panels[66]["targets"][0]["expr"]
-    assert "rag_drift_detected_total" in panels[68]["targets"][1]["expr"]
 
     if HANDOFF_DASHBOARD.exists():
         handoff = json.loads(HANDOFF_DASHBOARD.read_text(encoding="utf-8"))

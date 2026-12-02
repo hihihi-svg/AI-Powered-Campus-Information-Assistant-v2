@@ -297,6 +297,63 @@ RAG_DEEPEVAL_LAST_DURATION_SECONDS = Gauge(
     registry=METRICS_REGISTRY,
 )
 
+RAG_DEEPEVAL_CASES_PASSED = Gauge(
+    "rag_deepeval_cases_passed",
+    "Number of test cases passing all non-skipped metrics in the latest DeepEval run",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DEEPEVAL_CASES_FAILED = Gauge(
+    "rag_deepeval_cases_failed",
+    "Number of test cases failing at least one metric in the latest DeepEval run",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DEEPEVAL_JUDGE_IS_REAL = Gauge(
+    "rag_deepeval_judge_is_real",
+    "1.0 if latest DeepEval run used a genuine LLM judge (openai/local_qwen), 0.0 if mock",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DEEPEVAL_SAMPLE_SUFFICIENT = Gauge(
+    "rag_deepeval_sample_sufficient",
+    "1.0 if latest DeepEval run met min_sufficient_cases sample threshold, else 0.0",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DEEPEVAL_METRIC_THRESHOLD = Gauge(
+    "rag_deepeval_metric_threshold",
+    "Configured acceptance threshold per DeepEval metric",
+    ["metric"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DEEPEVAL_METRIC_PASSED_CASES = Gauge(
+    "rag_deepeval_metric_passed_cases",
+    "Passed test case count per DeepEval metric in the latest run",
+    ["metric"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DEEPEVAL_METRIC_FAILED_CASES = Gauge(
+    "rag_deepeval_metric_failed_cases",
+    "Failed test case count per DeepEval metric in the latest run",
+    ["metric"],
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DEEPEVAL_LAST_RUN_TIMESTAMP_SECONDS = Gauge(
+    "rag_deepeval_last_run_timestamp_seconds",
+    "Unix timestamp of the latest DeepEval evaluation run",
+    registry=METRICS_REGISTRY,
+)
+
+RAG_DEEPEVAL_FAILED_WITH_TRACE_COUNT = Gauge(
+    "rag_deepeval_failed_with_trace_count",
+    "Failed DeepEval test cases correlated with a LangSmith trace ID in the latest run",
+    registry=METRICS_REGISTRY,
+)
+
 # ==============================================================================
 # 8. Data Ingestion, Processing & Model Versioning Metrics (Section H)
 # ==============================================================================
@@ -346,174 +403,7 @@ RAG_MODEL_ARTIFACT_SIZE_BYTES = Gauge(
 )
 
 # ==============================================================================
-# 9. Experiment Tracking & Model Versioning Metrics - MLflow (Section I)
-# ==============================================================================
-
-RAG_MLFLOW_EXPERIMENTS_TOTAL = Gauge(
-    "rag_mlflow_experiments_total",
-    "Total active MLflow experiments tracked in mlruns",
-    registry=METRICS_REGISTRY,
-)
-
-RAG_MLFLOW_RUNS_TOTAL = Gauge(
-    "rag_mlflow_runs_total",
-    "Total tracked MLflow runs grouped by lifecycle status",
-    ["status"],
-    registry=METRICS_REGISTRY,
-)
-
-RAG_MLFLOW_RUNS_BY_EXPERIMENT = Gauge(
-    "rag_mlflow_runs_by_experiment",
-    "Total tracked MLflow runs per experiment",
-    ["experiment"],
-    registry=METRICS_REGISTRY,
-)
-
-RAG_MLFLOW_BEST_METRIC = Gauge(
-    "rag_mlflow_best_metric",
-    "Best recorded quality metric value across tracked MLflow runs",
-    ["metric"],
-    registry=METRICS_REGISTRY,
-)
-
-# ==============================================================================
-# 10. Model Governance & Pipeline Lineage Metrics (Section J)
-# ==============================================================================
-
-RAG_GOVERNANCE_VERIFIED_PROVENANCE_RATIO = Gauge(
-    "rag_governance_verified_provenance_ratio",
-    "Ratio of audited MLflow runs with verified genuine provenance and git lineage",
-    registry=METRICS_REGISTRY,
-)
-
-RAG_GOVERNANCE_PRIVACY_SANITIZATION = Gauge(
-    "rag_governance_privacy_sanitization",
-    "Privacy and PII trace sanitization guardrail status (1.0 = enforced, 0.0 = disabled)",
-    registry=METRICS_REGISTRY,
-)
-
-RAG_GOVERNANCE_DVC_HIT_RATE = Gauge(
-    "rag_governance_dvc_hit_rate",
-    "Reproducible DVC retrieval benchmark Hit@K score (0.0 to 1.0)",
-    registry=METRICS_REGISTRY,
-)
-
-RAG_GOVERNANCE_CONFLICTS_FLAGGED = Gauge(
-    "rag_governance_conflicts_flagged",
-    "Total cross-source data conflicts flagged during ingestion audit",
-    registry=METRICS_REGISTRY,
-)
-
-RAG_GOVERNANCE_DUPLICATES_DETECTED = Gauge(
-    "rag_governance_duplicates_detected",
-    "Duplicate records identified during canonical lineage deduplication",
-    ["type"],
-    registry=METRICS_REGISTRY,
-)
-
-RAG_GOVERNANCE_LINEAGE_INFO = Gauge(
-    "rag_governance_lineage_info",
-    "Active production model and data lineage metadata (always 1)",
-    ["model", "quantization", "embedding_model", "collection"],
-    registry=METRICS_REGISTRY,
-)
-
-# ==============================================================================
-# 11. Continuous Integration, Feedback & Improvement Metrics (Section K)
-# ==============================================================================
-
-RAG_QUALITY_GROUNDED_RESPONSES_TOTAL = Counter(
-    "rag_quality_grounded_responses_total",
-    "Live count of RAG answers by grounding verification status",
-    ["grounded"],
-    registry=METRICS_REGISTRY,
-)
-
-RAG_QUALITY_CITATION_PRECISION_LAST = Gauge(
-    "rag_quality_citation_precision_last",
-    "Most recent live citation precision ratio observed on /query (0.0 to 1.0)",
-    registry=METRICS_REGISTRY,
-)
-
-RAG_CI_TEST_SUITES_TOTAL = Gauge(
-    "rag_ci_test_suites_total",
-    "Total automated pytest verification test suites present in repository",
-    registry=METRICS_REGISTRY,
-)
-
-RAG_CI_BENCHMARK_LATENCY_SECONDS = Gauge(
-    "rag_ci_benchmark_latency_seconds",
-    "DVC reproducible retrieval benchmark average latency in seconds",
-    registry=METRICS_REGISTRY,
-)
-
-RAG_IMPROVEMENT_RETRAIN_SIGNAL = Gauge(
-    "rag_improvement_retrain_signal",
-    "Continuous improvement review trigger (0 = stable, 1 = drift or quality review recommended)",
-    registry=METRICS_REGISTRY,
-)
-
-# ==============================================================================
-# 12. DPDP Privacy & Governance Aggregate Metrics (Zero PII Labels)
-# ==============================================================================
-
-DPDP_RIGHTS_REQUESTS_TOTAL = Gauge(
-    "dpdp_rights_requests_total",
-    "Aggregate count of DPDP Data Principal rights requests by type and status",
-    ["request_type", "status"],
-    registry=METRICS_REGISTRY,
-)
-
-DPDP_CONSENT_RECORDS_TOTAL = Gauge(
-    "dpdp_consent_records_total",
-    "Aggregate count of DPDP consent records by status (granted/withdrawn)",
-    ["status"],
-    registry=METRICS_REGISTRY,
-)
-
-DPDP_ERASURE_WORKFLOWS_TOTAL = Gauge(
-    "dpdp_erasure_workflows_total",
-    "Aggregate count of DPDP scoped erasure workflows by status",
-    ["status"],
-    registry=METRICS_REGISTRY,
-)
-
-DPDP_GRIEVANCES_TOTAL = Gauge(
-    "dpdp_grievances_total",
-    "Aggregate count of DPDP grievances by status",
-    ["status"],
-    registry=METRICS_REGISTRY,
-)
-
-DPDP_SECURITY_INCIDENTS_TOTAL = Gauge(
-    "dpdp_security_incidents_total",
-    "Aggregate count of DPDP security incidents (simulated drills) by severity",
-    ["severity"],
-    registry=METRICS_REGISTRY,
-)
-
-DPDP_AUDIT_EVENTS_TOTAL = Gauge(
-    "dpdp_audit_events_total",
-    "Aggregate count of immutable DPDP governance audit events by outcome",
-    ["result"],
-    registry=METRICS_REGISTRY,
-)
-
-DPDP_AUDIT_CHAIN_INTACT = Gauge(
-    "dpdp_audit_chain_intact",
-    "Cryptographic SHA-256 hash-chain verification state of audit_logs (1 = intact, 0 = broken)",
-    registry=METRICS_REGISTRY,
-)
-
-DPDP_GOVERNANCE_API_FAILURES_TOTAL = Counter(
-    "dpdp_governance_api_failures_total",
-    "Total HTTP 4xx/5xx failures on /governance endpoints by status code",
-    ["status_code"],
-    registry=METRICS_REGISTRY,
-)
-
-# ==============================================================================
-# 13. Unified 40-Question Benchmark & Controlled Drift Pipeline Metrics (Zero PII)
+# 9. Unified 40-Question Benchmark & Controlled Drift Pipeline Metrics (Zero PII)
 # ==============================================================================
 
 BENCHMARK_QUESTIONS_TOTAL = Gauge(
@@ -645,8 +535,6 @@ def prime_error_metrics() -> None:
     LLM_TIMEOUT_ERRORS_TOTAL.labels(provider="llama_cpp").inc(0)
     for exc_type in ("http_exception", "validation_error", "timeout_error", "runtime_error", "unhandled_exception"):
         BACKEND_EXCEPTIONS_TOTAL.labels(endpoint="/query", exception_type=exc_type).inc(0)
-    for code in ("400", "401", "403", "404", "422", "500"):
-        DPDP_GOVERNANCE_API_FAILURES_TOTAL.labels(status_code=code).inc(0)
 
 
 def get_metrics_payload() -> tuple[bytes, str]:

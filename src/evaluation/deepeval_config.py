@@ -1,6 +1,7 @@
 """
 Configuration manager for DeepEval RAG evaluations.
-Supports environment-based configuration, threshold management, and judge model selection.
+Supports environment-based configuration, threshold management, judge model selection,
+MLflow persistence settings, and anti-mock-contamination guards.
 """
 
 from __future__ import annotations
@@ -29,19 +30,22 @@ class DeepEvalConfig:
     # Paths
     output_dir: Path = field(default_factory=lambda: Path("data/evaluation/deepeval"))
     benchmark_file: Optional[Path] = field(
-        default_factory=lambda: Path("data/evaluation/mlflow/retrieval_ground_truth.json")
+        default_factory=lambda: Path("data/benchmark/benchmark_40.csv")
     )
 
-    # Runtime behavior
+    # Runtime & Governance behavior
     include_ground_truth_metrics: bool = True
     enable_langsmith_logging: bool = True
-    timeout_seconds: float = 90.0
+    enable_mlflow_logging: bool = True
+    mlflow_experiment_name: str = "RVCE_DeepEval_Evaluations"
+    allow_mock_fallback: bool = False
+    min_sufficient_cases: int = 8
+    timeout_seconds: float = 120.0
     strict_mode: bool = False
 
     @classmethod
     def from_env(cls) -> DeepEvalConfig:
         """Construct DeepEvalConfig inspecting active environment variables."""
-        # Auto-detect default provider: if OPENAI_API_KEY is present, default to openai
         env_provider = os.getenv("DEEPEVAL_JUDGE_PROVIDER", "").strip().lower()
         has_openai = bool(os.getenv("OPENAI_API_KEY", "").strip())
 
@@ -53,12 +57,21 @@ class DeepEvalConfig:
             else:
                 env_provider = "mock"
 
-        model_name = os.getenv("DEEPEVAL_JUDGE_MODEL", "gpt-4o-mini" if env_provider == "openai" else "qwen2.5-1.5b")
+        model_name = os.getenv(
+            "DEEPEVAL_JUDGE_MODEL",
+            "gpt-4o-mini" if env_provider == "openai" else ("qwen2.5-1.5b-instruct" if env_provider == "local_qwen" else "mock-judge"),
+        )
         local_path = os.getenv("LLM_MODEL_PATH", "models/qwen2.5-1.5b-instruct-q4_k_m.gguf")
 
         def _float_env(key: str, default: float) -> float:
             try:
                 return float(os.getenv(key, str(default)))
+            except ValueError:
+                return default
+
+        def _int_env(key: str, default: int) -> int:
+            try:
+                return int(os.getenv(key, str(default)))
             except ValueError:
                 return default
 
@@ -75,7 +88,11 @@ class DeepEvalConfig:
             contextual_recall_threshold=_float_env("DEEPEVAL_CONTEXTUAL_RECALL_THRESHOLD", 0.70),
             output_dir=out_path,
             enable_langsmith_logging=os.getenv("LANGSMITH_TRACING", "false").lower() == "true",
-            timeout_seconds=_float_env("DEEPEVAL_TIMEOUT_SECONDS", 90.0),
+            enable_mlflow_logging=os.getenv("DEEPEVAL_MLFLOW_LOGGING", "true").lower() == "true",
+            mlflow_experiment_name=os.getenv("DEEPEVAL_MLFLOW_EXPERIMENT", "RVCE_DeepEval_Evaluations"),
+            allow_mock_fallback=os.getenv("DEEPEVAL_ALLOW_MOCK_FALLBACK", "false").lower() == "true",
+            min_sufficient_cases=_int_env("DEEPEVAL_MIN_SUFFICIENT_CASES", 8),
+            timeout_seconds=_float_env("DEEPEVAL_TIMEOUT_SECONDS", 120.0),
         )
 
     def to_dict(self) -> dict[str, Any]:
@@ -94,6 +111,10 @@ class DeepEvalConfig:
             "output_dir": str(self.output_dir),
             "include_ground_truth_metrics": self.include_ground_truth_metrics,
             "enable_langsmith_logging": self.enable_langsmith_logging,
+            "enable_mlflow_logging": self.enable_mlflow_logging,
+            "mlflow_experiment_name": self.mlflow_experiment_name,
+            "allow_mock_fallback": self.allow_mock_fallback,
+            "min_sufficient_cases": self.min_sufficient_cases,
             "timeout_seconds": self.timeout_seconds,
         }
 

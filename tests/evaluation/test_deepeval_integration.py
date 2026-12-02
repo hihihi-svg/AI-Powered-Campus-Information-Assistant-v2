@@ -199,3 +199,107 @@ def test_evaluator_batch_and_export(
         data = json.load(f)
         assert data["evaluation_framework"] == "DeepEval"
         assert len(data["test_cases"]) == 2
+        assert data["is_mock_judge"] is True
+        assert data["sample_sufficiency"] == "insufficient_sample"
+    assert (cfg.output_dir / "eval_history.jsonl").exists()
+
+
+def test_real_judge_does_not_silently_fallback_to_mock(tmp_path: Path):
+    with pytest.raises(RuntimeError):
+        CampusJudgeModel(
+            provider="local_qwen",
+            local_model_path=str(tmp_path / "nonexistent.gguf"),
+            allow_mock_fallback=False,
+        )
+
+
+def test_pii_sanitization_and_langsmith_trace_correlation(
+    mock_judge: CampusJudgeModel,
+    tmp_path: Path,
+):
+    cfg = DeepEvalConfig(
+        judge_provider="mock",
+        output_dir=tmp_path / "deepeval_pii",
+        enable_mlflow_logging=False,
+    )
+    evaluator = RAGEvaluator(config=cfg, judge_model=mock_judge)
+    tc = create_rag_test_case(
+        query="Contact student 1RV22CS045 at student@rvce.edu.in or 9845012345 about hostel",
+        actual_output="Please contact warden@rvce.edu.in for 1RV22CS045.",
+        retrieval_context=["Hostel office handles room allocation."],
+        expected_output="Contact the RVCE hostel office.",
+        metadata={"langsmith_trace_id": "01a23555-dead-beef-cafe-000000000001"},
+        name="pii_trace_case",
+    )
+    res = evaluator.evaluate_test_case(tc)
+    assert "[REDACTED_EMAIL]" in res["input"]
+    assert "[REDACTED_USN]" in res["input"]
+    assert "[REDACTED_PHONE]" in res["input"]
+    assert "student@rvce.edu.in" not in res["input"]
+    assert res["langsmith_trace_id"] == "01a23555-dead-beef-cafe-000000000001"
+    assert "01a23555-dead-beef-cafe-000000000001" in (res["langsmith_trace_url"] or "")
+
+
+def test_mlflow_historical_persistence_and_telemetry_export(
+    mock_judge: CampusJudgeModel,
+    sample_test_case_with_gt: LLMTestCase,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+):
+    monkeypatch.setenv("MLFLOW_ALLOW_FILE_STORE", "true")
+    eval_dir = tmp_path / "data" / "evaluation" / "deepeval"
+    cfg = DeepEvalConfig(
+        judge_provider="mock",
+        output_dir=eval_dir,
+        enable_mlflow_logging=True,
+        mlflow_experiment_name="RVCE_DeepEval_Evaluations",
+        min_sufficient_cases=8,
+    )
+    evaluator = RAGEvaluator(
+        config=cfg,
+        judge_model=mock_judge,
+        mlflow_tracking_uri=str(tmp_path / "mlruns_deepeval_test"),
+    )
+    report = evaluator.evaluate_batch(
+        [sample_test_case_with_gt],
+        export_reports=True,
+        evaluation_source="unit_test_mlflow",
+        log_to_mlflow=True,
+    )
+    assert report["mlflow_experiment"] == "RVCE_DeepEval_Evaluations"
+    assert report["mlflow_run_id"] is not None
+
+    from src.monitoring.mlops_telemetry import _collect_deepeval_metrics
+    from src.monitoring.metrics import (
+        RAG_DEEPEVAL_JUDGE_IS_REAL,
+        RAG_DEEPEVAL_SAMPLE_SUFFICIENT,
+        RAG_DEEPEVAL_CASES_PASSED,
+        RAG_DEEPEVAL_CASES_FAILED,
+    )
+
+    _collect_deepeval_metrics(tmp_path)
+    assert RAG_DEEPEVAL_JUDGE_IS_REAL._value.get() == 0.0
+    assert RAG_DEEPEVAL_SAMPLE_SUFFICIENT._value.get() == 0.0
+    assert RAG_DEEPEVAL_CASES_PASSED._value.get() == 1.0
+    assert RAG_DEEPEVAL_CASES_FAILED._value.get() == 0.0
+
+
+def test_grafana_section_g_core_panels_present():
+    dash_path = Path("monitoring/grafana/dashboards/rvce_mlops_monitoring.json")
+    dash = json.loads(dash_path.read_text(encoding="utf-8"))
+    by_id = {p["id"]: p for p in dash["panels"]}
+    for pid in (700, 37, 38, 39, 40, 41, 42):
+        assert pid in by_id, f"Missing Section G panel id {pid}"
+    for removed_pid in (85, 86, 87, 88, 89, 90, 91, 92, 201, 202, 203, 204, 205, 206):
+        assert removed_pid not in by_id, f"Trimmed panel id {removed_pid} should be absent"
+    exprs = [t.get("expr", "") for pid in (37, 38, 39, 40, 41, 42) for t in by_id[pid].get("targets", [])]
+    joined = "\n".join(exprs)
+    for metric_name in (
+        "rag_deepeval_overall_score",
+        "rag_deepeval_cases_evaluated",
+        "rag_deepeval_runs_total",
+        "rag_deepeval_last_duration_seconds",
+        "rag_deepeval_metric_score",
+        "rag_deepeval_metric_pass_rate",
+    ):
+        assert metric_name in joined, f"Expected Prometheus metric {metric_name} in Section G panels"

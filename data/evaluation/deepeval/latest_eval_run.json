@@ -1,13 +1,23 @@
 {
   "evaluation_framework": "DeepEval",
   "framework_version": "4.3.6",
-  "timestamp": "2026-11-30T17:19:13.790204Z",
-  "total_cases_evaluated": 2,
-  "total_duration_seconds": 0.65,
-  "judge_model": "mock:qwen2.5-1.5b",
+  "timestamp": "2026-12-02T20:02:57.666290Z",
+  "evaluation_source": "benchmark_40_ollama_gemma3_1b_10q",
+  "is_mock_judge": false,
+  "judge_provider": "ollama",
+  "judge_model": "ollama:gemma3:1b",
+  "ollama_calls": 100,
+  "ollama_retries": 0,
+  "total_cases_evaluated": 10,
+  "cases_passed": 0,
+  "cases_failed": 10,
+  "cases_with_errors": 0,
+  "min_sufficient_cases": 8,
+  "sample_sufficiency": "sufficient",
+  "total_duration_seconds": 4610.0,
   "config": {
-    "judge_provider": "mock",
-    "judge_model_name": "qwen2.5-1.5b",
+    "judge_provider": "ollama",
+    "judge_model_name": "gemma3:1b",
     "local_model_path": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
     "thresholds": {
       "faithfulness": 0.7,
@@ -16,137 +26,216 @@
       "contextual_precision": 0.7,
       "contextual_recall": 0.7
     },
-    "output_dir": "data/evaluation/deepeval",
+    "output_dir": "/work/deep_eval/results",
     "include_ground_truth_metrics": true,
     "enable_langsmith_logging": true,
-    "timeout_seconds": 90.0
+    "enable_mlflow_logging": true,
+    "mlflow_experiment_name": "RVCE_DeepEval_Evaluations",
+    "allow_mock_fallback": false,
+    "min_sufficient_cases": 8,
+    "timeout_seconds": 120.0
   },
   "aggregates": {
     "faithfulness": {
-      "mean_score": 1.0,
-      "evaluated_count": 2,
+      "mean_score": 0.1,
+      "min_score": 0.0,
+      "max_score": 0.6667,
+      "threshold": 0.7,
+      "evaluated_count": 10,
       "skipped_count": 0,
-      "passed_count": 2,
-      "pass_rate": 1.0
+      "error_count": 0,
+      "passed_count": 0,
+      "failed_count": 10,
+      "pass_rate": 0.0
     },
     "answer_relevancy": {
-      "mean_score": 1.0,
-      "evaluated_count": 2,
+      "mean_score": 0.86,
+      "min_score": 0.6,
+      "max_score": 1.0,
+      "threshold": 0.7,
+      "evaluated_count": 10,
       "skipped_count": 0,
-      "passed_count": 2,
-      "pass_rate": 1.0
+      "error_count": 0,
+      "passed_count": 6,
+      "failed_count": 4,
+      "pass_rate": 0.6
     },
     "contextual_relevancy": {
-      "mean_score": 1.0,
-      "evaluated_count": 2,
+      "mean_score": 0.656,
+      "min_score": 0.3333,
+      "max_score": 1.0,
+      "threshold": 0.7,
+      "evaluated_count": 10,
       "skipped_count": 0,
-      "passed_count": 2,
-      "pass_rate": 1.0
+      "error_count": 0,
+      "passed_count": 5,
+      "failed_count": 5,
+      "pass_rate": 0.5
     },
     "contextual_precision": {
       "mean_score": 1.0,
-      "evaluated_count": 2,
+      "min_score": 1.0,
+      "max_score": 1.0,
+      "threshold": 0.7,
+      "evaluated_count": 10,
       "skipped_count": 0,
-      "passed_count": 2,
+      "error_count": 0,
+      "passed_count": 10,
+      "failed_count": 0,
       "pass_rate": 1.0
     },
     "contextual_recall": {
       "mean_score": 1.0,
-      "evaluated_count": 2,
+      "min_score": 1.0,
+      "max_score": 1.0,
+      "threshold": 0.7,
+      "evaluated_count": 10,
       "skipped_count": 0,
-      "passed_count": 2,
+      "error_count": 0,
+      "passed_count": 10,
+      "failed_count": 0,
       "pass_rate": 1.0
     }
   },
-  "overall_mean_score": 1.0,
-  "test_cases": [
+  "overall_mean_score": 0.7232,
+  "failed_case_traces": [
     {
-      "case_id": "test_001",
-      "input": "Who is the principal of RVCE?",
-      "actual_output": "Direct Answer:\nDr. K. N. Subramanya is the Principal of RV College of Engineering (RVCE), Bengaluru [Document ID: rvce_executives | Chunk ID: c_001].\n\nDetailed Explanation:\nDr. K. N. Subramanya heads the institution as Principal, supported by Vice Principal Dr. K. S. Geetha.\n\nSource References:\n- Document ID: rvce_executives | Chunk ID: c_001",
-      "expected_output": "Dr. K. N. Subramanya is the Principal of RV College of Engineering (RVCE), Bengaluru.",
-      "retrieval_chunk_count": 2,
-      "average_score": 1.0,
-      "all_passed": true,
-      "metrics": {
-        "faithfulness": {
-          "name": "faithfulness",
-          "score": 1.0,
-          "threshold": 0.7,
-          "success": true,
-          "skipped": false,
-          "reason": "yes",
-          "execution_time_seconds": 0.227,
-          "error": null,
-          "requires_ground_truth": false
-        },
-        "answer_relevancy": {
-          "name": "answer_relevancy",
-          "score": 1.0,
-          "threshold": 0.7,
-          "success": true,
-          "skipped": false,
-          "reason": "yes",
-          "execution_time_seconds": 0.117,
-          "error": null,
-          "requires_ground_truth": false
-        },
-        "contextual_relevancy": {
-          "name": "contextual_relevancy",
-          "score": 1.0,
-          "threshold": 0.7,
-          "success": true,
-          "skipped": false,
-          "reason": "yes",
-          "execution_time_seconds": 0.093,
-          "error": null,
-          "requires_ground_truth": false
-        },
-        "contextual_precision": {
-          "name": "contextual_precision",
-          "score": 1.0,
-          "threshold": 0.7,
-          "success": true,
-          "skipped": false,
-          "reason": "yes",
-          "execution_time_seconds": 0.048,
-          "error": null,
-          "requires_ground_truth": true
-        },
-        "contextual_recall": {
-          "name": "contextual_recall",
-          "score": 1.0,
-          "threshold": 0.7,
-          "success": true,
-          "skipped": false,
-          "reason": "yes",
-          "execution_time_seconds": 0.041,
-          "error": null,
-          "requires_ground_truth": true
-        }
-      },
-      "metadata": {
-        "test_name": "smoke_q1_principal"
-      },
-      "timestamp": "2026-11-30T17:19:13.669157Z"
+      "case_id": "Q006",
+      "average_score": 0.7429,
+      "failed_metrics": [
+        "faithfulness"
+      ],
+      "error_metrics": [],
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null
     },
     {
-      "case_id": "test_002",
-      "input": "What are the placement statistics for the Computer Science department in RVCE?",
-      "actual_output": "Direct Answer:\nThe Computer Science and Engineering (CSE) department at RVCE consistently records exceptional placement statistics with over 90% placement rates [Document ID: cse_placements | Chunk ID: c_002].\n\nDetailed Explanation:\nStudents receive offers from tier-1 technology firms including Microsoft and Amazon, maintaining an average package above 15 LPA.\n\nSource References:\n- Document ID: cse_placements | Chunk ID: c_002",
-      "expected_output": "The Computer Science and Engineering department at RVCE records top placement statistics with over 90% placement rates and high salary packages from premier companies.",
-      "retrieval_chunk_count": 2,
-      "average_score": 1.0,
-      "all_passed": true,
+      "case_id": "Q011",
+      "average_score": 0.7778,
+      "failed_metrics": [
+        "faithfulness"
+      ],
+      "error_metrics": [],
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null
+    },
+    {
+      "case_id": "Q021",
+      "average_score": 0.8,
+      "failed_metrics": [
+        "faithfulness",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null
+    },
+    {
+      "case_id": "Q001",
+      "average_score": 0.619,
+      "failed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null
+    },
+    {
+      "case_id": "Q016",
+      "average_score": 0.6133,
+      "failed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null
+    },
+    {
+      "case_id": "Q002",
+      "average_score": 0.7778,
+      "failed_metrics": [
+        "faithfulness"
+      ],
+      "error_metrics": [],
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null
+    },
+    {
+      "case_id": "Q003",
+      "average_score": 0.6311,
+      "failed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null
+    },
+    {
+      "case_id": "Q004",
+      "average_score": 0.8,
+      "failed_metrics": [
+        "faithfulness",
+        "answer_relevancy"
+      ],
+      "error_metrics": [],
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null
+    },
+    {
+      "case_id": "Q005",
+      "average_score": 0.75,
+      "failed_metrics": [
+        "faithfulness"
+      ],
+      "error_metrics": [],
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null
+    },
+    {
+      "case_id": "Q007",
+      "average_score": 0.72,
+      "failed_metrics": [
+        "faithfulness",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null
+    }
+  ],
+  "mlflow_experiment": "RVCE_DeepEval_Evaluations",
+  "mlflow_run_id": "311b6c36cde64489ac0d360608262f3a",
+  "test_cases": [
+    {
+      "case_id": "Q006",
+      "input": "When was the Department of Computer Science and Engineering established at RVCE, and what B.E. specialisations does it offer?",
+      "actual_output": "The Department of Computer Science and Engineering at RVCE was established in 1984. It offers B.E. degrees in Computer Science, with specialisations in Data Science and Cyber Security (from 2022-23) and Artificial Intelligence and Machine Learning (from 2024-25).",
+      "expected_output": "Established in 1984, the Department of Computer Science and Engineering offers B.E. in Computer Science (since 1984), along with specialisations in Data Science and Cyber Security (from 2022-23) and Artificial Intelligence and Machine Learning (from 2024-25).",
+      "retrieval_chunk_count": 3,
+      "average_score": 0.7429,
+      "all_passed": false,
+      "failed_metrics": [
+        "faithfulness"
+      ],
+      "error_metrics": [],
+      "duration_seconds": 519.667,
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null,
       "metrics": {
         "faithfulness": {
           "name": "faithfulness",
-          "score": 1.0,
+          "score": 0.0,
           "threshold": 0.7,
-          "success": true,
+          "success": false,
           "skipped": false,
-          "reason": "yes",
-          "execution_time_seconds": 0.027,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 161.595,
           "error": null,
           "requires_ground_truth": false
         },
@@ -156,19 +245,19 @@
           "threshold": 0.7,
           "success": true,
           "skipped": false,
-          "reason": "yes",
-          "execution_time_seconds": 0.017,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 93.35,
           "error": null,
           "requires_ground_truth": false
         },
         "contextual_relevancy": {
           "name": "contextual_relevancy",
-          "score": 1.0,
+          "score": 0.7143,
           "threshold": 0.7,
           "success": true,
           "skipped": false,
-          "reason": "yes",
-          "execution_time_seconds": 0.027,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 134.372,
           "error": null,
           "requires_ground_truth": false
         },
@@ -178,8 +267,8 @@
           "threshold": 0.7,
           "success": true,
           "skipped": false,
-          "reason": "yes",
-          "execution_time_seconds": 0.017,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 64.801,
           "error": null,
           "requires_ground_truth": true
         },
@@ -189,16 +278,828 @@
           "threshold": 0.7,
           "success": true,
           "skipped": false,
-          "reason": "yes",
-          "execution_time_seconds": 0.031,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 65.541,
           "error": null,
           "requires_ground_truth": true
         }
       },
       "metadata": {
-        "test_name": "smoke_q2_cse_placement"
+        "benchmark_run_id": "run_20261201_150336",
+        "dataset_version": "1.0.0",
+        "question_id": "Q006",
+        "category": "academic_departments",
+        "difficulty": "easy",
+        "retrieved_chunk_ids": [
+          "chk_doc_rvcesite_462415ab256b_001",
+          "chk_doc_rvcesite_449b88bb17fd_001",
+          "chk_doc_rvcesite_f1d59a8e86bc_001"
+        ],
+        "benchmark_retrieval_hit": "true",
+        "test_name": "Q006"
       },
-      "timestamp": "2026-11-30T17:19:13.790078Z"
+      "timestamp": "2026-12-02T18:49:27.799741Z"
+    },
+    {
+      "case_id": "Q011",
+      "input": "What are the academic eligibility criteria for General Merit and SC/ST/OBC Karnataka candidates applying to 4-year B.E. programmes at RVCE?",
+      "actual_output": "The academic eligibility criteria for General Merit and SC/ST/OBC Karnataka candidates applying to 4-year B.E. programmes at RVCE are as follows:  1. For General Merit Candidates:    - A candidate must have passed 2nd PUC / 12th Standard / equivalent examination with English as one of the languages.    - Minimum 45% aggregate marks in Physics and Mathematics (compulsory) plus Chemistry / Biotechnology / Biology / Computer Science / Electronics (optional).  2. For SC/ST/OBC (Cat-I, 2A, 2B, 3A, 3B) Candidates of Karnataka:    - A candidate must have passed 2nd PUC / 12th Standard / equivalent examination with English as one of the languages.    - Minimum 40% aggregate marks in Physics and Mathematics (compulsory) plus Chemistry / Biotechnology / Biology / Computer Science / Electronics (optional).    - If the marks in Chemistry are lower, marks in Biotechnology, Biology, Computer Science or Electronics from the qualifying examination may be considered instead to meet the required aggrega",
+      "expected_output": "Candidates must have passed 2nd PUC / 12th Standard or equivalent with English as one of the languages. General Merit candidates need at least 45% aggregate marks in Physics and Mathematics (compulsory) plus Chemistry/Biotechnology/Biology/Computer Science/Electronics (optional), while SC/ST and OBC (Cat-I, 2A, 2B, 3A, 3B) candidates of Karnataka need at least 40% aggregate marks.",
+      "retrieval_chunk_count": 3,
+      "average_score": 0.7778,
+      "all_passed": false,
+      "failed_metrics": [
+        "faithfulness"
+      ],
+      "error_metrics": [],
+      "duration_seconds": 684.27,
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 172.325,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 118.457,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 0.8889,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 199.16,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 98.154,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 96.161,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "benchmark_run_id": "run_20261201_150336",
+        "dataset_version": "1.0.0",
+        "question_id": "Q011",
+        "category": "admissions_eligibility",
+        "difficulty": "easy",
+        "retrieved_chunk_ids": [
+          "chk_doc_rvcesite_dc0a78db861d_001",
+          "chk_doc_rvcesite_dc0a78db861d_002",
+          "chk_doc_rvcesite_dc0a78db861d_003"
+        ],
+        "benchmark_retrieval_hit": "true",
+        "test_name": "Q011"
+      },
+      "timestamp": "2026-12-02T19:00:52.157479Z"
+    },
+    {
+      "case_id": "Q021",
+      "input": "Since which year has the RVCE Library operated, how many resources does it house, and who is the Librarian?",
+      "actual_output": "The RVCE Library has been operational since 1963. It houses over 189,000 resources. The Librarian is Dr. T.R. Sridevi.",
+      "expected_output": "The RVCE Library has served as an academic hub since 1963 with over 189,000 print and digital resources including e-books, international journals, and multimedia available both on-campus and remotely. Dr. Sridevi TR is the Librarian ([REDACTED_EMAIL]).",
+      "retrieval_chunk_count": 3,
+      "average_score": 0.8,
+      "all_passed": false,
+      "failed_metrics": [
+        "faithfulness",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "duration_seconds": 533.889,
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 0.6667,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 134.003,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 74.097,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 0.3333,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 150.324,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 91.906,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 83.549,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "benchmark_run_id": "run_20261201_150336",
+        "dataset_version": "1.0.0",
+        "question_id": "Q021",
+        "category": "campus_facilities",
+        "difficulty": "easy",
+        "retrieved_chunk_ids": [
+          "chk_doc_rvcesite_a5cd4ffa48ef_001",
+          "chk_doc_att_att_email_00148_f3b7e5054f_02_027",
+          "chk_doc_att_att_email_01821_ed839854ec_01_003"
+        ],
+        "benchmark_retrieval_hit": "true",
+        "test_name": "Q021"
+      },
+      "timestamp": "2026-12-02T19:09:46.084935Z"
+    },
+    {
+      "case_id": "Q001",
+      "input": "Who is the Principal and who is the Vice-Principal of RV College of Engineering, and what are their official email addresses?",
+      "actual_output": "The Principal of RV College of Engineering is Dr. K.N. Subramanya. Their official email address is [REDACTED_EMAIL]  The Vice-Principal of RV College of Engineering is not explicitly mentioned in the provided context. However, based on the email message from the Vice-Principal, the official email address for the Vice-Principal is [REDACTED_EMAIL]  The provided context does not contain sufficient information to answer the question about the Vice-Principal's official email address.",
+      "expected_output": "Dr. K.N. Subramanya is the Principal ([REDACTED_EMAIL]) and Dr. K.S Geetha is the Vice-Principal ([REDACTED_EMAIL]) of RV College of Engineering.",
+      "retrieval_chunk_count": 3,
+      "average_score": 0.619,
+      "all_passed": false,
+      "failed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "duration_seconds": 326.961,
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 103.918,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 0.6667,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 52.073,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 0.4286,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 78.995,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 49.883,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 42.069,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "benchmark_run_id": "run_20261201_150336",
+        "dataset_version": "1.0.0",
+        "question_id": "Q001",
+        "category": "campus_general",
+        "difficulty": "easy",
+        "retrieved_chunk_ids": [
+          "chk_doc_rvcesite_02f77c92d894_001",
+          "chk_doc_email_02489_904de1f3fd_001",
+          "chk_doc_att_att_email_03285_4d8d73cc89_01_001"
+        ],
+        "benchmark_retrieval_hit": "false",
+        "test_name": "Q001"
+      },
+      "timestamp": "2026-12-02T19:15:13.160186Z"
+    },
+    {
+      "case_id": "Q016",
+      "input": "Who is the Controller of Examination and who is the Deputy CoE at RVCE, and what are their official email addresses?",
+      "actual_output": "The Controller of Examination at RVCE is Dr. Shanta Rangaswamy, and the Deputy CoE is Dr. Jyoti Shetty. Their official email addresses are:  - Dr. Shanta Rangaswamy: [REDACTED_EMAIL] - Dr. Jyoti Shetty: [REDACTED_EMAIL]",
+      "expected_output": "Dr. V. Anantharama is the Controller of Examination ([REDACTED_EMAIL]) and Dr. Avadhani D N is the Deputy CoE & Associate Professor of Physics ([REDACTED_EMAIL]).",
+      "retrieval_chunk_count": 2,
+      "average_score": 0.6133,
+      "all_passed": false,
+      "failed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "duration_seconds": 224.532,
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 53.853,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 0.6667,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 33.621,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 0.4,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 50.291,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 42.251,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 44.513,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "benchmark_run_id": "run_20261201_150336",
+        "dataset_version": "1.0.0",
+        "question_id": "Q016",
+        "category": "examinations_procedures",
+        "difficulty": "easy",
+        "retrieved_chunk_ids": [
+          "chk_doc_att_att_email_03170_f5a0a33287_01_002",
+          "chk_doc_att_att_email_00475_373540a28b_03_003",
+          "chk_doc_email_00684_52ff4584b8_001"
+        ],
+        "benchmark_retrieval_hit": "false",
+        "test_name": "Q016"
+      },
+      "timestamp": "2026-12-02T19:18:57.710063Z"
+    },
+    {
+      "case_id": "Q002",
+      "input": "What is the official postal address and contact phone number of RV College of Engineering?",
+      "actual_output": "The official postal address of RV College of Engineering is:  RV College of Engineering,  RV Vidyanikethan Post,  Mysuru Road,  Bengaluru \u2013 560 059  The official contact phone number is:  +91-080-68188112 / 8111  These details are provided in the contact information section of the RV College of Engineering's website. The address is located on the \"Contact Us\" page, while the phone number is listed under \"Call Us\" on the same page.",
+      "expected_output": "The official address is RV College of Engineering, RV Vidyanikethan Post, Mysuru Road, Bengaluru - 560 059. Contact phone numbers are +91-080-68188112 / 8111 (Fax: 91-080-6717 8011).",
+      "retrieval_chunk_count": 3,
+      "average_score": 0.7778,
+      "all_passed": false,
+      "failed_metrics": [
+        "faithfulness"
+      ],
+      "error_metrics": [],
+      "duration_seconds": 282.162,
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 63.62,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 47.744,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 0.8889,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 82.897,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 44.805,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 43.095,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "benchmark_run_id": "run_20261201_150336",
+        "dataset_version": "1.0.0",
+        "question_id": "Q002",
+        "category": "campus_general",
+        "difficulty": "easy",
+        "retrieved_chunk_ids": [
+          "chk_doc_rvcesite_02f77c92d894_001",
+          "chk_doc_att_att_email_03614_38844f7ef4_01_001",
+          "chk_doc_email_02238_721c6562b2_001"
+        ],
+        "benchmark_retrieval_hit": "true",
+        "test_name": "Q002"
+      },
+      "timestamp": "2026-12-02T19:26:25.659491Z"
+    },
+    {
+      "case_id": "Q003",
+      "input": "What are the regular college timings and Saturday working schedule at RV College of Engineering?",
+      "actual_output": "The regular college timings at RV College of Engineering are as follows:  - Monday to Friday: 9:00am to 9:00pm - Saturday: 9:00am to 5:00pm - Sunday: 9:00am to 1:30pm  The college is not open on the first and third Saturdays of the week. Additionally, the library is not open on those days. This information is provided in the email dated 2026-05-18T04:18:19+00:00 from the Librarian Dept. of LIC, RVCE.   The Saturday working schedule is only for the second and fourth Saturdays, and these are the only days when the college is open. The library is also not open on these Saturdays.  The college is closed on the first and third Saturdays of the week, and the library is not open on those days. This information is provided in the email dated 2026-05-18T04:18:19+00:00 from the Librarian Dept. of LIC, RVCE.",
+      "expected_output": "College timings are Monday to Friday from 9.00 AM to 5.00 PM, and Saturday from 9.00 AM to 1.45 PM, with classes held on the 2nd, 4th, and 5th Saturdays while 1st and 3rd Saturdays are holidays.",
+      "retrieval_chunk_count": 2,
+      "average_score": 0.6311,
+      "all_passed": false,
+      "failed_metrics": [
+        "faithfulness",
+        "answer_relevancy",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "duration_seconds": 475.89,
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 101.375,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 0.6,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 92.745,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 0.5556,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 136.059,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 83.85,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 61.854,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "benchmark_run_id": "run_20261201_150336",
+        "dataset_version": "1.0.0",
+        "question_id": "Q003",
+        "category": "campus_general",
+        "difficulty": "easy",
+        "retrieved_chunk_ids": [
+          "chk_doc_email_01213_a0810dc867_001",
+          "chk_doc_att_att_email_00900_bec605029b_01_001",
+          "chk_doc_email_02895_16e14c4434_003"
+        ],
+        "benchmark_retrieval_hit": "false",
+        "test_name": "Q003"
+      },
+      "timestamp": "2026-12-02T19:34:21.594160Z"
+    },
+    {
+      "case_id": "Q004",
+      "input": "How can someone reach RV College of Engineering by BMTC bus or Metro, and how far is the campus from Kengeri Railway Station?",
+      "actual_output": "To reach RV College of Engineering (RVCE) by BMTC bus or Metro, one can follow these steps:  1. **BMTC Bus:**    - Any BMTC buses traveling towards Kengeri or Bidadi should be alighted at the RVCE stop. This is the nearest bus stop to the college.  2. **Metro:**    - Metro trains traveling towards Kengeri should alight at the Pattanagere stop. This is the closest Metro station to the college.  **Distance to the Campus from Kengeri Railway Station:** - The distance to the campus from Kengeri Railway Station is nearly 4 kilometers.  **Important Exceptions:** - The provided context does not contain any information about the distance from Kengeri Railway Station to the campus. Therefore, the distance is estimated based on the available information.  **Source References:** - The context evidence provided is the official RVCE circular regarding the college's location and transportation details. It does not contain any information about the distance from Kengeri Railway Station to the campus.",
+      "expected_output": "Take any BMTC bus travelling towards Kengeri or Bidadi and alight at the RVCE stop, or take Metro trains towards Kengeri and alight at the Pattanagere stop. The campus is nearly 4 kms from Kengeri Railway Station and nearly 13 kms from Bangalore Railway Station / Kempegowda Bus Stand / K R Market.",
+      "retrieval_chunk_count": 3,
+      "average_score": 0.8,
+      "all_passed": false,
+      "failed_metrics": [
+        "faithfulness",
+        "answer_relevancy"
+      ],
+      "error_metrics": [],
+      "duration_seconds": 605.799,
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 0.3333,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 145.793,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 0.6667,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 79.117,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 202.933,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 105.873,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 72.075,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "benchmark_run_id": "run_20261201_150336",
+        "dataset_version": "1.0.0",
+        "question_id": "Q004",
+        "category": "campus_general",
+        "difficulty": "medium",
+        "retrieved_chunk_ids": [
+          "chk_doc_pdf_pdfpage_c8b903b0b08e_0002_001",
+          "chk_doc_pdf_pdfpage_3cf33e4e9fa5_0002_001",
+          "chk_doc_pdf_pdfpage_45b8e54ffcbe_0002_001"
+        ],
+        "benchmark_retrieval_hit": "true",
+        "test_name": "Q004"
+      },
+      "timestamp": "2026-12-02T19:44:27.792422Z"
+    },
+    {
+      "case_id": "Q005",
+      "input": "What research and consulting metrics does RVCE highlight over the last five years, including faculty PhD percentage, publications, patents, and Centres of Excellence?",
+      "actual_output": "RVCE highlights several key research and consulting metrics over the last five years, including:  1. Faculty PhD percentage: RVCE has a strong research culture, with over 75% of the faculty holding PhDs. This indicates a high level of academic rigor and a focus on cutting-edge research.  2. Research projects: RVCE has successfully executed over 100 Government-sponsored research projects worth \u20b910 crores. This demonstrates the institution's commitment to impactful research and its ability to secure substantial funding for its research initiatives.  3. Industry consultancy assignments: RVCE has generated over 400 industry consultancy assignments worth \u20b916 crores. This shows the institution's ability to bridge the gap between academia and industry, providing valuable insights and solutions to real-world problems.  4. Patents: RVCE has generated patents through the work of its faculty and students. These patents represent significant contributions to technical advancement and innovation.  ",
+      "expected_output": "More than 75% of RVCE faculty hold PhDs. Over the last five years, RVCE executed over 100 government-sponsored research projects worth Rs. 10 crores, over 400 industry consultancy assignments generating Rs. 16 crores, more than 4,500 publications indexed in Scopus and Web of Science, over 100 patents filed (46 granted), 20 Centres of Excellence, 8 Centres of Competence, and over 100 MoUs.",
+      "retrieval_chunk_count": 3,
+      "average_score": 0.75,
+      "all_passed": false,
+      "failed_metrics": [
+        "faithfulness"
+      ],
+      "error_metrics": [],
+      "duration_seconds": 522.148,
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 121.792,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 93.855,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 0.75,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 138.477,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 85.947,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 82.062,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "benchmark_run_id": "run_20261201_150336",
+        "dataset_version": "1.0.0",
+        "question_id": "Q005",
+        "category": "campus_general",
+        "difficulty": "medium",
+        "retrieved_chunk_ids": [
+          "chk_doc_rvcesite_256917a754d4_001",
+          "chk_doc_rvcesite_256917a754d4_004",
+          "chk_doc_rvcesite_256917a754d4_002"
+        ],
+        "benchmark_retrieval_hit": "true",
+        "test_name": "Q005"
+      },
+      "timestamp": "2026-12-02T19:53:10.130304Z"
+    },
+    {
+      "case_id": "Q007",
+      "input": "When was the Department of Artificial Intelligence and Machine Learning established at RVCE, how did its intake increase, and what was it rebranded to in 2024?",
+      "actual_output": "The Department of Artificial Intelligence and Machine Learning at RVCE was established in 2021. In 2023, the intake increased to 120 students due to rising demand. In 2024, the programme was rebranded as \"Computer Science Engineering (Artificial Intelligence and Machine Learning)\".",
+      "expected_output": "The Department of Artificial Intelligence & Machine Learning was established in 2021 with an initial intake of 60 students, which increased to 120 in 2023. From the academic year 2024, it was rebranded as Computer Science Engineering (Artificial Intelligence and Machine Learning).",
+      "retrieval_chunk_count": 3,
+      "average_score": 0.72,
+      "all_passed": false,
+      "failed_metrics": [
+        "faithfulness",
+        "contextual_relevancy"
+      ],
+      "error_metrics": [],
+      "duration_seconds": 434.685,
+      "langsmith_trace_id": null,
+      "langsmith_trace_url": null,
+      "metrics": {
+        "faithfulness": {
+          "name": "faithfulness",
+          "score": 0.0,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 140.494,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "answer_relevancy": {
+          "name": "answer_relevancy",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 62.76,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_relevancy": {
+          "name": "contextual_relevancy",
+          "score": 0.6,
+          "threshold": 0.7,
+          "success": false,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 111.454,
+          "error": null,
+          "requires_ground_truth": false
+        },
+        "contextual_precision": {
+          "name": "contextual_precision",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 77.044,
+          "error": null,
+          "requires_ground_truth": true
+        },
+        "contextual_recall": {
+          "name": "contextual_recall",
+          "score": 1.0,
+          "threshold": 0.7,
+          "success": true,
+          "skipped": false,
+          "reason": "Evaluation completed successfully.",
+          "execution_time_seconds": 42.923,
+          "error": null,
+          "requires_ground_truth": true
+        }
+      },
+      "metadata": {
+        "benchmark_run_id": "run_20261201_150336",
+        "dataset_version": "1.0.0",
+        "question_id": "Q007",
+        "category": "academic_departments",
+        "difficulty": "medium",
+        "retrieved_chunk_ids": [
+          "chk_doc_rvcesite_e648e20c3902_001",
+          "chk_doc_rvcesite_9c7eda3672a9_001",
+          "chk_doc_rvcesite_f1e47d34d054_001"
+        ],
+        "benchmark_retrieval_hit": "true",
+        "test_name": "Q007"
+      },
+      "timestamp": "2026-12-02T20:00:24.877913Z"
     }
   ]
 }

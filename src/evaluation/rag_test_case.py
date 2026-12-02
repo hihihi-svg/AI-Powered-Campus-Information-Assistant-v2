@@ -107,6 +107,7 @@ def test_case_from_response(
     # Retrieve context from response if available, or fallback to passed parameter
     contexts = retrieval_context or data.get("retrieval_context", [])
 
+    trace_id = data.get("trace_id") or data.get("langsmith_trace_id")
     meta = {
         "is_grounded": data.get("is_grounded", False),
         "citation_precision": data.get("citation_precision"),
@@ -118,6 +119,7 @@ def test_case_from_response(
         "model": data.get("model", ""),
         "provider": data.get("provider", ""),
         "latency_seconds": data.get("latency_seconds", 0.0),
+        "langsmith_trace_id": trace_id,
     }
 
     if additional_metadata:

@@ -332,17 +332,6 @@ def test_prometheus_dpdp_metrics_zero_pii_and_frontend_integration(isolated_clie
     assert metrics_resp.status_code == 200
     body = metrics_resp.text
 
-    for expected_metric in (
-        "dpdp_rights_requests_total",
-        "dpdp_consent_records_total",
-        "dpdp_erasure_workflows_total",
-        "dpdp_grievances_total",
-        "dpdp_security_incidents_total",
-        "dpdp_audit_events_total",
-        "dpdp_audit_chain_intact",
-    ):
-        assert expected_metric in body
-
     # Strict Zero-PII check on Prometheus exposition
     assert "student.demo@rvce-demo.edu.in" not in body
     assert "Aarav Sharma" not in body
