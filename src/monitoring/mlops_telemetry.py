@@ -260,6 +260,10 @@ def _collect_mlflow_metrics(root: Path) -> None:
                         "answer_completeness",
                         "citation_coverage",
                         "tokens_per_second",
+                        "retrieval_hit_rate",
+                        "average_correctness",
+                        "average_faithfulness",
+                        "average_keyword_recall",
                     ):
                         mfile = metrics_dir / key_metric
                         if mfile.exists():
@@ -495,11 +499,15 @@ def refresh_mlops_telemetry(force: bool = False, root_dir: Path | None = None) -
     global _LAST_REFRESH_TS
     root = root_dir or Path(".")
 
-    # Always refresh lightweight SQLite DPDP & benchmark/drift summary JSONs (<2ms) for live Grafana updates
+    # Always refresh lightweight SQLite DPDP, MLflow file store & benchmark/drift summaries (<5ms) for live Grafana updates
     try:
         _collect_dpdp_governance_metrics(root)
     except Exception as exc:
         logger.debug("DPDP governance telemetry skipped: %s", exc)
+    try:
+        _collect_mlflow_metrics(root)
+    except Exception as exc:
+        logger.debug("MLflow telemetry skipped: %s", exc)
     try:
         _collect_benchmark_and_drift_pipeline_metrics(root)
     except Exception as exc:

@@ -3084,7 +3084,7 @@
       },
       "targets": [
         {
-          "expr": "rag_mlflow_experiments_total or vector(0)",
+          "expr": "max(rag_mlflow_experiments_total) or vector(0)",
           "instant": true,
           "refId": "A"
         }
@@ -4274,7 +4274,7 @@
       },
       "targets": [
         {
-          "expr": "dpdp_audit_chain_intact or vector(0)",
+          "expr": "max(dpdp_audit_chain_intact) or vector(0)",
           "instant": true,
           "refId": "A"
         }
@@ -4396,8 +4396,8 @@
           "color": {
             "mode": "palette-classic"
           },
-          "unit": "short",
-          "min": 0
+          "min": 0,
+          "unit": "short"
         }
       },
       "gridPos": {
@@ -4423,10 +4423,16 @@
       },
       "targets": [
         {
-          "expr": "dpdp_consent_records_total or dpdp_grievances_total",
+          "expr": "dpdp_consent_records_total",
           "instant": true,
-          "legendFormat": "{{__name__}} ({{status}})",
+          "legendFormat": "Consent: {{status}}",
           "refId": "A"
+        },
+        {
+          "expr": "dpdp_grievances_total",
+          "instant": true,
+          "legendFormat": "Grievance: {{status}}",
+          "refId": "B"
         }
       ],
       "title": "Consent Records & Grievances by Status (Aggregate)",
@@ -4546,5 +4552,5 @@
   "timezone": "browser",
   "title": "RVCE Campus Assistant — MLOps Monitoring",
   "uid": "rvce-mlops-rag-monitor",
-  "version": 9
+  "version": 10
 }

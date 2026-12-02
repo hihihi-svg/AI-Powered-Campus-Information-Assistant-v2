@@ -1,0 +1,118 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-validate-and-test:
+    name: Lint, Config/DVC Check & Isolated Pytest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: "1"
+      MLFLOW_ALLOW_FILE_STORE: "true"
+      LANGSMITH_TRACING: "false"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: "requirements-ci.txt"
+
+      - name: Install lightweight CI dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-ci.txt
+
+      - name: Syntax check (compileall)
+        run: |
+          python -m compileall -q src monitoring scripts streamlit_app.py
+
+      - name: Lint critical Python errors (ruff)
+        run: |
+          ruff check --select E9,F63,F7,F82 src tests monitoring streamlit_app.py
+
+      - name: Repository secret & hygiene guard
+        run: |
+          python - <<'EOF'
+          import subprocess, sys
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          forbidden_exact = {".env", ".env.local", ".streamlit/secrets.toml"}
+          forbidden_ext = (".pem", ".key", ".gguf", ".mbox")
+          violations = [
+              f for f in tracked
+              if f in forbidden_exact or f.endswith(forbidden_ext)
+          ]
+          if violations:
+              print(f"SECURITY FAILURE: Forbidden sensitive/binary files tracked in Git: {violations}")
+              sys.exit(1)
+          print(f"Hygiene OK: {len(tracked)} tracked files checked, 0 forbidden files.")
+          EOF
+
+      - name: Validate DVC metadata & Git provenance
+        run: |
+          python - <<'EOF'
+          import re, subprocess, yaml
+          from pathlib import Path
+
+          sha = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], text=True).strip()
+          dvc_yaml = yaml.safe_load(Path("dvc.yaml").read_text(encoding="utf-8"))
+          dvc_lock = yaml.safe_load(Path("dvc.lock").read_text(encoding="utf-8"))
+          cache_dvc = yaml.safe_load(Path("data/embeddings/cache/embedding_cache.db.dvc").read_text(encoding="utf-8"))
+          assert set(dvc_yaml["stages"]) == set(dvc_lock["stages"]), "dvc.yaml and dvc.lock stages diverged"
+          out = cache_dvc["outs"][0]
+          assert re.fullmatch(r"[0-9a-f]{32}", out["md5"]), "Invalid MD5 in embedding_cache.db.dvc"
+          print(f"DVC & Git Provenance OK | commit={sha} | stages={sorted(dvc_yaml['stages'])} | cache_md5={out['md5']}")
+          EOF
+
+      - name: Create JUnit report directory
+        run: mkdir -p reports/junit
+
+      - name: Run fast unit & config/DVC tests
+        run: |
+          pytest \
+            tests/test_ci_config_and_dvc.py \
+            tests/test_generation.py \
+            tests/test_llama_cpp_generation.py \
+            tests/test_langsmith_tracer.py \
+            tests/test_grafana_dashboard_compatibility.py \
+            tests/test_retrieval.py \
+            tests/test_benchmark_and_drift.py \
+            -m "unit" --junitxml=reports/junit/unit.xml
+
+      - name: Run DPDP governance tests
+        run: |
+          pytest tests/test_dpdp_governance.py -m "dpdp" --junitxml=reports/junit/dpdp.xml
+
+      - name: Run River drift detection & observability tests
+        run: |
+          pytest tests/test_river_drift.py tests/test_section_e_and_river_audit.py -m "river_drift" --junitxml=reports/junit/river_drift.xml
+
+      - name: Run MLflow tracking & privacy sanitizer tests
+        run: |
+          pytest tests/test_mlflow_tracking.py -m "mlflow" --junitxml=reports/junit/mlflow.xml
+
+      - name: Upload JUnit test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-junit-reports-${{ github.run_number }}
+          path: reports/junit/*.xml
+          retention-days: 14
+          if-no-files-found: warn

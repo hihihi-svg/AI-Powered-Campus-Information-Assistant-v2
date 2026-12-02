@@ -1,0 +1,10 @@
+# =============================================================================
+# ML Validation CI Dependencies (ml-validation.yml)
+# Extends requirements-ci.txt with real FastEmbed BGE-small-en-v1.5,
+# embedded Qdrant vector store, and DeepEval metric configuration validation.
+# =============================================================================
+
+-r requirements-ci.txt
+fastembed>=0.3.0
+qdrant-client>=1.10.0
+deepeval>=4.0.0

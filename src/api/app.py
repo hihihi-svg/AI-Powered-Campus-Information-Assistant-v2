@@ -53,6 +53,10 @@ from src.monitoring.metrics import (
     prime_error_metrics,
     get_metrics_payload,
 )
+from src.monitoring.drift_sim_metrics import (
+    prime_drift_simulation_metrics,
+    record_drift_simulation_payload,
+)
 from src.governance import governance_router, init_governance_db
 
 logger = logging.getLogger("rvce_api")
@@ -200,6 +204,12 @@ class QueryRequest(BaseModel):
     drift_batch_id: Optional[str] = Field(default=None, description="Optional drift pipeline batch identifier for traceability.")
     is_synthetic: bool = Field(default=False, description="Whether the query is a synthetic simulation query.")
     dataset_version: Optional[str] = Field(default=None, description="Dataset version tag for traceability.")
+    drift_simulation: bool = Field(default=False, description="True when submitted by the Phase 3 synthetic drift worker.")
+    drift_type: Optional[str] = Field(default=None, description="Bounded Phase 3 drift category (e.g., language, semantic, topic).")
+    drift_stage: Optional[str] = Field(default=None, description="Bounded Phase 3 stage (stage_1_normal .. stage_5_combined).")
+    drift_severity: Optional[str] = Field(default=None, description="Bounded severity level (baseline, mild, moderate, severe).")
+    simulation_cycle: Optional[int] = Field(default=None, description="Synthetic drift simulation cycle number.")
+    question_id: Optional[str] = Field(default=None, description="Reproducible drift bank question ID (no PII).")
 
 
 class CitationDetail(BaseModel):
@@ -219,6 +229,7 @@ class QueryResponse(BaseModel):
     retrieved_doc_ids: list[str] = []
     retrieved_chunk_ids: list[str] = []
     retrieval_context: list[str] = []
+    retrieval_scores: list[float] = []
     model: str = ""
     provider: str = ""
     latency_seconds: float = 0.0
@@ -340,6 +351,22 @@ def query_campus(req: QueryRequest, request: Request, response: Response):
 
     # Initialize LangSmith RAG Tracer for accepted query (DPDP privacy-safe, no raw query text)
     incoming_req_id = (request.headers.get("X-Request-ID") or "").strip() or None
+    trace_extra_meta: dict[str, Any] = {}
+    trace_tags: list[str] = []
+    if req.drift_simulation:
+        trace_extra_meta = {
+            "drift_simulation": True,
+            "drift_type": req.drift_type or "unknown",
+            "drift_stage": req.drift_stage or "unknown",
+            "drift_severity": req.drift_severity or "unknown",
+            "simulation_cycle": req.simulation_cycle or 1,
+            "question_id": req.question_id or "unknown",
+        }
+        trace_tags = [
+            "drift_simulation",
+            f"drift_type:{req.drift_type or 'unknown'}",
+            f"drift_stage:{req.drift_stage or 'unknown'}",
+        ]
     tracer = RAGTracer(
         query_id=incoming_req_id,
         query_category=req.traffic_type,
@@ -347,6 +374,9 @@ def query_campus(req: QueryRequest, request: Request, response: Response):
             "top_k": req.top_k,
             "alpha": req.alpha,
         },
+        extra_metadata=trace_extra_meta,
+        tags=trace_tags,
+        is_synthetic=bool(req.drift_simulation),
     )
     response.headers["X-Request-ID"] = tracer.query_id
     if tracer.trace_id:
@@ -401,6 +431,7 @@ def query_campus(req: QueryRequest, request: Request, response: Response):
         doc_ids = []
         chunk_ids = []
         retrieval_contexts = []
+        retrieval_scores = []
         for c in retrieved_chunks:
             chunk_data = c.get("chunk", {})
             did = chunk_data.get("document_id") or c.get("document_id") or c.get("doc_id")
@@ -409,6 +440,9 @@ def query_campus(req: QueryRequest, request: Request, response: Response):
             cid = chunk_data.get("chunk_id") or c.get("chunk_id")
             if cid and cid not in chunk_ids:
                 chunk_ids.append(cid)
+            sc = c.get("rrf_score", c.get("score"))
+            if sc is not None:
+                retrieval_scores.append(round(float(sc), 6))
             if req.include_context:
                 ctx_body = (chunk_data.get("content") or chunk_data.get("text") or c.get("content") or c.get("text") or "").strip()
                 if ctx_body:
@@ -467,6 +501,7 @@ def query_campus(req: QueryRequest, request: Request, response: Response):
             retrieved_doc_ids=doc_ids,
             retrieved_chunk_ids=chunk_ids,
             retrieval_context=retrieval_contexts,
+            retrieval_scores=retrieval_scores,
             model=str(gen_meta.get("model_name") or gen_meta.get("model") or ""),
             provider=str(gen_meta.get("provider", "")),
             latency_seconds=round(total_latency, 3),
@@ -681,4 +716,36 @@ def drift_simulation(req: DriftSimulationRequest):
         return result
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
+
+class DriftEmbedRequest(BaseModel):
+    query: str = Field(..., min_length=1, max_length=2000)
+
+
+@app.post("/drift/simulation/embed")
+def drift_simulation_embed(req: DriftEmbedRequest):
+    """Computes query embedding using the existing loaded BAAI/bge-small-en-v1.5 engine (zero duplicate RAM)."""
+    try:
+        retriever = get_retriever()
+        vec = retriever.embedder.embed_text(req.query)
+        return {"dim": len(vec), "model": retriever.embedder.model_name, "embedding": [float(x) for x in vec]}
+    except Exception as e:
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=f"Embedding failed: {e}")
+
+
+@app.post("/drift/simulation/record")
+def drift_simulation_record(payload: dict[str, Any]):
+    """Records bounded, zero-PII Phase 3 synthetic drift simulation metrics into the backend Prometheus registry."""
+    try:
+        record_drift_simulation_payload(payload)
+        return {"status": "recorded"}
+    except Exception as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=f"Metric record failed: {e}")
+
+
+# Prime Phase 3 drift simulation metrics at import so Prometheus series exist immediately
+try:
+    prime_drift_simulation_metrics()
+except Exception:
+    pass
 

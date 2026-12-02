@@ -582,7 +582,7 @@ def build_sections_g_to_k(start_y: int) -> list[dict]:
             _stat_panel(
                 51,
                 "Active MLflow Experiments",
-                "rag_mlflow_experiments_total or vector(0)",
+                "max(rag_mlflow_experiments_total) or vector(0)",
                 x=0,
                 y=y,
                 w=6,
@@ -969,7 +969,7 @@ def build_sections_g_to_k(start_y: int) -> list[dict]:
             _stat_panel(
                 73,
                 "Audit Chain Integrity",
-                "dpdp_audit_chain_intact or vector(0)",
+                "max(dpdp_audit_chain_intact) or vector(0)",
                 x=16,
                 y=y,
                 w=4,
@@ -1019,17 +1019,37 @@ def build_sections_g_to_k(start_y: int) -> list[dict]:
                 unit="short",
                 min_val=0,
             ),
-            _bargauge_panel(
-                76,
-                "Consent Records & Grievances by Status (Aggregate)",
-                "dpdp_consent_records_total or dpdp_grievances_total",
-                "{{__name__}} ({{status}})",
-                x=12,
-                y=y,
-                w=12,
-                unit="short",
-                min_val=0,
-            ),
+            {
+                "datasource": {"type": "prometheus", "uid": "Prometheus"},
+                "fieldConfig": {"defaults": {"color": {"mode": "palette-classic"}, "min": 0, "unit": "short"}},
+                "gridPos": {"h": 7, "w": 12, "x": 12, "y": y},
+                "id": 76,
+                "options": {
+                    "displayMode": "gradient",
+                    "minVizHeight": 10,
+                    "minVizWidth": 0,
+                    "orientation": "horizontal",
+                    "reduceOptions": {"calcs": ["lastNotNull"], "values": False},
+                    "showUnfilled": True,
+                    "valueMode": "color",
+                },
+                "targets": [
+                    {
+                        "expr": "dpdp_consent_records_total",
+                        "instant": True,
+                        "legendFormat": "Consent: {{status}}",
+                        "refId": "A",
+                    },
+                    {
+                        "expr": "dpdp_grievances_total",
+                        "instant": True,
+                        "legendFormat": "Grievance: {{status}}",
+                        "refId": "B",
+                    },
+                ],
+                "title": "Consent Records & Grievances by Status (Aggregate)",
+                "type": "bargauge",
+            },
         ]
     )
     y += 7

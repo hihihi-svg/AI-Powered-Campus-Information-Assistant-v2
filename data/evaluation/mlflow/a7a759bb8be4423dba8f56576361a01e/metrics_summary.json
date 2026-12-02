@@ -1,0 +1,4 @@
+{
+  "embedding_throughput_docs_sec": 18.2,
+  "avg_latency_ms_per_chunk": 54.9
+}

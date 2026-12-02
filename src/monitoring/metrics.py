@@ -645,6 +645,8 @@ def prime_error_metrics() -> None:
     LLM_TIMEOUT_ERRORS_TOTAL.labels(provider="llama_cpp").inc(0)
     for exc_type in ("http_exception", "validation_error", "timeout_error", "runtime_error", "unhandled_exception"):
         BACKEND_EXCEPTIONS_TOTAL.labels(endpoint="/query", exception_type=exc_type).inc(0)
+    for code in ("400", "401", "403", "404", "422", "500"):
+        DPDP_GOVERNANCE_API_FAILURES_TOTAL.labels(status_code=code).inc(0)
 
 
 def get_metrics_payload() -> tuple[bytes, str]:

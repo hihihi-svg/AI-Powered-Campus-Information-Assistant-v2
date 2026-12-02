@@ -1,0 +1,116 @@
+name: Docker Validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_full_image:
+        description: "Build full backend Docker image and inspect layers/imports"
+        required: false
+        default: true
+        type: boolean
+  push:
+    branches: ["main"]
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "docker-compose.yml"
+      - "requirements.txt"
+      - "monitoring/prometheus/**"
+      - "monitoring/grafana/**"
+      - ".github/workflows/docker-validation.yml"
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "docker-compose.yml"
+      - "requirements.txt"
+      - "monitoring/prometheus/**"
+      - "monitoring/grafana/**"
+      - ".github/workflows/docker-validation.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docker-config-validation:
+    name: Lightweight Docker, Compose & Prometheus Config Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose syntax
+        run: |
+          docker compose -f docker-compose.yml config -q
+          echo "docker-compose.yml syntax valid."
+
+      - name: Lint Dockerfile with Hadolint
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Dockerfile
+          failure-threshold: error
+
+      - name: Verify .dockerignore excludes heavy production data & secrets
+        run: |
+          python3 - <<'EOF'
+          from pathlib import Path
+          ignore = Path(".dockerignore").read_text(encoding="utf-8")
+          required = ["data/", "models/", "mlruns/", "website pages/", "*.mbox", ".venv"]
+          missing = [p for p in required if p not in ignore]
+          assert not missing, f".dockerignore missing required exclusions: {missing}"
+          print(".dockerignore hygiene verified.")
+          EOF
+
+      - name: Validate Prometheus config and alert rules with promtool
+        run: |
+          docker run --rm --entrypoint promtool \
+            -v "${{ github.workspace }}/monitoring/prometheus:/etc/prometheus:ro" \
+            prom/prometheus:v2.53.0 check config /etc/prometheus/prometheus.yml
+          docker run --rm --entrypoint promtool \
+            -v "${{ github.workspace }}/monitoring/prometheus:/etc/prometheus:ro" \
+            prom/prometheus:v2.53.0 check rules /etc/prometheus/alerts.yml
+
+  docker-image-build:
+    name: Full Backend Image Build & Container Verification
+    needs: docker-config-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    if: >-
+      (github.event_name == 'workflow_dispatch' && inputs.build_full_image) ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main')
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build backend image (no push, GHA layer cache)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          tags: rvce-assistant:ci-validation
+          push: false
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Verify expected directories, imports & zero baked secrets
+        run: |
+          docker run --rm rvce-assistant:ci-validation sh -c '
+            set -e
+            for d in /app/src /app/config /app/static /app/data /app/models /app/mlruns /app/logs; do
+              test -d "$d" || { echo "Missing directory: $d"; exit 1; }
+            done
+            test ! -f /app/.env || { echo "ERROR: .env baked into image!"; exit 1; }
+            python -c "import fastapi, uvicorn, mlflow, fastembed, qdrant_client, river, prometheus_client; print(\"All core runtime imports OK\")"
+          '

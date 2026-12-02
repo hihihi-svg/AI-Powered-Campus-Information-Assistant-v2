@@ -1,0 +1,175 @@
+name: Deploy to Azure VM
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: ["main"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run only (validate SSH, git state, and compose config without restarting services)"
+        required: false
+        default: true
+        type: boolean
+      rebuild_images:
+        description: "Force Docker image rebuild before deployment"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-azure-production
+  cancel-in-progress: false
+
+jobs:
+  deploy-azure:
+    name: Safe Rolling Deploy to Azure Ubuntu VM
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # Deployment stays DISABLED until repository variable ENABLE_AZURE_DEPLOY == 'true'
+    # AND GitHub Environment 'production-azure' secrets/approvers are configured.
+    environment: production-azure
+    if: >-
+      vars.ENABLE_AZURE_DEPLOY == 'true' &&
+      (
+        github.event_name == 'workflow_dispatch' ||
+        (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+      )
+
+    steps:
+      - name: Validate required GitHub Secrets are configured
+        env:
+          CHECK_HOST: ${{ secrets.AZURE_HOST }}
+          CHECK_USER: ${{ secrets.AZURE_USERNAME }}
+          CHECK_KEY: ${{ secrets.AZURE_SSH_PRIVATE_KEY }}
+          CHECK_PATH: ${{ secrets.AZURE_DEPLOY_PATH }}
+        run: |
+          for var in CHECK_HOST CHECK_USER CHECK_KEY CHECK_PATH; do
+            if [ -z "${!var}" ]; then
+              echo "::error::Missing required deployment secret for $var. Configure Secrets in GitHub Environment 'production-azure'."
+              exit 1
+            fi
+          done
+          echo "All 4 required Azure deployment secrets are present (values redacted)."
+
+      - name: Configure ephemeral SSH key
+        env:
+          AZURE_HOST: ${{ secrets.AZURE_HOST }}
+          AZURE_SSH_PRIVATE_KEY: ${{ secrets.AZURE_SSH_PRIVATE_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$AZURE_SSH_PRIVATE_KEY" > ~/.ssh/azure_deploy_key
+          chmod 600 ~/.ssh/azure_deploy_key
+          ssh-keyscan -H "$AZURE_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Execute safe non-destructive Azure deployment
+        env:
+          AZURE_HOST: ${{ secrets.AZURE_HOST }}
+          AZURE_USERNAME: ${{ secrets.AZURE_USERNAME }}
+          AZURE_DEPLOY_PATH: ${{ secrets.AZURE_DEPLOY_PATH }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+          FORCE_REBUILD: ${{ github.event_name == 'workflow_dispatch' && inputs.rebuild_images || false }}
+        run: |
+          ssh -i ~/.ssh/azure_deploy_key -o BatchMode=yes -o ConnectTimeout=15 \
+            "${AZURE_USERNAME}@${AZURE_HOST}" \
+            "DRY_RUN='${DRY_RUN}' FORCE_REBUILD='${FORCE_REBUILD}' DEPLOY_PATH='${AZURE_DEPLOY_PATH}' bash -s" <<'REMOTE_EOF'
+          set -euo pipefail
+
+          cd "$DEPLOY_PATH"
+          echo "=== Pre-flight checks ==="
+          test -f .env || { echo "ERROR: .env missing on VM; refusing to proceed."; exit 1; }
+          test -d data/vector_store/qdrant || { echo "ERROR: Qdrant data directory missing."; exit 1; }
+          test -d mlruns || { echo "ERROR: MLflow store directory missing."; exit 1; }
+          test -d models || { echo "ERROR: Models directory missing."; exit 1; }
+
+          PREV_SHA=$(git rev-parse HEAD)
+          echo "Current deployed commit: ${PREV_SHA}"
+
+          COMPOSE_FILES="-f docker-compose.yml"
+          if [ -f docker-compose.azure.yml ]; then
+            COMPOSE_FILES="$COMPOSE_FILES -f docker-compose.azure.yml"
+          fi
+
+          if [ "$DRY_RUN" = "true" ]; then
+            echo "=== DRY RUN MODE: Validating git fetch & compose config only ==="
+            git fetch origin main --quiet
+            echo "Target origin/main commit: $(git rev-parse origin/main)"
+            docker compose $COMPOSE_FILES config -q
+            docker compose $COMPOSE_FILES ps
+            echo "DRY RUN COMPLETE: Zero services modified."
+            exit 0
+          fi
+
+          echo "=== Pulling approved commit (fast-forward only) ==="
+          git fetch origin main --quiet
+          git pull --ff-only origin main
+          NEW_SHA=$(git rev-parse HEAD)
+          echo "Updated commit: ${NEW_SHA}"
+
+          echo "=== Validating Docker Compose configuration ==="
+          docker compose $COMPOSE_FILES config -q
+
+          NEEDS_BUILD="false"
+          if [ "$FORCE_REBUILD" = "true" ]; then
+            NEEDS_BUILD="true"
+          elif git diff --name-only "$PREV_SHA" "$NEW_SHA" | grep -qE '^(Dockerfile|requirements\.txt)$'; then
+            NEEDS_BUILD="true"
+          fi
+
+          if [ "$NEEDS_BUILD" = "true" ]; then
+            echo "=== Building backend image (Dockerfile or requirements.txt changed) ==="
+            docker compose $COMPOSE_FILES build backend
+          else
+            echo "=== Skipping Docker image rebuild (no Dockerfile/requirements.txt change) ==="
+          fi
+
+          echo "=== Applying non-destructive Docker Compose update (preserving all volumes & data) ==="
+          docker compose $COMPOSE_FILES up -d
+
+          echo "=== Post-deploy localhost health verification ==="
+          sleep 10
+          check_url() {
+            local name="$1"
+            local url="$2"
+            local code
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 10 "$url" || echo "000")
+            echo "${name}: HTTP ${code}"
+            if [ "$code" != "200" ] && [ "$code" != "302" ] && [ "$code" != "307" ]; then
+              echo "ERROR: ${name} health check failed (HTTP ${code})"
+              exit 1
+            fi
+          }
+
+          check_url "FastAPI Backend" "http://127.0.0.1:8000/health"
+          check_url "MLflow UI"       "http://127.0.0.1:5000/"
+          check_url "Grafana"         "http://127.0.0.1:3000/api/health"
+          check_url "Prometheus"      "http://127.0.0.1:9090/-/healthy"
+          check_url "cAdvisor"        "http://127.0.0.1:8080/healthz"
+          check_url "Node Exporter"   "http://127.0.0.1:9100/metrics"
+          if docker ps --format '{{.Names}}' | grep -q '^rvce-streamlit$'; then
+            check_url "Streamlit UI"  "http://127.0.0.1:8501/_stcore/health"
+          fi
+
+          docker compose $COMPOSE_FILES ps
+          echo "=== Azure deployment verified healthy at ${NEW_SHA} ==="
+          REMOTE_EOF
+
+      - name: Cleanup ephemeral SSH key
+        if: always()
+        run: rm -f ~/.ssh/azure_deploy_key
+
+      - name: Write deployment summary
+        if: always()
+        run: |
+          {
+            echo "## Azure Deployment Summary"
+            echo "- **Workflow Event:** \`${{ github.event_name }}\`"
+            echo "- **Dry Run:** \`${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}\`"
+            echo "- **Commit:** \`${{ github.sha }}\`"
+            echo "- **Data Preservation:** Non-destructive \`docker compose up -d\` (all volumes, Qdrant, MLflow, models, and \`.env\` preserved)."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,92 @@
+# Phase 3 Continuous RAG Drift Simulation & Detection Configuration
+# Preserves existing RAG architecture and protects production traffic on 2-vCPU Azure VM.
+
+backend:
+  api_url: "http://127.0.0.1:8000"
+  mlflow_uri: "http://127.0.0.1:5000"
+  top_k: 3
+  request_timeout_seconds: 360
+  health_check_timeout_seconds: 10
+
+scheduling:
+  # Default production continuous mode: 1 query every 30s, 5-minute pause between stages, max 1 in flight
+  query_interval_seconds: 30
+  stage_pause_seconds: 300
+  max_in_flight: 1
+  max_cycles: 0 # 0 = continuous until stopped/paused
+  backoff_initial_seconds: 15
+  backoff_max_seconds: 180
+  unhealthy_sleep_seconds: 30
+  max_retries_per_question: 2
+
+stages:
+  - id: "stage_1_normal"
+    label: "Stage 1 — Normal Behaviour"
+    categories: ["baseline"]
+    order: 1
+  - id: "stage_2_mild"
+    label: "Stage 2 — Mild Drift"
+    categories: ["language", "semantic", "vocabulary"]
+    order: 2
+  - id: "stage_3_moderate"
+    label: "Stage 3 — Moderate Drift"
+    categories: ["topic", "complexity", "ambiguity", "input_quality"]
+    order: 3
+  - id: "stage_4_severe"
+    label: "Stage 4 — Severe Drift"
+    categories: ["out_of_domain", "retrieval", "temporal"]
+    order: 4
+  - id: "stage_5_combined"
+    label: "Stage 5 — Combined Drift"
+    categories: ["combined"]
+    order: 5
+
+thresholds:
+  statistical_data_psi:
+    mild: 0.10
+    moderate: 0.25
+    severe: 0.50
+  embedding_cosine_drift:
+    mild: 0.25
+    moderate: 0.40
+    severe: 0.55
+  semantic_centroid_shift:
+    mild: 0.15
+    moderate: 0.30
+    severe: 0.45
+  retrieval_ks_drift:
+    mild: 0.20
+    moderate: 0.35
+    severe: 0.55
+  language_js_divergence:
+    mild: 0.10
+    moderate: 0.25
+    severe: 0.45
+  topic_js_divergence:
+    mild: 0.10
+    moderate: 0.25
+    severe: 0.45
+  input_quality_drift:
+    mild: 0.15
+    moderate: 0.30
+    severe: 0.50
+  query_complexity_drift:
+    mild: 0.20
+    moderate: 0.40
+    severe: 0.65
+  out_of_domain_rate:
+    mild: 0.10
+    moderate: 0.25
+    severe: 0.45
+  temporal_drift_rate:
+    mild: 0.10
+    moderate: 0.25
+    severe: 0.45
+  combined_drift_index:
+    mild: 0.20
+    moderate: 0.40
+    severe: 0.60
+  overall_degradation_index:
+    mild: 0.20
+    moderate: 0.40
+    severe: 0.60

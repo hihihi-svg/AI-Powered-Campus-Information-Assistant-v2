@@ -181,12 +181,18 @@ class RAGTracer:
         query_category: Optional[str] = None,
         retrieval_config: Optional[Dict[str, Any]] = None,
         mlflow_run_id: Optional[str] = None,
+        extra_metadata: Optional[Dict[str, Any]] = None,
+        tags: Optional[List[str]] = None,
+        is_synthetic: bool = False,
     ):
         self.enabled = LangSmithConfig.is_tracing_enabled()
         self.query_id = query_id or str(uuid.uuid4())
         self.query_category = query_category
         self.retrieval_config = retrieval_config or {}
         self.mlflow_run_id = mlflow_run_id
+        self.extra_metadata = redact_sensitive_text(extra_metadata or {})
+        self.tags = [str(t) for t in (tags or []) if t]
+        self.is_synthetic = bool(is_synthetic)
         self.start_time = time.time()
         self.client: Optional[Any] = None
         self.root_run: Optional[Any] = None
@@ -196,6 +202,13 @@ class RAGTracer:
         if self.enabled and _LANGSMITH_AVAILABLE:
             try:
                 self.client = _get_shared_client()
+                meta = {
+                    "system": "rvce_campus_assistant",
+                    "mlflow_run_id": self.mlflow_run_id,
+                    "timestamp": self.start_time,
+                }
+                if isinstance(self.extra_metadata, dict):
+                    meta.update(self.extra_metadata)
                 # Build root trace without raw query text (DPDP privacy by default)
                 self.root_run = RunTree(
                     name="RAG Query",
@@ -203,18 +216,13 @@ class RAGTracer:
                     project_name=LangSmithConfig.get_project_name(),
                     client=self.client,
                     start_time=_utc_dt(self.start_time),
+                    tags=self.tags or None,
                     inputs={
                         "query_id": self.query_id,
                         "query_category": self.query_category,
                         "retrieval_config": redact_sensitive_text(self.retrieval_config),
                     },
-                    extra={
-                        "metadata": {
-                            "system": "rvce_campus_assistant",
-                            "mlflow_run_id": self.mlflow_run_id,
-                            "timestamp": self.start_time,
-                        }
-                    },
+                    extra={"metadata": meta},
                 )
                 self.trace_id = str(self.root_run.id)
                 self.root_run.post()
@@ -538,9 +546,13 @@ class RAGTracer:
         end_ts = time.time()
         total_duration = round(max(0.0, end_ts - self.start_time), 4)
         try:
-            st = "success" if status_code == 200 and not error else "error"
-            RAG_QUERIES_TOTAL.labels(status=st).inc()
-            RAG_QUERY_DURATION_SECONDS.observe(total_duration)
+            if self.is_synthetic:
+                st = "synthetic_drift" if status_code == 200 and not error else "synthetic_error"
+                RAG_QUERIES_TOTAL.labels(status=st).inc()
+            else:
+                st = "success" if status_code == 200 and not error else "error"
+                RAG_QUERIES_TOTAL.labels(status=st).inc()
+                RAG_QUERY_DURATION_SECONDS.observe(total_duration)
         except Exception:
             pass
 
